@@ -242,9 +242,46 @@ def words():
     return m.group(1) if m else None
 
 
+def switch_on():
+    """By hand, with the key on the screen: also tells Android to start Swell again after a restart."""
+    open_app()
+    if not tap('Turn on'):
+        tap('Turn off'); tap('Turn on')
+
+
+def service_runs():
+    return f'{APP}/.SwellService' in sh(f'dumpsys activity services {APP}')
+
+
+def press(key):
+    """One step with the volume keys: Android's first press only shows its volume panel."""
+    sh(f'input keyevent {key}'); time.sleep(.8); sh(f'input keyevent {key}'); time.sleep(1)
+
+
+def threads(p):
+    """Processor time (ns) and number of wake-ups of every thread, by name and id."""
+    s = sh(f'for t in /proc/{p}/task/*; do echo "$(cat $t/comm | tr " " _)-${{t##*/}} $(cat $t/schedstat)"; done')
+    return {l.split()[0]: (int(l.split()[1]), int(l.split()[3])) for l in s.splitlines() if len(l.split()) == 4 and l.split()[3].isdigit()}
+
+
 def ticks(p):
     s = sh(f'cat /proc/{p}/stat').split(')')[-1].split()
     return int(s[11]) + int(s[12]) if len(s) > 12 else None
+
+
+def memory():
+    d = sh(f'dumpsys meminfo {APP}')
+    part = {k: int(m.group(1)) // 1024 for k in ('Java Heap', 'Native Heap', 'Code', 'Stack', 'Graphics', 'Private Other', 'System') if (m := re.search(rf'{k}:\s+(\d+)', d))}
+    return f'{pss():.1f} MB, of that ' + ', '.join(f'{k} {v}' for k, v in part.items())
+
+
+def frames(d):
+    """Where a frame's time goes: the app's own thread, the drawing thread, all of it."""
+    rows = [list(map(int, l.strip(',').split(','))) for l in d.splitlines() if re.match(r'^0,\d{6,}', l)]
+    if not rows:
+        return 'no frames'
+    f = np.array([(r[9] - r[5], r[11] - r[9], r[13] - r[11]) for r in rows if len(r) >= 14]) / 1e6
+    return '; '.join(f'{n} {np.median(f[:, i]):.1f} / {np.percentile(f[:, i], 90):.1f}' for i, n in enumerate(('own thread', 'waiting and copying', 'drawing thread')))
 
 
 def pss(p=APP):

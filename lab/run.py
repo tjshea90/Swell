@@ -97,12 +97,6 @@ def sources():
     stop_play()
 
 
-def spell(x, want, near=1.0):
-    """How long the tone was away from its level, in ms, and the farthest it got."""
-    e = pops(x); off = [v for v in e if abs(v - want) > near]
-    return len(off) * 5, max((v - want for v in off), key=abs, default=0)
-
-
 def equalizer():
     say('--- equalizer: the playing app switches on an equalizer of its own')
     def effects():
@@ -113,11 +107,14 @@ def equalizer():
         check(f'{s} that already has its equalizer on', abs(b - a - 6.02) < .7 and abs(b2 - a - 6.02) < .7, f'already playing {b - a:+.2f} dB, started afterwards {b2 - a:+.2f} dB')
     say(effects())
     for level in (200, 2):
-        set_level(level); play('track', -26 if level > 100 else -3); time.sleep(.5); ref = tone_db(tape.take(.7))
+        # What the app's equalizer does by itself: Android's takes the sound down a little when the volume is up.
+        db = -26 if level > 100 else -3
+        set_level(plan_step(level) * 100 / 15); play('track', db); time.sleep(.5); own = tone_db(tape.take(.7)); play_fx(True); time.sleep(.6); own = tone_db(tape.take(.7)) - own
+        set_level(level); play('track', db); time.sleep(.5); ref = tone_db(tape.take(.7)); say(f'at {level}: the app\'s equalizer by itself {own:+.2f} dB')
         for n in range(3):
             m = tape.mark(); play_fx(True); time.sleep(1); x = tape.since(m); record(f'equalizer-{level}-{n}', x)
-            g = tone_db(tape.take(.7)); ms, far = spell(x, ref)
-            check(f'at {level}, its equalizer goes on, time {n + 1}', abs(g - ref) < .7, f'{g - ref:+.2f} dB afterwards; away for {ms} ms, at most {far:+.1f} dB')
+            g = tone_db(tape.take(.7)) - own; e = pops(x) - own; gone = [i for i in range(len(e)) if (e[i] > ref + 3 or e[i] < ref - 2 - abs(own))]
+            check(f'at {level}, its equalizer goes on, time {n + 1}', abs(g - ref) < .7, f'{g - ref:+.2f} dB afterwards; Swell was missing for about {len(gone) * 5} ms, skips {len(jumps(x))}')
             play_fx(False); time.sleep(.6); g = tone_db(tape.take(.5)); check(f'   and off again', abs(g - ref) < .7, f'{g - ref:+.2f} dB')
     set_level(200); play('track', -26); ref = tone_db(tape.take(.7)); play_fx(True); time.sleep(.6)
     open_app(); p = Panel(); p.turn(.8867, .655); time.sleep(1.2); lo = tone_db(tape.take(.5)); w = words(); p.turn(.66, .8867); time.sleep(1); hi = tone_db(tape.take(.5)); L = saved_level()
@@ -143,8 +140,10 @@ def clean():
         service('louder'); time.sleep(.7); service('quieter'); time.sleep(.7)
     set_level(180); time.sleep(2); count('Swell between 180 and 185, from the notification', tick)
     def onoff():
-        service('louder'); time.sleep(1); service('quieter'); time.sleep(1.5)
-    set_level(100); time.sleep(2); count('Swell between 100 and 105, resting at 100 each time (4 times on, 4 times off)', onoff)
+        service('louder'); time.sleep(1); service('quieter'); time.sleep(4)
+    set_level(100); time.sleep(4); service('louder'); time.sleep(1); service('quieter'); time.sleep(4)
+    count('Swell between 100 and 105, resting at 100 each time (twice on, twice off)', onoff)
+    say('buffers: ' + ' '.join(re.findall(r'(?:HAL frame count|Normal frame count|Sample rate): \d+', sh('dumpsys media.audio_flinger'))[:3]))
     stop_play()
 
 
@@ -179,17 +178,16 @@ def turn():
 
 def off():
     say('--- off')
-    set_level(200); open_app(); play('track', -20); a = tone_db(tape.take(.7)); tap('Turn off'); time.sleep(.5); b = tone_db(tape.take(.7))
+    switch_on(); set_level(200); open_app(); play('track', -20); a = tone_db(tape.take(.7)); tap('Turn off'); time.sleep(.5); b = tone_db(tape.take(.7))
     check('off takes the boost away', abs(a - b - 6.02) < .5, f'{b - a:+.2f} dB'); shot('11-turned-off')
     sh('input keyevent HOME'); time.sleep(3)
-    svc = sh(f'dumpsys activity services {APP}'); check('no service left', 'ServiceRecord' not in svc)
+    check('no service left', not service_runs())
     fx = sh('dumpsys media.audio_flinger | grep -c "Dynamics Processing\\|Effect ID"'); say(f'effects left in the mixer: {fx.strip()}')
     say('receiver enabled again after a restart? ' + str('RestartReceiver' in sh(f'dumpsys package {APP} | grep -A3 disabledComponents')) + ' (True = disabled)')
-    p = pid(); t0 = ticks(p) if p else None; w0 = sh(f'cat /proc/{p}/task/*/status | grep ctxt') if p else ''
-    time.sleep(60)
-    t1 = ticks(p) if p and pid() == p else None; w1 = sh(f'cat /proc/{p}/task/*/status | grep ctxt') if p else ''
-    n = lambda w: sum(int(v) for v in re.findall(r'(\d+)', w))
-    check('off: not one tick of processor time in a minute', t0 == t1, f'{t0} -> {t1} (hundredths of a second), times it was woken {n(w1) - n(w0)}')
+    time.sleep(12)
+    p = pid(); a = threads(p); time.sleep(60); same = pid() == p; b = threads(p) if same else {}
+    busy = {n: (round((b[n][0] - a.get(n, (0, 0))[0]) / 1e6, 2), b[n][1] - a.get(n, (0, 0))[1]) for n in b if b[n] != a.get(n)}
+    check('off: nothing at all runs for a minute', not busy, f'process still kept by Android: {bool(p and same)}; ms of processor time and wake-ups by thread: {busy}')
     say('wakelocks/alarms/jobs naming it: ' + str(sh(f'dumpsys power | grep -c {APP}').strip()) + ' / ' + sh(f'dumpsys alarm | grep -c {APP}').strip() + ' / ' + sh(f'dumpsys jobscheduler | grep -c "{APP}/"').strip())
     stop_play()
 
@@ -200,10 +198,10 @@ def keep_on():
     for a in ('com.android.settings/.Settings', 'com.android.calculator2/.Calculator', 'com.android.deskclock/.DeskClock'):
         sh(f'am start -n {a}'); time.sleep(1.5)
     check('the boost stays while other apps are in front', abs(tone_db(tape.take(.7)) - ref) < .3)
-    sh('input keyevent VOLUME_DOWN'); time.sleep(1); a = tone_db(tape.take(.7)); s1 = step(); L = saved_level()
+    press('VOLUME_DOWN'); a = tone_db(tape.take(.7)); s1 = step(); L = saved_level()
     check('volume down in another app: one of Android\'s own steps, no boost', s1 == 14 and L is not None and abs(L - 1400 / 15) < .1, f'step {s1}, knob {L}, {a - ref:+.1f} dB')
     service('louder'); time.sleep(.8); say(f'Louder in the notification: {saved_level()}')
-    set_level(3); sh('input keyevent VOLUME_UP'); time.sleep(1); check('volume up while quiet: the next step', step() == 2 and abs(saved_level() - 200 / 15) < .1, f'step {step()}, knob {saved_level()}')
+    set_level(3); press('VOLUME_UP'); check('volume up while quiet: the next step', step() == 2 and abs(saved_level() - 200 / 15) < .1, f'step {step()}, knob {saved_level()}')
     # Android's sound service falls over
     set_level(200); play('track', -20); ref = tone_db(tape.take(.7)); sh('kill -9 $(pidof audioserver)'); time.sleep(6)
     play('track', -20); time.sleep(1); g = tone_db(tape.take(.7)); check('sound service restarted: the boost is back', abs(g - ref) < .7, f'{g - ref:+.2f} dB')
@@ -220,7 +218,7 @@ def keep_on():
     # Android's volume was moved while Swell's process was gone: it must not go back to the old boost
     set_level(200); stop_app(); android_volume(3); sh(f'am start-foreground-service -n {APP}/.SwellService'); time.sleep(1.5)
     check('volume lowered while Swell was gone: it stays low', step() == 3, f'step {step()}')
-    set_level(200); android_volume(0); time.sleep(1); check('muted: stays muted', step() == 0, f'step {step()}'); sh('input keyevent VOLUME_UP'); time.sleep(1)
+    set_level(200); android_volume(0); time.sleep(1); check('muted: stays muted', step() == 0, f'step {step()}'); press('VOLUME_UP')
     check('and comes back at Android\'s step', step() == 1 and abs(saved_level() - LOW) < .1, f'step {step()}, knob {saved_level()}')
     stop_play()
 
@@ -235,35 +233,41 @@ def cost():
     stop_app(); prefs(False, 100); android_volume(15); play('track', -20); time.sleep(1)
     r = {}
     r['android alone, playing'] = cpu(30, 'Android alone, sound playing')
-    set_level(150); time.sleep(1); r['boost, playing'] = cpu(30, 'Swell at 150, sound playing')
-    say(f'memory while on, screen never opened: {pss():.1f} MB')
-    set_level(100); time.sleep(1); r['at 100, playing'] = cpu(30, 'Swell at 100 (effect resting), sound playing')
+    set_level(150); time.sleep(12); a = threads(pid()); r['boost, playing'] = cpu(30, 'Swell at 150, sound playing'); b = threads(pid())
+    say('   Swell\'s threads in that time, ms and wake-ups: ' + str({n: (round((b[n][0] - a.get(n, (0, 0))[0]) / 1e6, 2), b[n][1] - a.get(n, (0, 0))[1]) for n in b if b[n] != a.get(n)}))
+    say(f'memory while on, screen never opened: {memory()}')
+    set_level(100); time.sleep(5); r['at 100, playing'] = cpu(30, 'Swell at 100 (effect resting), sound playing')
     set_level(150); stop_play(); time.sleep(4); r['boost, silent'] = cpu(30, 'Swell at 150, nothing playing')
     check('on, nothing touched: Swell itself takes no processor time', r['boost, playing'][2] <= 1 and r['boost, silent'][2] == 0, str(r))
     keep('cost', r)
-    open_app(); say(f'memory with the screen open: {pss():.1f} MB'); p = Panel()
+    open_app(); say(f'memory with the screen open: {memory()}'); p = Panel()
     sh(f'dumpsys gfxinfo {APP} reset'); [p.swipe(i % 2 == 0) for i in range(6)]; g = sh(f'dumpsys gfxinfo {APP}')
     say('turning: ' + ', '.join(re.findall(r'(?:Total frames rendered|Janky frames|50th percentile|90th percentile|95th percentile): [^\n]+', g)))
+    say('   of a frame, median and 90 % in ms: ' + frames(sh(f'dumpsys gfxinfo {APP} framestats')))
     time.sleep(2); sh(f'dumpsys gfxinfo {APP} reset'); time.sleep(10); g = sh(f'dumpsys gfxinfo {APP}')
     f = re.search(r'Total frames rendered: (\d+)', g); check('open but untouched: draws nothing', f and int(f.group(1)) <= 1, f.group(0) if f else '')
-    sh('input keyevent HOME'); time.sleep(5); say(f'memory after leaving the screen, still on: {pss():.1f} MB')
-    ts = []
-    for i in range(5):
-        stop_app(); time.sleep(1); ts += re.findall(r'TotalTime: (\d+)', sh(f'am start -W -n {APP}/.MainActivity')); time.sleep(1)
-    say('cold starts, ms: ' + ' '.join(ts))
+    sh('input keyevent HOME'); time.sleep(8); say(f'memory after leaving the screen, still on: {memory()}')
+    def starts(app, screen):
+        ts = []
+        for i in range(5):
+            sh(f'am force-stop {app}'); time.sleep(1); ts += re.findall(r'TotalTime: (\d+)', sh(f'am start -W -n {app}/{screen}')); time.sleep(1)
+        return ' '.join(ts)
+    say('cold starts, ms: ' + starts(APP, '.MainActivity'))
+    say('   for comparison, Android\'s calculator: ' + starts('com.android.calculator2', '.Calculator'))
+    sh(f'cmd package compile -m speed -f {APP}'); say('   Swell fully compiled: ' + starts(APP, '.MainActivity')); sh(f'cmd package compile --reset {APP}')
 
 
 def restart():
     say('--- restart of the tablet')
-    set_level(170); a = step(); subprocess.run(['adb', 'reboot']); time.sleep(5)
+    switch_on(); set_level(170); a = step(); subprocess.run(['adb', 'reboot']); time.sleep(5)
     subprocess.run(['adb', 'wait-for-device'], timeout=180)
     for i in range(90):
         if sh('getprop sys.boot_completed').strip() == '1':
             break
         time.sleep(2)
     adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(25)
-    check('on before, on after a restart', bool(pid()) and 'ServiceRecord' in sh(f'dumpsys activity services {APP}'), f'level {saved_level()}, step {a} -> {step()}')
-    play('track', -20); b = tone_db(tape.take(.7)); service('off'); time.sleep(1); c = tone_db(tape.take(.7)); check('and boosting', abs(b - c - 20 * math.log10(1.7)) < .6, f'{b - c:+.2f} dB'); stop_play()
+    check('on before, on after a restart', bool(pid()) and service_runs(), f'level {saved_level()}, step {a} -> {step()}')
+    play('track', -20); b = tone_db(tape.take(.7)); open_app(); tap('Turn off'); time.sleep(1); c = tone_db(tape.take(.7)); check('and boosting', abs(b - c - 20 * math.log10(1.7)) < .6, f'{b - c:+.2f} dB'); stop_play()
     subprocess.run(['adb', 'reboot']); time.sleep(5); subprocess.run(['adb', 'wait-for-device'], timeout=180)
     for i in range(90):
         if sh('getprop sys.boot_completed').strip() == '1':

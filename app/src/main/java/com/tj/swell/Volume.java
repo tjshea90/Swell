@@ -36,7 +36,7 @@ final class Volume {
     /** Android needs a moment to pass a new step on to the mixer; the gain waits for it so that nothing gets louder first. */
     private static final int STEP_SETTLE_MS = 30;
     /** At one of Android's own steps the effect has nothing to do and is rested once the knob has been still this long. */
-    private static final int REST_MS = 400;
+    private static final int REST_MS = 3000;
     /** Headphones: Android tells before its own volume has switched over. */
     private static final int OUTPUT_SETTLE_MS = 600;
     /** A tablet that refuses the effect is not asked again more often than this while the knob turns. */

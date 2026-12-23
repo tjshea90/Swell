@@ -24,14 +24,25 @@ An effect on audio session 0 sits on the output mix, behind every app that plays
 works for any app with the ordinary `MODIFY_AUDIO_SETTINGS` permission (AOSP `AudioFlinger::createEffect`).
 
 - When any app switches on an effect of its own (many players bring an equalizer), Android suspends the effects on session 0.
-  `LoudnessEnhancer` and `Equalizer`, which most booster apps use, then go silent. `DynamicsProcessing` is one of the few that are
-  never suspended there (AOSP `EffectChain::isEffectEligibleForSuspend`).
+  `DynamicsProcessing` is left alone from late 2019 on (AOSP change "Fix for untimely suspension of Dynamics Processing", in
+  `EffectChain::isEffectEligibleForSuspend`), but tablets with an earlier Android 10 suspend it too. The next section says what
+  Swell does about it. `LoudnessEnhancer` and `Equalizer`, which most booster apps use, are suspended on every version.
 - It takes any gain, up and down, in fractions of a dB, and cross-fades from one 10 ms piece to the next: no clicks.
 - It brings a limiter.
 - While it exists, Android gives no new player the low-latency path that goes around effects (AOSP
   `EffectChain::checkOutputFlagCompatibility`), so sounds started after Swell was switched on are reached as well.
 
 `LoudnessEnhancer` is the fallback for a tablet without `DynamicsProcessing`.
+
+### When Android puts the effect to sleep
+
+The owner of a suspended effect is not told: its `getEnabled()` goes on saying yes. Everybody else who holds the same effect is
+told (AOSP `EffectModule::setEnabled_l`). So `GainEffect` holds its effect twice, and the second hold is only there to hear that.
+
+Android remembers one suspended effect per kind (`EffectChain::checkSuspendOnEffectEnabled`). Swell switches the sleeping one off,
+releases it and makes a new one, which Android then leaves alone. That only works while the output mix is never without an effect,
+since Android starts its list anew with an empty one; an idle `LoudnessEnhancer` keeps the place for that moment. It takes
+a few hundredths of a second, once each time an app switches its equalizer on, and nothing in between.
 
 ## The limiter
 
