@@ -1,0 +1,40 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- look
+cold start: TotalTime: 1173 WaitTime: 1175
+off: Volume knob, 47%, Off. Android sets the volume.
+turned on by the knob: Volume knob, 72%, Android’s normal range
+3-quiet: Volume knob, 2.4%, Quieter than Android’s lowest step
+4-normal: Volume knob, 64%, Android’s normal range
+5-maximum: Volume knob, 100%, Android’s maximum
+6-boost: Volume knob, 188%, Louder than Android’s maximum
+7-full: Volume knob, 250%, Louder than Android’s maximum
+sideways: Volume knob, 250%, Louder than Android’s maximum
+PASS  no crash  
+(look: 50 s)
+--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right)
+PASS  track  at 100: -26.03 dB, already playing +6.04 dB, started afterwards +5.90 dB, skips 1
+PASS  media  at 100: -26.03 dB, already playing +6.04 dB, started afterwards +5.99 dB, skips 3
+PASS  pool  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  fast  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  alarm  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  notification  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+(sources: 51 s)
+--- turn: the knob is turned while the tone plays
+up: -20.0 -> -12.6 dB in 3860 ms; biggest step in 5 ms +84.1 / -91.9 dB; Volume knob, 236%, Louder than Android’s maximum
+   deepest dip on the way up 100.0 dB
+back: -12.6 -> -20.0 dB in 4020 ms; biggest step in 5 ms +8.9 / -8.9 dB; Volume knob, 100%, Android’s maximum
+   highest rise on the way down 8.9 dB
+down: -20.0 -> -59.9 dB in 4020 ms; biggest step in 5 ms +3.2 / -2.0 dB; Volume knob, 20%, Android’s normal range
+   highest rise on the way down 3.2 dB
+up2: -59.9 -> -20.0 dB in 3960 ms; biggest step in 5 ms +29.0 / -27.6 dB; Volume knob, 100%, Android’s maximum
+   deepest dip on the way up 29.0 dB
+(turn: 27 s)
+PASS  no crash in the whole run  
+ALL PASSED
