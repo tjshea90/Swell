@@ -1,0 +1,50 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:27:40.381 W/AudioFlinger( 1745): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:27:40.411 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:40.415 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:40.437 W/AudioFlinger( 1745): moveEffects() bad srcOutput 0
+12-23 02:27:40.450 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:40.456 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:40.462 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:40.464 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:55.836 W/AudioFlinger( 1745): power manager service died !!!
+12-23 02:27:58.657 W/AudioFlinger( 1745): systemReady called twice
+12-23 02:28:15.103 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:15.145 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:28:15.348 I/SwellLab( 4685): own equalizer on session 9: true
+12-23 02:28:15.348 I/SwellLab( 4685): playing track
+12-23 02:28:19.868 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 19 enabled
+12-23 02:28:20.035 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:20.083 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:28:20.105 I/SwellLab( 4685): own equalizer on session 17: true
+12-23 02:28:20.105 I/SwellLab( 4685): playing track
+12-23 02:28:22.441 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 67 enabled
+12-23 02:28:24.227 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 51 enabled
+12-23 02:28:24.372 I/SwellLab( 4685): own equalizer on session 25: true
+12-23 02:28:24.373 I/SwellLab( 4685): playing media
+12-23 02:28:28.837 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 83 enabled
+12-23 02:28:28.910 I/SwellLab( 4685): own equalizer on session 33: true
+12-23 02:28:28.910 I/SwellLab( 4685): playing media
+12-23 02:28:31.441 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 131 enabled
+12-23 02:28:33.154 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 115 enabled
+12-23 02:28:33.179 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:33.200 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:28:33.208 I/SwellLab( 4685): playing track
+12-23 02:28:38.670 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 147 enabled
+12-23 02:28:38.687 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:38.691 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:28:38.694 I/SwellLab( 4685): playing track
+12-23 02:28:49.701 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 227 enabled
+12-23 02:28:51.486 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:51.490 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:28:51.491 I/SwellLab( 4685): playing track
+12-23 02:28:57.023 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 243 enabled
+12-23 02:28:57.042 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:57.065 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:28:57.066 I/SwellLab( 4685): playing track
+12-23 02:29:08.064 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 323 enabled
+12-23 02:29:09.787 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:29:09.793 I/SwellLab( 4685): track got performance mode 0 at 48000
+12-23 02:29:09.794 I/SwellLab( 4685): playing track
+12-23 02:29:27.896 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 339 enabled

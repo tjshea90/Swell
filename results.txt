@@ -1,0 +1,49 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- equalizer: the playing app switches on an equalizer of its own
+PASS  track that already has its equalizer on  already playing +5.96 dB, started afterwards +5.87 dB
+FAIL  media that already has its equalizer on  already playing +7.12 dB, started afterwards +7.12 dB
+       33  4685     2
+       33  1826     1
+Output thread 0xeed9f2c0, name AudioOut_D, tid 1903, type 0 (MIXER):
+  Suspended frames: 0
+	Effect ID 115:
+		Session Status State Registered Enabled Suspended Engine:
+		00033   000    003   y          y       n         0xeed8af20
+		- name: Equalizer
+	Effect ID 115 HAL dump:
+	Effect ID 131:
+		Session Status State Registered Enabled Suspended Engine:
+		00000   000    003   y          y       n         0xead26d20
+		- name: Dynamics Processing
+	Effect ID 131 HAL dump:
+    12-23 02:27:43.804 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:27:43.812 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:27:58.647 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:27:58.658 UID  1000, 1 KVP received: A2dpSuspended=false
+- Input thread 0xeaa48e00, name AudioIn_E, tid 1910, type 3 (RECORD):
+- Input thread 0xeaa48340, name AudioIn_16, tid 1913, type 3 (RECORD):
+at 200: the app's equalizer by itself -3.94 dB
+PASS  at 200, its equalizer goes on, time 1  +0.00 dB afterwards; Swell was missing for about 350 ms, skips 17
+PASS     and off again  -0.00 dB
+PASS  at 200, its equalizer goes on, time 2  +0.00 dB afterwards; Swell was missing for about 265 ms, skips 18
+PASS     and off again  -0.00 dB
+PASS  at 200, its equalizer goes on, time 3  +0.00 dB afterwards; Swell was missing for about 245 ms, skips 17
+PASS     and off again  -0.00 dB
+at 2: the app's equalizer by itself +0.16 dB
+PASS  at 2, its equalizer goes on, time 1  -0.08 dB afterwards; Swell was missing for about 135 ms, skips 17
+PASS     and off again  +0.00 dB
+PASS  at 2, its equalizer goes on, time 2  -0.08 dB afterwards; Swell was missing for about 135 ms, skips 17
+PASS     and off again  -0.00 dB
+PASS  at 2, its equalizer goes on, time 3  -0.08 dB afterwards; Swell was missing for about 115 ms, skips 17
+PASS     and off again  -0.00 dB
+PASS  knob down to 100, rested, and up again while the equalizer is on  Volume knob, 100%, Android’s maximum -> 195.10263: +5.81 dB
+(equalizer: 75 s)
+PASS  no crash in the whole run  
+FAILED: media that already has its equalizer on
