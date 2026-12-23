@@ -1,0 +1,27 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- cost
+Android alone, sound playing: sound service 3.13 %, sound driver 3.30 %, Swell 0.00 % of one core
+Swell at 150, sound playing: sound service 2.67 %, sound driver 3.13 %, Swell 0.00 % of one core
+   Swell's threads in that time, ms and wake-ups: {}
+memory while on, screen never opened: 7.9 MB, of that Java Heap 4, Native Heap 0, Code 0, Stack 0, Graphics 0, Private Other 0, System 13
+Swell at 100 (effect resting), sound playing: sound service 2.50 %, sound driver 2.40 %, Swell 0.00 % of one core
+Swell at 150, nothing playing: sound service 0.00 %, sound driver 0.00 %, Swell 0.00 % of one core
+PASS  on, nothing touched: Swell itself takes no processor time  {'android alone, playing': [94, 99, 0], 'boost, playing': [80, 94, 0], 'at 100, playing': [75, 72, 0], 'boost, silent': [0, 0, 0]}
+memory with the screen open: 20.2 MB, of that Java Heap 1, Native Heap 11, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+turning: Total frames rendered: 276, Janky frames: 265 (96.01%), 50th percentile: 32ms, 90th percentile: 46ms, 95th percentile: 48ms
+   of a frame, median and 90 % in ms: own thread 2.5 / 11.2; waiting and copying 11.8 / 23.0; drawing thread 22.3 / 25.6
+PASS  open but untouched: draws nothing  Total frames rendered: 0
+memory after leaving the screen, still on: 22.0 MB, of that Java Heap 2, Native Heap 12, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+cold starts, ms: 1328 1319 1144 1342 1327
+   for comparison, Android's calculator: 
+   Swell fully compiled: 1223 1304 1371 1398 1516
+(cost: 227 s)
+PASS  no crash in the whole run  
+ALL PASSED
