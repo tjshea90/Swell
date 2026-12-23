@@ -1,5 +1,6 @@
 package com.tj.swell;
 
+import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -269,6 +270,7 @@ final class Volume {
         if (on && effect != null && !scale.plan(level).needsEffect()) effect.rest();
     }
 
+    @SuppressLint("WrongConstant")   // SHOW_WARNING is a flag of Android that is not in its public list
     private void setStep(int to) {
         try {
             audio.setStreamVolume(MEDIA, to, SHOW_WARNING);
