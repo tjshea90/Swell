@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""The lab's parts; see lab.py. PARTS=sound,sources python3 lab/run.py"""
+import os, sys, time, traceback, wave
+sys.path.insert(0, os.path.dirname(__file__))
+from lab import *
+
+tape = Tape()
+LOW = 100 / 15
+
+
+def record(name, x):
+    with wave.open(f'{OUT}/{name}.wav', 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(RATE)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
+
+
+def expected(level, curve):
+    """What the level should measure against Android's maximum, in dB."""
+    if level >= 100:
+        return 20 * math.log10(level / 100)
+    if level < LOW - .01:
+        return curve[1] - 40 * (1 - level / LOW)
+    at = level * 15 / 100
+    lo = int(at + 1e-6)
+    return curve[lo] + (curve[min(15, lo + 1)] - curve[lo]) * (at - lo)
+
+
+def device():
+    say('--- the emulator')
+    for p in ('ro.build.version.release', 'ro.config.low_ram', 'ro.product.cpu.abi', 'ro.build.fingerprint'):
+        say(f"{p} = {sh('getprop ' + p).strip()}")
+    say(sh('grep MemTotal /proc/meminfo').strip() + ' | ' + sh('wm size').strip().replace('\n', ' ') + ' | ' + sh('wm density').strip().replace('\n', ' '))
+    say(sh(f'dumpsys package {APP} | grep -E "versionName|versionCode"').strip())
+
+
+def look():
+    say('--- look')
+    stop_app(); sh(f'pm clear {APP}'); sh('cmd media_session volume --stream 3 --set 7')
+    t = sh(f'am start -W -n {APP}/.MainActivity'); say('cold start: ' + ' '.join(re.findall(r'(?:TotalTime|WaitTime): \d+', t)))
+    time.sleep(2); shot('1-off'); say(f'off: {words()}')
+    p = Panel()
+    p.turn((7 / 15 * 100 - LOW) / (100 - LOW) * .36 + .30, .55); time.sleep(1); shot('2-turned-on'); say(f'turned on by the knob: {words()}')
+    for name, level in (('3-quiet', 2.4), ('4-normal', 64), ('5-maximum', 100), ('6-boost', 188), ('7-full', 250)):
+        set_level(level); open_app(); shot(name); say(f'{name}: {words()}')
+    sh('input keyevent HOME'); time.sleep(1); sh('cmd statusbar expand-notifications'); time.sleep(1.5); shot('8-notification')
+    sh('cmd statusbar collapse'); time.sleep(.5)
+    sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); open_app(); time.sleep(1.5); shot('9-sideways'); say(f'sideways: {words()}')
+    sh('settings put system user_rotation 0'); time.sleep(1)
+    sh('am start -a android.intent.action.MAIN -c android.intent.category.HOME'); time.sleep(1)
+    sh('input swipe 300 850 300 200 300'); time.sleep(2); shot('10-app-drawer')
+    log = sh('logcat -d -b crash'); check('no crash', 'com.tj.swell' not in log, log[-400:] if 'com.tj.swell' in log else '')
+
+
+def sound():
+    say('--- sound: a 1000 Hz tone, measured at the emulator\'s output')
+    stop_app(); prefs(False, 100)
+    play('track', -20); curve = {}
+    for i in (1, 2, 3, 4, 5, 8, 10, 12, 14, 15):
+        sh(f'cmd media_session volume --stream 3 --set {i}'); time.sleep(.5); curve[i] = tone_db(tape.take(.7))
+    top = curve[15]
+    say('Android alone, dB against its maximum: ' + '  '.join(f'{i}:{curve[i] - top:.1f}' for i in curve)); keep('android', curve)
+    # the full curve comes from Android itself
+    c = [None] + [None] * 15
+    m = re.findall(r'(-?\d+\.\d+)', ''); at = [(1, -58), (20, -40), (60, -17), (100, 0)]
+    for i in range(1, 16):
+        x = max(1, 100 * i / 15)
+        for (a, da), (b, dbb) in zip(at, at[1:]):
+            if a <= x <= b:
+                c[i] = da + (dbb - da) * (x - a) / (b - a)
+    # Loud enough to be heard under the lowest step, soft enough not to reach the limiter above the maximum.
+    rows = []
+    for db, levels in ((-1, (0.5, 1, 2, 3, 4, 5, 6, 6.5, LOW, 7, 9, 13.4, 20)), (-20, (25, 33.4, 40, 47, 50, 60, 70, 75, 83, 90, 95, 99, 100, 101, 110, 125, 150, 175, 200, 225, 250))):
+        play('track', db)
+        for L in levels:
+            set_level(L, 1.0); got = tone_db(tape.take(1.0)) - (top - (-20) + db)
+            want = expected(L, c); rows.append((L, want, got, step()))
+    say('  level   wanted   measured    off   Android step')
+    for L, w, g, s in rows:
+        say(f'{L:7.1f} {w:8.2f} {g:9.2f} {g - w:7.2f}   {s}')
+    keep('levels', rows)
+    audible = [r for r in rows if r[1] > -78]
+    check('every level within 1 dB of what the knob says', all(abs(g - w) < 1 for L, w, g, s in audible), f'worst {max(abs(g - w) for L, w, g, s in audible):.2f} dB over {len(audible)} levels')
+    q = [g for L, w, g, s in rows if L <= LOW]
+    check('quiet part keeps falling', all(b > a for a, b in zip(q, q[1:])), ' '.join(f'{v:.1f}' for v in q))
+    b = [g for L, w, g, s in rows if L == 250][0]
+    check('250 is 2.5 times the amplitude', abs(b - 7.96) < .5, f'{10 ** (b / 20):.2f} times')
+
+
+def sources():
+    say('--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right; at the lowest step -20 dB)')
+    for s, fx in (('track', False), ('media', False), ('pool', False), ('fast', False), ('alarm', False), ('notification', False), ('track', True), ('media', True)):
+        set_level(100); sh('cmd media_session volume --stream 4 --set 7; cmd media_session volume --stream 5 --set 7')
+        play(s, -26, fx=fx); a = tone_db(tape.take(.8)); set_level(200); b = tone_db(tape.take(.8))
+        play(s, -26, fx=fx); b2 = tone_db(tape.take(.8))
+        check(f"{s}{' with its own equalizer' if fx else ''}", abs(b2 - a - 6.02) < .7, f'already playing {b - a:+.2f} dB, started afterwards {b2 - a:+.2f} dB')
+        keep(f'source {s} {fx}', (b - a, b2 - a))
+    say(sh('dumpsys media.audio_flinger | grep -E "Output thread|Normal mixer raw|Effect Chains|HAL format|Processing format|fast track|FastMixer|Sample rate" | head -30'))
+    stop_play()
+
+
+def pops(x, hz=1000):
+    """The envelope of the tone in 5 ms pieces, and the biggest sudden sound that is not the tone."""
+    n = 240; m = x[:len(x) // n * n, 0]
+    t = np.arange(len(m)); z = m * np.exp(-2j * np.pi * hz * t / RATE)
+    env = 2 * np.abs(z.reshape(-1, n).mean(axis=1))
+    return 20 * np.log10(np.maximum(env, 1e-6))
+
+
+def turn():
+    say('--- turn: the knob is turned while the tone plays')
+    set_level(100); open_app(); p = Panel(); play('track', -20)
+    for name, a, b in (('up', .66, .98), ('back', .98, .66), ('down', .66, .34), ('up2', .34, .66)):
+        m = tape.mark(); p.turn(a, b); time.sleep(.5); x = tape.since(m); e = pops(x); record(f'turn-{name}', x)
+        d = np.diff(e); say(f'{name}: {e[:20].mean():.1f} -> {e[-20:].mean():.1f} dB in {len(e) * 5} ms; biggest step in 5 ms {d.max():+.1f} / {d.min():+.1f} dB; {words()}')
+        if name in ('up', 'up2'):
+            dip = max((e[:i + 1].max() - e[i]) for i in range(1, len(e))); say(f'   deepest dip on the way up {dip:.1f} dB')
+        else:
+            rise = max((e[i] - e[:i + 1].min()) for i in range(1, len(e))); say(f'   highest rise on the way down {rise:.1f} dB')
+        np.savetxt(f'{OUT}/turn-{name}.txt', e, fmt='%.2f')
+    stop_play()
+
+
+def off():
+    say('--- off')
+    set_level(200); open_app(); play('track', -20); a = tone_db(tape.take(.7)); tap('Turn off'); time.sleep(.5); b = tone_db(tape.take(.7))
+    check('off takes the boost away', abs(a - b - 6.02) < .5, f'{b - a:+.2f} dB'); shot('11-turned-off')
+    sh('input keyevent HOME'); time.sleep(3)
+    svc = sh(f'dumpsys activity services {APP}'); check('no service left', 'ServiceRecord' not in svc)
+    fx = sh('dumpsys media.audio_flinger | grep -c "Dynamics Processing\\|Effect ID"'); say(f'effects left in the mixer: {fx.strip()}')
+    say('receiver enabled again after a restart? ' + str('RestartReceiver' in sh(f'dumpsys package {APP} | grep -A3 disabledComponents')) + ' (True = disabled)')
+    p = pid(); t0 = ticks(p) if p else None; w0 = sh(f'cat /proc/{p}/task/*/status | grep ctxt') if p else ''
+    time.sleep(60)
+    t1 = ticks(p) if p and pid() == p else None; w1 = sh(f'cat /proc/{p}/task/*/status | grep ctxt') if p else ''
+    n = lambda w: sum(int(v) for v in re.findall(r'(\d+)', w))
+    check('off: not one tick of processor time in a minute', t0 == t1, f'{t0} -> {t1} (hundredths of a second), times it was woken {n(w1) - n(w0)}')
+    say('wakelocks/alarms/jobs naming it: ' + str(sh(f'dumpsys power | grep -c {APP}').strip()) + ' / ' + sh(f'dumpsys alarm | grep -c {APP}').strip() + ' / ' + sh(f'dumpsys jobscheduler | grep -c "{APP}/"').strip())
+    stop_play()
+
+
+def keep_on():
+    say('--- keep: other apps, volume keys, losing things')
+    set_level(180); play('track', -20); ref = tone_db(tape.take(.7))
+    for a in ('com.android.settings/.Settings', 'com.android.calculator2/.Calculator', 'com.android.deskclock/.DeskClock'):
+        sh(f'am start -n {a}'); time.sleep(1.5)
+    check('the boost stays while other apps are in front', abs(tone_db(tape.take(.7)) - ref) < .3)
+    sh('input keyevent VOLUME_DOWN'); time.sleep(1); a = tone_db(tape.take(.7)); s1 = step(); L = saved_level()
+    check('volume down in another app: one of Android\'s own steps, no boost', s1 == 14 and L is not None and abs(L - 1400 / 15) < .1, f'step {s1}, knob {L}, {a - ref:+.1f} dB')
+    service('louder'); time.sleep(.8); say(f'Louder in the notification: {saved_level()}')
+    set_level(3); sh('input keyevent VOLUME_UP'); time.sleep(1); check('volume up while quiet: the next step', step() == 2 and abs(saved_level() - 200 / 15) < .1, f'step {step()}, knob {saved_level()}')
+    # Android's sound service falls over
+    set_level(200); play('track', -20); ref = tone_db(tape.take(.7)); sh('kill -9 $(pidof audioserver)'); time.sleep(6)
+    play('track', -20); time.sleep(1); g = tone_db(tape.take(.7)); check('sound service restarted: the boost is back', abs(g - ref) < .7, f'{g - ref:+.2f} dB')
+    # the process is killed
+    set_level(200); time.sleep(.5); ref = tone_db(tape.take(.7)); p = pid(); sh(f'kill -9 {p}'); time.sleep(.6); lost = tone_db(tape.take(.4)); t = time.time()
+    while time.time() - t < 60 and not (pid() and abs(tone_db(tape.take(.3)) - ref) < .5):
+        time.sleep(.5)
+    check('killed: never louder, and back by itself', lost < ref + .3 and time.time() - t < 59, f'meanwhile {lost - ref:+.1f} dB, back after {time.time() - t:.0f} s')
+    # swiped away from the recent apps
+    open_app(); sh('input keyevent HOME'); time.sleep(1); tid = re.search(r'Task(?:Record)?\{\S+ #(\d+) [^\n]*com\.tj\.swell', sh('dumpsys activity recents'))
+    if tid:
+        sh(f'am stack remove {tid.group(1)}; am task remove {tid.group(1)}'); time.sleep(1.5)
+    check('swiped away: goes on', abs(tone_db(tape.take(.7)) - ref) < .5, f'task {tid.group(1) if tid else None}')
+    stop_play()
+
+
+def cost():
+    say('--- cost')
+    def cpu(sec, label):
+        a = pid('audioserver'), pid('android.hardware.audio.service') or pid('android.hardware.audio@2.0-service'), pid()
+        t0 = [ticks(p) if p else 0 for p in a]; time.sleep(sec); t1 = [ticks(p) if p else 0 for p in a]
+        d = [(y or 0) - (x or 0) for x, y in zip(t0, t1)]
+        say(f'{label}: sound service {d[0] / sec:.2f} %, sound driver {d[1] / sec:.2f} %, Swell {d[2] / sec:.2f} % of one core'); return d
+    stop_app(); prefs(False, 100); sh('cmd media_session volume --stream 3 --set 15'); play('track', -20); time.sleep(1)
+    r = {}
+    r['android alone, playing'] = cpu(30, 'Android alone, sound playing')
+    set_level(150); time.sleep(1); r['boost, playing'] = cpu(30, 'Swell at 150, sound playing')
+    say(f'memory while on, screen never opened: {pss():.1f} MB')
+    set_level(100); time.sleep(1); r['at 100, playing'] = cpu(30, 'Swell at 100 (effect resting), sound playing')
+    set_level(150); stop_play(); time.sleep(4); r['boost, silent'] = cpu(30, 'Swell at 150, nothing playing')
+    check('on, nothing touched: Swell itself takes no processor time', r['boost, playing'][2] <= 1 and r['boost, silent'][2] == 0, str(r))
+    keep('cost', r)
+    open_app(); say(f'memory with the screen open: {pss():.1f} MB'); p = Panel()
+    sh(f'dumpsys gfxinfo {APP} reset'); p.turn(.3, .95); p.turn(.95, .4); g = sh(f'dumpsys gfxinfo {APP}')
+    say('turning: ' + ', '.join(re.findall(r'(?:Total frames rendered|Janky frames|50th percentile|90th percentile|95th percentile): [^\n]+', g)))
+    time.sleep(2); sh(f'dumpsys gfxinfo {APP} reset'); time.sleep(10); g = sh(f'dumpsys gfxinfo {APP}')
+    f = re.search(r'Total frames rendered: (\d+)', g); check('open but untouched: draws nothing', f and int(f.group(1)) <= 1, f.group(0) if f else '')
+    sh('input keyevent HOME'); time.sleep(5); say(f'memory after leaving the screen, still on: {pss():.1f} MB')
+    ts = []
+    for i in range(5):
+        stop_app(); time.sleep(1); ts += re.findall(r'TotalTime: (\d+)', sh(f'am start -W -n {APP}/.MainActivity')); time.sleep(1)
+    say('cold starts, ms: ' + ' '.join(ts))
+
+
+def restart():
+    say('--- restart of the tablet')
+    set_level(170); a = step(); subprocess.run(['adb', 'reboot']); time.sleep(5)
+    subprocess.run(['adb', 'wait-for-device'], timeout=180)
+    for i in range(90):
+        if sh('getprop sys.boot_completed').strip() == '1':
+            break
+        time.sleep(2)
+    adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(25)
+    check('on before, on after a restart', bool(pid()) and 'ServiceRecord' in sh(f'dumpsys activity services {APP}'), f'level {saved_level()}, step {a} -> {step()}')
+    play('track', -20); b = tone_db(tape.take(.7)); service('off'); time.sleep(1); c = tone_db(tape.take(.7)); check('and boosting', abs(b - c - 20 * math.log10(1.7)) < .6, f'{b - c:+.2f} dB'); stop_play()
+    subprocess.run(['adb', 'reboot']); time.sleep(5); subprocess.run(['adb', 'wait-for-device'], timeout=180)
+    for i in range(90):
+        if sh('getprop sys.boot_completed').strip() == '1':
+            break
+        time.sleep(2)
+    adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(25)
+    check('off before: not even started after a restart', not pid(), f'pid {pid()!r}')
+
+
+PARTS = {'look': look, 'sound': sound, 'sources': sources, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'restart': restart}
+if __name__ == '__main__':
+    device()
+    for part in [p for p in os.environ.get('PARTS', 'look,sound').split(',') if p]:
+        t = time.time()
+        try:
+            PARTS[part]()
+        except Exception:
+            say('BROKEN ' + part + '\n' + traceback.format_exc()); bad.append(part)
+        say(f'({part}: {time.time() - t:.0f} s)')
+    log = sh('logcat -d -b crash')
+    check('no crash in the whole run', APP + ',' not in log and f'Process: {APP}\n' not in log, log[-1500:] if APP in log else '')
+    open(f'{OUT}/logcat.txt', 'w').write(sh('logcat -d -v time Swell:V SwellLab:V AudioEffect:V AudioFlinger:W APM_AudioPolicyManager:W AndroidRuntime:E *:S'))
+    say('FAILED: ' + ', '.join(bad) if bad else 'ALL PASSED')
+    sys.exit(1 if bad else 0)

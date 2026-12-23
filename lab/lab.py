@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""The emulator lab: plays sounds in an Android 10 Go emulator, records what comes out of it and measures the level.
+
+Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, sound, sources, turn, off, keep, cost, restart.
+Everything is written to out/: results.txt, results.json, pictures and short recordings.
+"""
+import json, math, os, re, subprocess, sys, threading, time
+import numpy as np
+
+OUT = 'out'
+APP, LAB = 'com.tj.swell', 'com.tj.swell.lab'
+RATE = 48000
+os.makedirs(OUT, exist_ok=True)
+lines, data, bad = [], {}, []
+
+
+def say(s=''):
+    print(s, flush=True)
+    lines.append(s)
+    open(f'{OUT}/results.txt', 'w').write('\n'.join(lines) + '\n')
+
+
+def keep(k, v):
+    data[k] = v
+    json.dump(data, open(f'{OUT}/results.json', 'w'), indent=1)
+
+
+def check(name, ok, detail=''):
+    say(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
+    if not ok:
+        bad.append(name)
+
+
+def adb(*a, timeout=60):
+    try:
+        r = subprocess.run(['adb', *a], capture_output=True, timeout=timeout)
+        return (r.stdout + r.stderr).decode('utf8', 'replace').replace('\r', '')
+    except subprocess.TimeoutExpired:
+        return 'TIMEOUT'
+
+
+def sh(c, timeout=60):
+    return adb('shell', c, timeout=timeout)
+
+
+# ------------------------------------------------------------------------------------------------ sound
+
+class Tape:
+    """Records the emulator's sound from the runner's silent sound card."""
+
+    def __init__(self):
+        self.p = subprocess.Popen(['parec', '-d', 'lab.monitor', '--format=s16le', f'--rate={RATE}', '--channels=2',
+                                   '--latency-msec=20'], stdout=subprocess.PIPE)
+        self.buf = bytearray()
+        self.lock = threading.Lock()
+        threading.Thread(target=self.run, daemon=True).start()
+
+    def run(self):
+        while True:
+            b = self.p.stdout.read(3840)
+            if not b:
+                return
+            with self.lock:
+                self.buf += b
+
+    def mark(self):
+        with self.lock:
+            return len(self.buf)
+
+    def take(self, seconds):
+        a = self.mark()
+        while self.mark() < a + int(seconds * RATE) * 4:
+            time.sleep(0.02)
+        return self.since(a)
+
+    def since(self, a):
+        with self.lock:
+            b = bytes(self.buf[a:])
+        b = b[:len(b) // 4 * 4]
+        return np.frombuffer(b, '<i2').reshape(-1, 2).astype(float) / 32768
+
+
+def tone_db(x, hz=1000):
+    """Level of one tone, in dB below full scale; the noise around it is reported too."""
+    m = x[:, 0] * np.hanning(len(x))
+    f = np.abs(np.fft.rfft(m)) / (len(m) / 4)
+    k = int(round(hz * len(m) / RATE))
+    w = f[max(0, k - 4):k + 5]
+    a = math.sqrt(np.sum(w ** 2) / 1.5)
+    return 20 * math.log10(max(a, 1e-7))
+
+
+def rms_db(x):
+    return 20 * math.log10(max(math.sqrt(np.mean(x[:, 0] ** 2)), 1e-7))
+
+
+def play(source, db=-20, hz=1000, fx=False, extra=''):
+    sh(f'am start-foreground-service -n {LAB}/.Player --es source {source} --ef db {db} --ei hz {hz} --ez fx {str(fx).lower()} {extra}')
+    time.sleep(1.2)
+
+
+def stop_play():
+    sh(f'am start-foreground-service -n {LAB}/.Player --es source stop')
+    time.sleep(.3)
+
+
+# ------------------------------------------------------------------------------------------------ Swell, as its owner would set it
+
+def pid(p=APP):
+    return sh(f'pidof {p}').strip().split(' ')[0]
+
+
+def prefs(on, level):
+    sh(f'mkdir -p /data/data/{APP}/shared_prefs')
+    xml = f"<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><boolean name=\\\"on\\\" value=\\\"{str(on).lower()}\\\" /><float name=\\\"level\\\" value=\\\"{level}\\\" /></map>"
+    sh(f'echo "{xml}" > /data/data/{APP}/shared_prefs/swell.xml; chown $(stat -c %u:%g /data/data/{APP}) /data/data/{APP}/shared_prefs /data/data/{APP}/shared_prefs/swell.xml; restorecon -R /data/data/{APP}/shared_prefs; chmod 660 /data/data/{APP}/shared_prefs/swell.xml; chmod 771 /data/data/{APP}/shared_prefs')
+
+
+def stop_app():
+    sh(f'am force-stop {APP}')
+    time.sleep(.3)
+
+
+def set_level(level, wait=1.3):
+    """Exactly this level, through the saved setting: stop, write, start."""
+    stop_app()
+    prefs(True, level)
+    sh(f'am start-foreground-service -n {APP}/.SwellService')
+    time.sleep(wait)
+
+
+def service(action):
+    sh(f'am start-foreground-service -n {APP}/.SwellService -a {action}')
+
+
+def step():
+    m = re.search(r'- STREAM_MUSIC:(.*?)\n- STREAM', sh('dumpsys audio'), re.S)
+    m = re.search(r'Current:.*?(\d+)\s*\(speaker\)|streamVolume:(\d+)', m.group(1)) if m else None
+    return next((int(g) for g in m.groups() if g), None) if m else None
+
+
+def saved():
+    return sh(f'cat /data/data/{APP}/shared_prefs/swell.xml')
+
+
+def saved_level():
+    m = re.search(r'name="level" value="([\d.E-]+)"', saved())
+    return float(m.group(1)) if m else None
+
+
+def open_app():
+    sh(f'am start -W -n {APP}/.MainActivity')
+    time.sleep(1.2)
+
+
+def shot(name):
+    with open(f'{OUT}/{name}.png', 'wb') as f:
+        f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+
+
+# The panel on the tablet's screen: 600 wide, status bar 25; the drawing is 565 x 880 units.
+class Panel:
+    def __init__(self):
+        b = re.findall(r'class="com\.tj\.swell\.KnobView|class="android\.widget\.SeekBar"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui())
+        b = [x for x in b if x[0]]
+        self.l, self.t, self.r, self.b = map(int, b[0])
+        w, h = self.r - self.l, self.b - self.t
+        self.wide = w > h
+        dw, dh = (940, 486) if self.wide else (565, 880)
+        self.u = min(w / dw, h / dh)
+        left, top = (w - dw * self.u) / 2, (h - dh * self.u) / 2
+        self.cx = self.l + left + (640 if self.wide else 268.5) * self.u
+        self.cy = self.t + top + (238 if self.wide else 470) * self.u
+
+    def at(self, p, r=110):
+        a = math.radians(120 + 300 * p)
+        return self.cx + r * self.u * math.cos(a), self.cy + r * self.u * math.sin(a)
+
+    def turn(self, a, b, ms=None, r=110):
+        """One finger on the knob from position a to b, as an arc."""
+        n = max(2, int(abs(b - a) * 300 / 4))
+        pts = [self.at(a + (b - a) * i / n, r) for i in range(n + 1)]
+        c = [f'input motionevent DOWN {pts[0][0]:.0f} {pts[0][1]:.0f}']
+        c += [f'input motionevent MOVE {x:.0f} {y:.0f}' for x, y in pts[1:]]
+        c += [f'input motionevent UP {pts[-1][0]:.0f} {pts[-1][1]:.0f}']
+        sh('; '.join(c), timeout=120)
+
+
+def ui():
+    sh('uiautomator dump /sdcard/ui.xml')
+    return sh('cat /sdcard/ui.xml')
+
+
+def tap(desc):
+    m = re.search(rf'content-desc="{desc}"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui())
+    if not m:
+        return False
+    a, b, c, d = map(int, m.groups())
+    sh(f'input tap {(a + c) // 2} {(b + d) // 2}')
+    time.sleep(.8)
+    return True
+
+
+def words():
+    m = re.search(r'content-desc="(Volume knob[^"]*)"', ui())
+    return m.group(1) if m else None
+
+
+def ticks(p):
+    s = sh(f'cat /proc/{p}/stat').split(')')[-1].split()
+    return int(s[11]) + int(s[12]) if len(s) > 12 else None
+
+
+def pss(p=APP):
+    m = re.search(r'TOTAL\s+(\d+)', sh(f'dumpsys meminfo {p}'))
+    return int(m.group(1)) / 1024 if m else None

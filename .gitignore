@@ -7,3 +7,4 @@ local.properties
 *.p12
 .idea/
 /out/
+__pycache__/

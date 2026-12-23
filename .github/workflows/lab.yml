@@ -1,0 +1,80 @@
+# The emulator lab: an Android 10 emulator set up like the tablet (Go: 2 GB, 4 cores, low_ram, 600 x 1024 at 170 dpi, font 1.2) plays
+# sounds, the runner records what comes out, and lab/run.py measures it. Results and pictures go to the branch lab-results.
+name: Lab
+run-name: Lab ${{ inputs.parts || 'from a commit' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'look,sound,sources,turn,off,keep,cost,restart'
+        default: 'look,sound,sources,turn,off,keep,cost,restart'
+  push:
+    branches: ['claude/**']
+    paths: ['lab/PARTS']
+
+permissions:
+  contents: write   # only to push the results branch
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Release APK and test player, signed with a throw-away key
+        run: |
+          ./gradlew :app:assembleRelease :lab:assembleDebug --console=plain -q
+          keytool -genkeypair -keystore /tmp/k.jks -storepass android -keypass android -alias k -keyalg RSA -keysize 2048 -validity 30 -dname CN=lab
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner sign --ks /tmp/k.jks --ks-pass pass:android --out /tmp/swell.apk app/build/outputs/apk/release/*.apk
+          cp lab/build/outputs/apk/debug/*.apk /tmp/lab.apk
+          ls -l /tmp/*.apk
+      - name: Silent sound card, emulator image
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends pulseaudio pulseaudio-utils python3-numpy libpulse0 >/dev/null
+          pulseaudio --start --exit-idle-time=-1 || true
+          pactl load-module module-null-sink sink_name=lab rate=48000 && pactl set-default-sink lab && pactl list short sinks
+          SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1 || true
+          $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;x86" >/dev/null
+          echo no | $SDKM/avdmanager create avd -n go -k "system-images;android-29;default;x86" -d "Nexus 7 2013" --force
+          printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.audioOutput=yes\nhw.keyboard=yes\nhw.mainKeys=no\n' >> ~/.android/avd/go.avd/config.ini
+      - name: Start the emulator as an Android 10 Go tablet
+        run: |
+          export QEMU_AUDIO_DRV=pa
+          nohup $ANDROID_HOME/emulator/emulator -avd go -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -memory 2048 -cores 4 \
+            -skin 600x1024 -audio pa -prop ro.config.low_ram=true > /tmp/emulator.log 2>&1 &
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          timeout 240 adb wait-for-device
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          adb root; sleep 3; adb wait-for-device
+          if [ "$(adb shell getprop ro.config.low_ram | tr -d '\r')" != true ]; then
+            adb shell setprop ro.config.low_ram true; adb shell setprop sys.boot_completed 0; adb shell stop; sleep 2; adb shell start
+            for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8
+          fi
+          adb shell wm size 600x1024; adb shell wm density 170; adb shell settings put system font_scale 1.2
+          adb shell svc power stayon true; adb shell wm dismiss-keyguard; adb shell settings put global hidden_api_policy 1
+          adb install -r /tmp/swell.apk; adb install -r /tmp/lab.apk
+          pactl list short sink-inputs; tail -20 /tmp/emulator.log
+      - name: Measure
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: |
+          export PATH=$PATH:$ANDROID_HOME/platform-tools
+          [ -n "$PARTS" ] || export PARTS=$(cat lab/PARTS)
+          python3 lab/run.py
+      - name: Keep the results
+        if: always()
+        run: |
+          cp /tmp/emulator.log out/ || true
+          cd out && rm -f *.wav.tmp && git init -q -b lab-results && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -qm "Lab ${{ github.run_id }} of ${{ github.sha }}" 
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-results:lab-results-${{ github.run_number }}

@@ -225,9 +225,11 @@ final class Volume {
         }
     }
 
-    private final Runnable restEffect = () -> {
+    private final Runnable restEffect = this::restEffect;
+
+    private void restEffect() {
         if (on && effect != null && !scale.plan(level).needsEffect()) effect.rest();
-    };
+    }
 
     private void setStep(int to) {
         try {
@@ -290,7 +292,9 @@ final class Volume {
         main.postDelayed(switchOutput, OUTPUT_SETTLE_MS);
     }
 
-    private final Runnable switchOutput = () -> {
+    private final Runnable switchOutput = this::switchOutput;
+
+    private void switchOutput() {
         findOutput();
         followAndroid();
         if (on && output == Output.SPEAKER) {
@@ -303,7 +307,7 @@ final class Volume {
             }
             tell();
         }
-    };
+    }
 
     /** An app has started or stopped playing: the moment to see whether Android still has the effect. */
     private final AudioManager.AudioPlaybackCallback playing = new AudioManager.AudioPlaybackCallback() {
