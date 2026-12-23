@@ -1,0 +1,63 @@
+# How Swell changes the volume
+
+What the sound part does, why it is built this way, and where that was read. "AOSP" is Android 10's own source, read as
+`LineageOS/android_frameworks_av`, branch `lineage-17.1`. What was measured is in `MEASURED.md`.
+
+## One knob, two tools
+
+| Part of the knob | Android's own volume | The effect |
+| - | - | - |
+| Quiet: 0.1 to the lowest step (6.7 with 15 steps) | stays at step 1 | takes away up to 40 dB more |
+| Normal: lowest step to 100 | the step at or just above the knob | takes away the rest, so there are levels between two steps |
+| Boost: 100 to 250 | the last step | adds up to 7.96 dB, which is 2.5 times the amplitude |
+
+The numbers are amplitudes: 250 is 2.5 times Android's maximum. To the ear that is a little under twice as loud.
+
+**It fails quietly.** Below 100 the effect only ever takes sound away, and Android's volume is never higher than the next step.
+If the app dies, the effect goes with it and the sound lands on one of Android's own steps, never above Android's maximum.
+(The other way to build this, Android's volume at maximum and the effect doing everything, would blast at full volume.)
+For the same reason a change downwards moves Android's step first and the effect 30 ms later, and a change upwards the other way round.
+
+## Why DynamicsProcessing
+
+An effect on audio session 0 sits on the output mix, behind every app that plays there. Android calls that deprecated, but it
+works for any app with the ordinary `MODIFY_AUDIO_SETTINGS` permission (AOSP `AudioFlinger::createEffect`).
+
+- When any app switches on an effect of its own (many players bring an equalizer), Android suspends the effects on session 0.
+  `LoudnessEnhancer` and `Equalizer`, which most booster apps use, then go silent. `DynamicsProcessing` is one of the few that are
+  never suspended there (AOSP `EffectChain::isEffectEligibleForSuspend`).
+- It takes any gain, up and down, in fractions of a dB, and cross-fades from one 5 ms piece to the next: no clicks.
+- It brings a limiter.
+- While it exists, Android gives no new player the low-latency path that goes around effects (AOSP
+  `EffectChain::checkOutputFlagCompatibility`), so sounds started after Swell was switched on are reached as well.
+
+`LoudnessEnhancer` is the fallback for a tablet without `DynamicsProcessing`.
+
+## The limiter
+
+Sound cannot go over full scale. Without a limiter a boost of 8 dB cuts the tops off everything loud, which sounds harsh. The
+effect's limiter works on the average level of 10 ms pieces, so its threshold is a compromise between loudness and distortion.
+It was chosen with a copy of Android's algorithm in numpy, on speech and on eight pieces of music (all at +7.96 dB):
+
+| Threshold | Speech gains | Ordinary music gains | Already very loud music gains | Worst share of cut-off samples |
+| - | - | - | - | - |
+| none | 7.4 to 7.9 dB | 7.2 to 7.6 | 5.7 to 5.9 | 47 % |
+| -2 dB (Android's default) | 7.4 to 7.9 | 6.6 to 7.4 | 4.1 to 4.6 | 19 % |
+| **-4 dB (used)** | **7.3 to 7.8** | **5.7 to 7.1** | **2.7 to 3.3** | **6 %** |
+| -6 dB | 6.7 to 7.8 | 4.5 to 6.3 | 1.0 to 1.6 | 1.5 % |
+
+With 1 ms attack, 60 ms release and 10:1 every one of them still gets louder over the whole boost part of the knob. Music that is
+already mastered to the limit has no room left; it gains less, on any device, with any app.
+
+## What it cannot reach
+
+- One output at a time: Android keeps session 0 on the output that plays media. If a tablet sends other sounds through a
+  second output at the same moment, those play at Android's own level.
+- A game that was already running on the low-latency path when Swell was switched on is reached after it is started again.
+- Sound that never passes Android's mixer: phone calls, and apps in exclusive mode (AAudio MMAP).
+- The hardware. A small speaker may simply not get louder near its end.
+
+## Headphones
+
+Android keeps a volume per output. When headphones are plugged in, Swell takes the effect off at once and starts from the volume
+Android has for them. The speaker's level, boost included, comes back when they are unplugged.
