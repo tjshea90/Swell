@@ -1,0 +1,57 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right)
+PASS  track  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  media  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 3
+PASS  pool  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  fast  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  alarm  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  notification  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+(sources: 50 s)
+--- equalizer: the playing app switches on an equalizer of its own
+PASS  track that already has its equalizer on  already playing +6.01 dB, started afterwards +6.01 dB
+PASS  media that already has its equalizer on  already playing +6.01 dB, started afterwards +6.01 dB
+      129  5050     2
+      129  1824     1
+Output thread 0xf109f100, name AudioOut_D, tid 1900, type 0 (MIXER):
+  Suspended frames: 0
+	Effect ID 211:
+		Session Status State Registered Enabled Suspended Engine:
+		00129   000    003   y          y       n         0xf108af20
+		- name: Equalizer
+	Effect ID 211 HAL dump:
+	Effect ID 227:
+		Session Status State Registered Enabled Suspended Engine:
+		00000   000    003   y          y       n         0xecf26210
+		- name: Dynamics Processing
+	Effect ID 227 HAL dump:
+    12-23 02:45:10.317 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:45:10.318 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:45:21.636 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:45:21.639 UID  1000, 1 KVP received: A2dpSuspended=false
+- Input thread 0xecc3ac00, name AudioIn_E, tid 1906, type 3 (RECORD):
+- Input thread 0xecc90080, name AudioIn_16, tid 1908, type 3 (RECORD):
+at 200: the app's equalizer by itself -3.94 dB
+PASS  at 200, its equalizer goes on, time 1  +0.00 dB afterwards; sound without Swell for 35 ms, skips 17
+PASS     and off again  -0.00 dB
+PASS  at 200, its equalizer goes on, time 2  +0.00 dB afterwards; sound without Swell for 15 ms, skips 17
+PASS     and off again  -0.00 dB
+PASS  at 200, its equalizer goes on, time 3  +0.00 dB afterwards; sound without Swell for 15 ms, skips 17
+PASS     and off again  +0.00 dB
+at 2: the app's equalizer by itself +0.16 dB
+PASS  at 2, its equalizer goes on, time 1  -0.07 dB afterwards; sound without Swell for 20 ms, skips 17
+PASS     and off again  +0.00 dB
+PASS  at 2, its equalizer goes on, time 2  -0.07 dB afterwards; sound without Swell for 20 ms, skips 17
+PASS     and off again  +0.00 dB
+PASS  at 2, its equalizer goes on, time 3  -0.07 dB afterwards; sound without Swell for 45 ms, skips 17
+PASS     and off again  +0.00 dB
+PASS  knob down to 100, rested, and up again while the equalizer is on  Volume knob, 100%, Android’s maximum -> 195.10263: +5.81 dB
+(equalizer: 71 s)
+PASS  no crash in the whole run  
+ALL PASSED

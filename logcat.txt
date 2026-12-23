@@ -1,0 +1,77 @@
+--------- beginning of system
+--------- beginning of main
+12-23 02:45:08.408 W/AudioFlinger( 1765): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:45:08.438 W/AudioFlinger( 1765): no wake lock to update, system not ready yet
+12-23 02:45:08.446 W/AudioFlinger( 1765): moveEffects() bad srcOutput 0
+12-23 02:45:08.448 W/AudioFlinger( 1765): no wake lock to update, system not ready yet
+12-23 02:45:08.462 W/AudioFlinger( 1765): no wake lock to update, system not ready yet
+12-23 02:45:08.462 W/AudioFlinger( 1765): no wake lock to update, system not ready yet
+12-23 02:45:08.465 W/AudioFlinger( 1765): no wake lock to update, system not ready yet
+12-23 02:45:08.465 W/AudioFlinger( 1765): no wake lock to update, system not ready yet
+12-23 02:45:21.639 W/AudioFlinger( 1765): systemReady called twice
+12-23 02:45:35.853 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:45:35.855 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:45:35.980 I/SwellLab( 5050): playing track
+12-23 02:45:40.405 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:45:40.406 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:45:40.406 I/SwellLab( 5050): playing track
+12-23 02:45:42.442 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 19 enabled
+12-23 02:45:44.217 I/SwellLab( 5050): playing media
+12-23 02:45:48.758 I/SwellLab( 5050): playing media
+12-23 02:45:50.817 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 35 enabled
+12-23 02:45:52.557 I/SwellLab( 5050): playing pool
+12-23 02:45:57.094 I/SwellLab( 5050): playing pool
+12-23 02:45:59.146 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 51 enabled
+12-23 02:46:00.891 I/SwellLab( 5050): fast got performance mode 0 at 44100
+12-23 02:46:00.892 I/SwellLab( 5050): playing fast
+12-23 02:46:05.376 I/SwellLab( 5050): fast got performance mode 0 at 44100
+12-23 02:46:05.377 I/SwellLab( 5050): playing fast
+12-23 02:46:07.448 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 67 enabled
+12-23 02:46:09.177 I/SwellLab( 5050): alarm got performance mode 0 at 48000
+12-23 02:46:09.177 I/SwellLab( 5050): playing alarm
+12-23 02:46:13.705 I/SwellLab( 5050): alarm got performance mode 0 at 48000
+12-23 02:46:13.705 I/SwellLab( 5050): playing alarm
+12-23 02:46:15.773 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 83 enabled
+12-23 02:46:17.478 I/SwellLab( 5050): notification got performance mode 0 at 48000
+12-23 02:46:17.479 I/SwellLab( 5050): playing notification
+12-23 02:46:21.992 I/SwellLab( 5050): notification got performance mode 0 at 48000
+12-23 02:46:21.992 I/SwellLab( 5050): playing notification
+12-23 02:46:24.379 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 99 enabled
+12-23 02:46:26.031 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:46:26.033 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:46:26.039 I/SwellLab( 5050): own equalizer on session 105: true
+12-23 02:46:26.039 I/SwellLab( 5050): playing track
+12-23 02:46:30.552 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 115 enabled
+12-23 02:46:30.559 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:46:30.560 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:46:30.563 I/SwellLab( 5050): own equalizer on session 113: true
+12-23 02:46:30.563 I/SwellLab( 5050): playing track
+12-23 02:46:33.103 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 163 enabled
+12-23 02:46:34.794 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 147 enabled
+12-23 02:46:34.815 I/SwellLab( 5050): own equalizer on session 121: true
+12-23 02:46:34.815 I/SwellLab( 5050): playing media
+12-23 02:46:39.320 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 179 enabled
+12-23 02:46:39.339 I/SwellLab( 5050): own equalizer on session 129: true
+12-23 02:46:39.339 I/SwellLab( 5050): playing media
+12-23 02:46:41.913 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 227 enabled
+12-23 02:46:43.555 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 211 enabled
+12-23 02:46:43.566 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:46:43.571 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:46:43.571 I/SwellLab( 5050): playing track
+12-23 02:46:49.013 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 243 enabled
+12-23 02:46:49.024 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:46:49.027 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:46:49.027 I/SwellLab( 5050): playing track
+12-23 02:47:00.023 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 323 enabled
+12-23 02:47:01.693 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:47:01.696 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:47:01.697 I/SwellLab( 5050): playing track
+12-23 02:47:07.094 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 339 enabled
+12-23 02:47:07.104 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:47:07.105 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:47:07.106 I/SwellLab( 5050): playing track
+12-23 02:47:18.042 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 419 enabled
+12-23 02:47:19.750 W/AudioFlinger( 1765): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:47:19.754 I/SwellLab( 5050): track got performance mode 0 at 48000
+12-23 02:47:19.754 I/SwellLab( 5050): playing track
+12-23 02:47:34.644 W/APM_AudioPolicyManager( 1765): unregisterEffect effect 435 enabled
