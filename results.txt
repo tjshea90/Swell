@@ -1,0 +1,28 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right)
+PASS  track  at 100: -26.02 dB, already playing +5.79 dB, started afterwards +5.98 dB, skips 2
+FAIL  media  at 100: -26.76 dB, already playing +6.77 dB, started afterwards +6.15 dB, skips 3
+PASS  pool  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  fast  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  alarm  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+PASS  notification  at 100: -26.00 dB, already playing +6.01 dB, started afterwards +6.01 dB, skips 0
+(sources: 52 s)
+--- turn: the knob is turned while the tone plays
+up: -20.0 -> -12.6 dB in 5100 ms; biggest step in 5 ms +96.3 / -98.7 dB; Volume knob, 236%, Louder than Android’s maximum
+   deepest dip on the way up 100.0 dB
+back: -12.6 -> -20.0 dB in 5420 ms; biggest step in 5 ms +23.4 / -23.4 dB; Volume knob, 100%, Android’s maximum
+   highest rise on the way down 23.4 dB
+down: -20.0 -> -59.9 dB in 5320 ms; biggest step in 5 ms +5.5 / -5.5 dB; Volume knob, 20%, Android’s normal range
+   highest rise on the way down 5.5 dB
+up2: -59.9 -> -20.0 dB in 5380 ms; biggest step in 5 ms +10.5 / -6.0 dB; Volume knob, 100%, Android’s maximum
+   deepest dip on the way up 10.5 dB
+(turn: 34 s)
+PASS  no crash in the whole run  
+FAILED: media

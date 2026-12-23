@@ -1,0 +1,41 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:21:17.471 W/AudioFlinger( 1742): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:21:17.488 W/AudioFlinger( 1742): no wake lock to update, system not ready yet
+12-23 02:21:17.488 W/AudioFlinger( 1742): no wake lock to update, system not ready yet
+12-23 02:21:17.494 W/AudioFlinger( 1742): moveEffects() bad srcOutput 0
+12-23 02:21:17.511 W/AudioFlinger( 1742): no wake lock to update, system not ready yet
+12-23 02:21:17.517 W/AudioFlinger( 1742): no wake lock to update, system not ready yet
+12-23 02:21:31.109 W/AudioFlinger( 1742): power manager service died !!!
+12-23 02:21:33.691 W/AudioFlinger( 1742): systemReady called twice
+12-23 02:21:50.350 W/AudioFlinger( 1742): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:21:50.354 I/SwellLab( 4701): track got performance mode 0 at 48000
+12-23 02:21:50.492 I/SwellLab( 4701): playing track
+12-23 02:21:55.178 W/AudioFlinger( 1742): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:21:55.186 I/SwellLab( 4701): track got performance mode 0 at 48000
+12-23 02:21:55.186 I/SwellLab( 4701): playing track
+12-23 02:21:57.251 W/APM_AudioPolicyManager( 1742): unregisterEffect effect 19 enabled
+12-23 02:21:59.216 I/SwellLab( 4701): playing media
+12-23 02:22:03.805 I/SwellLab( 4701): playing media
+12-23 02:22:05.774 W/APM_AudioPolicyManager( 1742): unregisterEffect effect 35 enabled
+12-23 02:22:07.718 I/SwellLab( 4701): playing pool
+12-23 02:22:12.269 I/SwellLab( 4701): playing pool
+12-23 02:22:14.303 W/APM_AudioPolicyManager( 1742): unregisterEffect effect 51 enabled
+12-23 02:22:16.244 I/SwellLab( 4701): fast got performance mode 0 at 44100
+12-23 02:22:16.246 I/SwellLab( 4701): playing fast
+12-23 02:22:20.721 I/SwellLab( 4701): fast got performance mode 0 at 44100
+12-23 02:22:20.721 I/SwellLab( 4701): playing fast
+12-23 02:22:22.748 W/APM_AudioPolicyManager( 1742): unregisterEffect effect 67 enabled
+12-23 02:22:24.679 I/SwellLab( 4701): alarm got performance mode 0 at 48000
+12-23 02:22:24.682 I/SwellLab( 4701): playing alarm
+12-23 02:22:29.281 I/SwellLab( 4701): alarm got performance mode 0 at 48000
+12-23 02:22:29.284 I/SwellLab( 4701): playing alarm
+12-23 02:22:31.295 W/APM_AudioPolicyManager( 1742): unregisterEffect effect 83 enabled
+12-23 02:22:33.228 I/SwellLab( 4701): notification got performance mode 0 at 48000
+12-23 02:22:33.241 I/SwellLab( 4701): playing notification
+12-23 02:22:37.795 I/SwellLab( 4701): notification got performance mode 0 at 48000
+12-23 02:22:37.797 I/SwellLab( 4701): playing notification
+12-23 02:22:40.134 W/APM_AudioPolicyManager( 1742): unregisterEffect effect 99 enabled
+12-23 02:22:45.975 W/AudioFlinger( 1742): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:22:45.981 I/SwellLab( 4701): track got performance mode 0 at 48000
+12-23 02:22:45.985 I/SwellLab( 4701): playing track
