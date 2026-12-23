@@ -12,6 +12,7 @@ jobs:
       XDG_RUNTIME_DIR: /tmp/run-lab
     steps:
       - run: |
+          set +e +o pipefail
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends pulseaudio pulseaudio-utils libpulse0 libasound2-plugins strace >/dev/null 2>&1

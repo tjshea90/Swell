@@ -100,7 +100,7 @@ final class Volume {
     }
 
     void add(Listener l) {
-        listeners.add(l);
+        if (!listeners.contains(l)) listeners.add(l);
         watch();
         if (!on) followAndroid();
     }
