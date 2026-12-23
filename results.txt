@@ -1,0 +1,18 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- off
+PASS  off takes the boost away  -6.01 dB
+PASS  no service left  
+effects left in the mixer: 0
+will be started after a restart? True (True = no, switched off)
+PASS  off: less than a thousandth of a second of processor time in a minute  process still kept by Android: True; ms of processor time and wake-ups by thread: {}
+wakelocks/alarms/jobs naming it: 0 / 0 / 0
+(off: 91 s)
+PASS  no crash in the whole run  
+ALL PASSED
