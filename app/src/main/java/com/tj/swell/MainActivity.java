@@ -145,10 +145,7 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
     @Override
     public void onVolume(Volume v) {
         float position = v.scale().position(v.level());
-        int color = Look.color(position);
         knob.show(position, v.isOn(), Words.level(this, v), Words.meaning(this, v), Words.output(this, v), drawn);
-        quieter.show(v.isOn(), color, drawn);
-        power.show(v.isOn(), color, drawn);
-        louder.show(v.isOn(), color, drawn);
+        power.show(v.isOn(), Look.color(position), drawn);
     }
 }

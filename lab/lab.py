@@ -186,6 +186,13 @@ class Panel:
         sh('; '.join(c), timeout=120)
 
 
+    def swipe(self, right=True, ms=1200):
+        """A quick stroke over the top half of the knob: about 125 degrees, at the full frame rate."""
+        d = 120 * self.u if right else -120 * self.u
+        y = self.cy - 62 * self.u
+        sh(f'input swipe {self.cx - d:.0f} {y:.0f} {self.cx + d:.0f} {y:.0f} {ms}')
+
+
 def ui():
     sh('uiautomator dump /sdcard/ui.xml')
     return sh('cat /sdcard/ui.xml')

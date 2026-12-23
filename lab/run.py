@@ -180,7 +180,7 @@ def cost():
     check('on, nothing touched: Swell itself takes no processor time', r['boost, playing'][2] <= 1 and r['boost, silent'][2] == 0, str(r))
     keep('cost', r)
     open_app(); say(f'memory with the screen open: {pss():.1f} MB'); p = Panel()
-    sh(f'dumpsys gfxinfo {APP} reset'); p.turn(.3, .95); p.turn(.95, .4); g = sh(f'dumpsys gfxinfo {APP}')
+    sh(f'dumpsys gfxinfo {APP} reset'); [p.swipe(i % 2 == 0) for i in range(6)]; g = sh(f'dumpsys gfxinfo {APP}')
     say('turning: ' + ', '.join(re.findall(r'(?:Total frames rendered|Janky frames|50th percentile|90th percentile|95th percentile): [^\n]+', g)))
     time.sleep(2); sh(f'dumpsys gfxinfo {APP} reset'); time.sleep(10); g = sh(f'dumpsys gfxinfo {APP}')
     f = re.search(r'Total frames rendered: (\d+)', g); check('open but untouched: draws nothing', f and int(f.group(1)) <= 1, f.group(0) if f else '')

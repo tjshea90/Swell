@@ -3,10 +3,14 @@ package com.tj.swell;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
 import android.graphics.SweepGradient;
@@ -17,6 +21,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.animation.DecelerateInterpolator;
+import java.nio.ByteBuffer;
 import java.util.Random;
 
 /**
@@ -131,7 +136,7 @@ final class KnobView extends View {
 
     /** Where the row of keys goes: its middle and the space it has. */
     float keysX() {
-        return wide ? left + 175 * unit : getWidth() / 2f;
+        return wide ? left + 200 * unit : getWidth() / 2f;
     }
 
     float keysY() {
@@ -251,30 +256,28 @@ final class KnobView extends View {
         }
 
         // The light on the panel, as a mask with a little noise in it: a slow gradient this dark shows rings otherwise.
-        int gw = (w + 1) / 2, gh = (h + 1) / 2;
-        byte[] mask = new byte[gw * gh];
-        Random noise = new Random(1);
-        for (int y = 0, k = 0; y < gh; y++) {
-            for (int x = 0; x < gw; x++, k++) {
-                double r = Math.hypot(x * 2 - cx, y * 2 - cy) / unit;
-                double v = r < 90 ? 1 : r < 230 ? 1 - .65 * (r - 90) / 140 : r < 470 ? .35 * sq((470 - r) / 240) : 0;
-                mask[k] = (byte) Math.max(0, Math.min(255, v * 240 + noise.nextInt(12)));
-            }
-        }
-        glow = Bitmap.createBitmap(gw, gh, Bitmap.Config.ALPHA_8);
-        glow.copyPixelsFromBuffer(java.nio.ByteBuffer.wrap(padded(mask, gw, gh, glow.getRowBytes())));
+        glow = Bitmap.createBitmap((w + 1) / 2, (h + 1) / 2, Bitmap.Config.ALPHA_8);
+        Canvas l = new Canvas(glow);
+        l.scale(.5f, .5f);
+        Paint soft = new Paint();
+        soft.setShader(new RadialGradient(cx, cy, 470 * unit,
+                new int[] {0xF0000000, 0xF0000000, 0x9C000000, 0x54000000, 0x20000000, 0x08000000, 0},
+                new float[] {0, .19f, .34f, .49f, .68f, .84f, 1}, Shader.TileMode.CLAMP));
+        l.drawPaint(soft);
+        soft.setShader(new BitmapShader(noise(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
+        soft.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
+        l.setMatrix(null);
+        l.drawPaint(soft);
         shine = new SweepGradient(0, 0, shades(), null);
     }
 
-    private static double sq(double v) {
-        return v * v;
-    }
-
-    private static byte[] padded(byte[] mask, int w, int h, int row) {
-        if (row == w) return mask;
-        byte[] out = new byte[row * h];
-        for (int y = 0; y < h; y++) System.arraycopy(mask, y * w, out, y * row, w);
-        return out;
+    private static Bitmap noise() {
+        Bitmap b = Bitmap.createBitmap(64, 64, Bitmap.Config.ALPHA_8);
+        byte[] grain = new byte[b.getRowBytes() * 64];
+        Random r = new Random(1);
+        for (int i = 0; i < grain.length; i++) grain[i] = (byte) r.nextInt(13);
+        b.copyPixelsFromBuffer(ByteBuffer.wrap(grain));
+        return b;
     }
 
     /** How the room's light falls on the grip all around: brightest at the top left. */
@@ -304,6 +307,7 @@ final class KnobView extends View {
     // ---------------------------------------------------------------------------------------------- drawing
 
     private SweepGradient shine;
+    private final Matrix gripLight = new Matrix();
 
     @Override
     protected void onDraw(Canvas c) {
@@ -333,7 +337,7 @@ final class KnobView extends View {
         float end = position * light * (COLUMNS - 1);
         for (int i = 0; i < dotCount; i++) {
             int k = i * 4;
-            float lit = end - dots[k + 3] + .5f;
+            float lit = end - dots[k + 3] + 1;
             if (lit <= 0) return;   // the dots are in order
             float head = Math.max(0, 1 - Math.abs(end - dots[k + 3]) / 3);
             int color = Look.mix(Look.color(dots[k + 3] / (COLUMNS - 1)), Color.WHITE, head * .55f);
@@ -351,9 +355,8 @@ final class KnobView extends View {
         c.rotate(turn);
         paint.setColor(Color.BLACK);
         paint.setShader(shine);
-        gripLight.setRotate(-turn);
-        shine.setLocalMatrix(gripLight);
         c.translate(-grip.getWidth() / 2f, -grip.getHeight() / 2f);
+        gripLight.setRotate(-turn);
         gripLight.postTranslate(grip.getWidth() / 2f, grip.getHeight() / 2f);
         shine.setLocalMatrix(gripLight);
         c.drawBitmap(grip, 0, 0, paint);
@@ -375,8 +378,6 @@ final class KnobView extends View {
         c.drawLine(from, 0, to, 0, paint);
         c.restore();
     }
-
-    private final android.graphics.Matrix gripLight = new android.graphics.Matrix();
 
     private void drawWords(Canvas c, int color) {
         c.save();

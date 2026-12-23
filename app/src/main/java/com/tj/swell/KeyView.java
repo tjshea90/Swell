@@ -44,13 +44,18 @@ final class KeyView extends View {
         if (kind != POWER) setContentDescription(getResources().getString(kind == LOUDER ? R.string.louder : R.string.quieter));
     }
 
+    /** Lights the power key, or puts it out. The other two look the same at every level. */
     void show(boolean on, int color, boolean animate) {
-        float goal = on ? 1f : 0f;
-        this.color = color;
-        if (kind == POWER) setContentDescription(getResources().getString(on ? R.string.turn_off : R.string.turn_on));
-        if (kind == POWER) setSelected(on);
+        if (color != this.color) {
+            this.color = color;
+            invalidate();
+        }
+        setContentDescription(getResources().getString(on ? R.string.turn_off : R.string.turn_on));
+        if (on == isSelected() && animate) return;
+        setSelected(on);
         if (fade != null) fade.cancel();
-        if (animate && light != goal) {
+        float goal = on ? 1f : 0f;
+        if (animate) {
             fade = ValueAnimator.ofFloat(light, goal).setDuration(260);
             fade.addUpdateListener(a -> {
                 light = (float) a.getAnimatedValue();
@@ -59,14 +64,14 @@ final class KeyView extends View {
             fade.start();
         } else {
             light = goal;
+            invalidate();
         }
-        invalidate();
     }
 
     @Override
     protected void onSizeChanged(int w, int h, int oldW, int oldH) {
         float r = radius();
-        shadow = new RadialGradient(0, r * .2f, r * 1.3f, new int[] {0xCC000000, 0xB3000000, 0}, new float[] {0, .62f, 1},
+        shadow = new RadialGradient(0, r * .1f, r * 1.2f, new int[] {0xD9000000, 0xCC000000, 0}, new float[] {0, .72f, 1},
                 Shader.TileMode.CLAMP);
         rim = line(r, 0xFF74787D, 0xFF2B2D31, 0xFF1A1B1E);
         rimDown = line(r, 0xFF1A1B1E, 0xFF2B2D31, 0xFF5A5E63);
@@ -98,7 +103,7 @@ final class KeyView extends View {
         paint.setColor(Color.BLACK);
         if (!down) {
             paint.setShader(shadow);
-            c.drawCircle(0, r * .2f, r * 1.3f, paint);
+            c.drawCircle(0, r * .1f, r * 1.2f, paint);
         }
         paint.setShader(down ? rimDown : rim);
         c.drawCircle(0, 0, r, paint);

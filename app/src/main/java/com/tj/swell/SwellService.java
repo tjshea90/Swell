@@ -67,6 +67,8 @@ public final class SwellService extends Service implements Volume.Listener {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // Started again by Android, or by a restart of the tablet: the level first, then the notification that shows it.
+        if (Volume.wantedOn(this) && !volume.isOn()) volume.switchOn(Float.NaN);
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         } else {
@@ -78,7 +80,6 @@ public final class SwellService extends Service implements Volume.Listener {
             stopSelf();
             return START_NOT_STICKY;
         }
-        if (!volume.isOn()) volume.switchOn(Float.NaN);   // started again by Android, or by a tablet restart
         volume.add(this);
         if (QUIETER.equals(action)) volume.nudge(-PRESS);
         if (LOUDER.equals(action)) volume.nudge(PRESS);
