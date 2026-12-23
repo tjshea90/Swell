@@ -1,0 +1,8 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:29:32.582 W/AudioFlinger( 1744): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:29:32.649 W/AudioFlinger( 1744): no wake lock to update, system not ready yet
+12-23 02:29:32.654 W/AudioFlinger( 1744): no wake lock to update, system not ready yet
+12-23 02:29:32.664 W/AudioFlinger( 1744): moveEffects() bad srcOutput 0
+12-23 02:29:32.736 W/AudioFlinger( 1744): no wake lock to update, system not ready yet
+12-23 02:29:32.742 W/AudioFlinger( 1744): no wake lock to update, system not ready yet
