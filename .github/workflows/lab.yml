@@ -20,6 +20,8 @@ jobs:
   lab:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -45,8 +47,9 @@ jobs:
           SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
           yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1 || true
           $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;x86" >/dev/null
+          mkdir -p $ANDROID_AVD_HOME
           echo no | $SDKM/avdmanager create avd -n go -k "system-images;android-29;default;x86" -d "Nexus 7 2013" --force
-          printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.audioOutput=yes\nhw.keyboard=yes\nhw.mainKeys=no\n' >> ~/.android/avd/go.avd/config.ini
+          printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.audioOutput=yes\nhw.keyboard=yes\nhw.mainKeys=no\n' >> $ANDROID_AVD_HOME/go.avd/config.ini
       - name: Start the emulator as an Android 10 Go tablet
         run: |
           export QEMU_AUDIO_DRV=pa
@@ -69,12 +72,12 @@ jobs:
           PARTS: ${{ inputs.parts }}
         run: |
           export PATH=$PATH:$ANDROID_HOME/platform-tools
-          [ -n "$PARTS" ] || export PARTS=$(cat lab/PARTS)
+          [ -n "$PARTS" ] || export PARTS=$(grep -v "^#" lab/PARTS)
           python3 lab/run.py
       - name: Keep the results
         if: always()
         run: |
-          cp /tmp/emulator.log out/ || true
+          mkdir -p out; cp /tmp/emulator.log out/ || true
           cd out && rm -f *.wav.tmp && git init -q -b lab-results && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A && git commit -qm "Lab ${{ github.run_id }} of ${{ github.sha }}" 
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-results:lab-results-${{ github.run_number }}
