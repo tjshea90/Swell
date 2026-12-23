@@ -20,6 +20,7 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
 
     @Override
     protected void onCreate(Bundle saved) {
+        long a = System.nanoTime(); android.util.Log.i("Swell", "TIME process to onCreate " + (android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()) + " ms");
         super.onCreate(saved);
         volume = Volume.get(this);
         knob = new KnobView(this);
@@ -36,7 +37,8 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
                 return WindowInsets.CONSUMED;
             });
         }
-        setContentView(panel);
+        setContentView(panel); android.util.Log.i("Swell", "TIME onCreate " + (System.nanoTime() - a) / 1000000f + " ms");
+        getWindow().getDecorView().post(() -> android.util.Log.i("Swell", "TIME first frame laid out " + (System.nanoTime() - a) / 1000000f + " ms"));
     }
 
     /** The knob fills the panel; the keys sit where the drawing leaves room for them. */

@@ -268,6 +268,17 @@ def ram():
     sh(f'kill -10 {pid()}'); time.sleep(3); stage('after a garbage collection')
 
 
+def start():
+    say('--- start: where the time of a cold start goes')
+    stop_app(); prefs(False, 100); sh('logcat -c')
+    for app, screen in ((APP, '.MainActivity'), ('com.android.settings', '.Settings'), (LAB, '.Empty')):
+        ts = []
+        for i in range(5):
+            sh(f'am force-stop {app}'); time.sleep(1); ts += re.findall(r'TotalTime: (\d+)', sh(f'am start -W -n {app}/{screen}')); time.sleep(1.5)
+        say(f'{app}: {" ".join(ts)} ms')
+    say('\n'.join(re.findall(r'TIME .*', sh('logcat -d -s Swell'))[-12:]))
+
+
 def reboot():
     """An orderly restart, as from the power menu. Returns once Android says it has started."""
     up = lambda: float((re.findall(r'^([\d.]+) ', sh('cat /proc/uptime', timeout=10)) or ['1e9'])[0])
@@ -291,7 +302,7 @@ def restart():
     check('off before: not even started after a restart', not pid(), f'pid {pid()!r}')
 
 
-PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'ram': ram, 'restart': restart}
+PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'ram': ram, 'start': start, 'restart': restart}
 if __name__ == '__main__':
     device()
     for part in [p for p in os.environ.get('PARTS', 'look,sound').split(',') if p]:

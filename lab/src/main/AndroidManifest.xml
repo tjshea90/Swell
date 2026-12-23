@@ -4,5 +4,6 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <application android:label="Swell lab">
         <service android:name=".Player" android:exported="true" />
+        <activity android:name=".Empty" android:exported="true" />
     </application>
 </manifest>

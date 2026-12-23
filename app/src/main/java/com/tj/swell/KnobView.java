@@ -190,7 +190,10 @@ final class KnobView extends View {
 
     // ---------------------------------------------------------------------------------------------- what never moves
 
+    private static long t0;
+    private static void tick(String what) { long n = System.nanoTime(); android.util.Log.i("Swell", "TIME " + what + " " + (n - t0) / 10000 / 100f + " ms"); t0 = System.nanoTime(); }
     private void makeBitmaps(int w, int h) {
+        t0 = System.nanoTime();
         plate = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(plate);
         c.translate(cx, cy);
@@ -207,6 +210,7 @@ final class KnobView extends View {
         mark(c, p, Scale.NORMAL_END, R.string.mark_maximum);
         mark(c, p, 1f, R.string.mark_boost);
 
+        tick("dots");
         // The knob's shadow, its dark skirt, its bright edge and its turned face.
         p.setColor(Color.BLACK);
         p.setShader(new RadialGradient(0, 24, KNOB * 1.3f, new int[] {0xE6000000, 0xD9000000, 0}, new float[] {0, .58f, 1},
@@ -222,6 +226,7 @@ final class KnobView extends View {
                 Shader.TileMode.CLAMP));
         c.drawCircle(0, 0, edge, p);
 
+        tick("shadow, skirt, edge");
         float face = edge - 4;
         int[] grey = {96, 70, 40, 30, 44, 66, 88, 64, 42, 29, 42, 72, 96};
         float[] at = {0, .06f, .14f, .25f, .36f, .44f, .5f, .56f, .64f, .75f, .86f, .94f, 1};
@@ -233,6 +238,7 @@ final class KnobView extends View {
         c.drawCircle(0, 0, face, p);
         c.restore();
         p.setShader(null);
+        tick("sweep");
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(0.6f);
         Random groove = new Random(7);
@@ -240,6 +246,7 @@ final class KnobView extends View {
             p.setColor(groove.nextBoolean() ? 0x0EFFFFFF : 0x12000000);
             c.drawCircle(0, 0, r, p);
         }
+        tick("grooves");
         p.setStyle(Paint.Style.FILL);
         p.setShader(new RadialGradient(0, 0, face, new int[] {0x4D000000, 0, 0, 0x47000000}, new float[] {0, .5f, .82f, 1},
                 Shader.TileMode.CLAMP));
@@ -258,6 +265,7 @@ final class KnobView extends View {
             g.rotate(360f / GRIPS);
         }
 
+        tick("shade and grip");
         // The light on the panel, as a mask with a little noise in it: a slow gradient this dark shows rings otherwise.
         glow = Bitmap.createBitmap((w + 1) / 2, (h + 1) / 2, Bitmap.Config.ALPHA_8);
         Canvas l = new Canvas(glow);
@@ -272,6 +280,7 @@ final class KnobView extends View {
         l.setMatrix(null);
         l.drawPaint(soft);
         shine = new SweepGradient(0, 0, shades(), null);
+        tick("glow");
     }
 
     private static Bitmap noise() {
