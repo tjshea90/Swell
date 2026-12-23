@@ -35,8 +35,23 @@ public final class SwellService extends Service implements Volume.Listener {
 
     // ---------------------------------------------------------------------------------------------- the switch
 
-    static void switchOn(Context c, float start) {
-        Volume.get(c).switchOn(start);
+    static void switchOn(Context c) {
+        Volume.get(c).switchOn();
+        start(c);
+    }
+
+    static void switchOn(Context c, float level) {
+        Volume.get(c).switchOn(level);
+        start(c);
+    }
+
+    /** Android has ended the service while Swell was meant to be on. */
+    static void goOn(Context c) {
+        Volume.get(c).goOn();
+        start(c);
+    }
+
+    private static void start(Context c) {
         c.startForegroundService(new Intent(c, SwellService.class));
         comeBackAfterRestart(c, true);
     }
@@ -68,7 +83,7 @@ public final class SwellService extends Service implements Volume.Listener {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         // Started again by Android, or by a restart of the tablet: the level first, then the notification that shows it.
-        if (Volume.wantedOn(this) && !volume.isOn()) volume.switchOn(Float.NaN);
+        if (Volume.wantedOn(this) && !volume.isOn()) volume.goOn();
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         } else {

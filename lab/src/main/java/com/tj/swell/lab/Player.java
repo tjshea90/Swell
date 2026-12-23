@@ -36,6 +36,10 @@ public final class Player extends Service {
                 new NotificationChannel("lab", "lab", NotificationManager.IMPORTANCE_LOW));
         startForeground(1, new Notification.Builder(this, "lab").setSmallIcon(android.R.drawable.ic_media_play).build());
         String source = i.getStringExtra("source");
+        if ("volume".equals(source)) {   // what the volume panel would do: --ei stream 3 --ei step 7
+            getSystemService(android.media.AudioManager.class).setStreamVolume(i.getIntExtra("stream", 3), i.getIntExtra("step", 7), 0);
+            return START_NOT_STICKY;
+        }
         if (!i.getBooleanExtra("keep", false)) silence();
         if ("stop".equals(source)) {
             stopForeground(true);

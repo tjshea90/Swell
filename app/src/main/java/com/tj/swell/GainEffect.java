@@ -20,9 +20,12 @@ abstract class GainEffect {
     private static final int PRIORITY = 1000;
 
     /** The limiter that keeps a boosted sound clean: chosen by measuring, see docs/SOUND.md. */
-    private static final float LIMIT_DB = -4f, ATTACK_MS = 1f, RELEASE_MS = 60f, RATIO = 10f;
-    /** Sound is worked on in pieces of this length. Shorter costs more processor time, longer adds delay. */
-    private static final float PIECE_MS = 10f;
+    private static final float LIMIT_DB = -5f, ATTACK_MS = 1f, RELEASE_MS = 60f, RATIO = 10f;
+    /**
+     * Sound is worked on in pieces of this length. The effect holds four of them, and an output that hands over more at once
+     * than that breaks up: with 20 ms even the large buffers that some tablets use for music fit.
+     */
+    private static final float PIECE_MS = 20f;
 
     abstract AudioEffect effect();
 

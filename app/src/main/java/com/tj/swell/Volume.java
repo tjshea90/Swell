@@ -28,6 +28,10 @@ final class Volume {
     private static final int MEDIA = AudioManager.STREAM_MUSIC;
     /** Android's own broadcast for "a volume has changed". Not in the public list, but unchanged since Android 1.5. */
     private static final String VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION";
+    /** The same for "Do not disturb has let the sound go again", which comes without the one above. */
+    private static final String MUTE_CHANGED = "android.media.STREAM_MUTE_CHANGED_ACTION";
+    /** AudioManager.FLAG_SHOW_UI_WARNINGS: show Android's hearing warning (headphones), but not the volume panel. */
+    private static final int SHOW_WARNING = 1 << 10;
     /** Android needs a moment to pass a new step on to the mixer; the gain waits for it so that nothing gets louder first. */
     private static final int STEP_SETTLE_MS = 30;
     /** At one of Android's own steps the effect has nothing to do and is rested once the knob has been still this long. */
@@ -121,19 +125,53 @@ final class Volume {
 
     // ---------------------------------------------------------------------------------------------- on and off
 
-    /** @param start the level to begin with, or NaN for the one that was set last. */
-    void switchOn(float start) {
-        if (!on) {
-            on = true;
-            prefs.edit().putBoolean("on", true).apply();
-            nextTry = 0;
-            effectWorks = true;
-            watch();
-        }
-        // Headphones begin at Android's own volume; only the speaker's level is remembered.
-        float last = output == Output.SPEAKER ? prefs.getFloat("level", level) : level;
-        set(Float.isNaN(start) ? last : start);
+    /** The owner switches on: at the level set last. Headphones begin at Android's own volume. */
+    void switchOn() {
+        begin();
+        set(output == Output.SPEAKER ? prefs.getFloat("level", level) : level);
         settle();
+    }
+
+    /** The owner turns the knob or presses a key while Swell is off: on, starting there. */
+    void switchOn(float start) {
+        begin();
+        set(start);
+    }
+
+    /** Swell was on and its process has started again. The old level counts only if nobody has moved the volume since. */
+    void goOn() {
+        begin();
+        backToSaved();
+    }
+
+    private void begin() {
+        if (on) return;
+        findOutput();
+        followAndroid();
+        on = true;
+        prefs.edit().putBoolean("on", true).apply();
+        nextTry = 0;
+        effectWorks = true;
+        watch();
+    }
+
+    private void backToSaved() {
+        float saved = output == Output.SPEAKER ? prefs.getFloat("level", level) : level;
+        if (level > 0 && scale.plan(saved).step == step) {
+            set(saved);
+            settle();
+        } else {
+            stayWithAndroid();
+        }
+    }
+
+    /** One of Android's own steps: nothing for the effect to do. */
+    private void stayWithAndroid() {
+        main.removeCallbacks(applyGain);
+        gain = 0;
+        if (effect != null) effect.rest();
+        effectWorks = true;
+        tell();
     }
 
     void switchOff() {
@@ -210,7 +248,7 @@ final class Volume {
     private final Runnable applyGain = this::applyGain;
 
     private void applyGain() {
-        if (!on) return;
+        if (!on || main.hasCallbacks(switchOutput)) return;   // between two outputs: neither one's gain
         boolean works = effect != null && effect.set(gain);
         if (!works && SystemClock.elapsedRealtime() >= nextTry) {
             // Android's sound service has restarted, or something took the effect: once more with a new one.
@@ -233,7 +271,7 @@ final class Volume {
 
     private void setStep(int to) {
         try {
-            audio.setStreamVolume(MEDIA, to, 0);
+            audio.setStreamVolume(MEDIA, to, SHOW_WARNING);
         } catch (SecurityException e) {
             Log.w(TAG, "Android kept its volume (Do not disturb)", e);
         }
@@ -255,20 +293,23 @@ final class Volume {
 
     private void onAndroidVolume() {
         if (audio.getStreamVolume(MEDIA) == step) return;
+        if (on && (main.hasCallbacks(switchOutput) || currentOutput() != output)) {
+            outputsChanged();   // the volume of other headphones, not a change of this one
+            return;
+        }
         followAndroid();
         if (on) {
-            main.removeCallbacks(applyGain);
-            gain = 0;
-            if (effect != null) effect.rest();
+            stayWithAndroid();
             remember();
+        } else {
+            tell();
         }
-        tell();
     }
 
     private final BroadcastReceiver volumeChanged = new BroadcastReceiver() {
         @Override
         public void onReceive(Context c, Intent i) {
-            onAndroidVolume();
+            if (VOLUME_CHANGED.equals(i.getAction()) || step == 0) onAndroidVolume();
         }
     };
 
@@ -285,7 +326,7 @@ final class Volume {
     };
 
     private void outputsChanged() {
-        if (currentOutput() == output) return;
+        if (currentOutput() == output && !main.hasCallbacks(switchOutput)) return;
         // Nobody wants the speaker's boost in their ears, not even for a moment.
         if (on && effect != null) effect.rest();
         main.removeCallbacks(switchOutput);
@@ -297,16 +338,8 @@ final class Volume {
     private void switchOutput() {
         findOutput();
         followAndroid();
-        if (on && output == Output.SPEAKER) {
-            set(prefs.getFloat("level", level));
-            settle();
-        } else {
-            if (on) {
-                gain = 0;
-                if (effect != null) effect.rest();
-            }
-            tell();
-        }
+        if (on) backToSaved();
+        else tell();
     }
 
     /** An app has started or stopped playing: the moment to see whether Android still has the effect. */
@@ -323,7 +356,9 @@ final class Volume {
         if (want == watching) return;
         watching = want;
         if (want) {
-            context.registerReceiver(volumeChanged, new IntentFilter(VOLUME_CHANGED));
+            IntentFilter volumes = new IntentFilter(VOLUME_CHANGED);
+            volumes.addAction(MUTE_CHANGED);
+            context.registerReceiver(volumeChanged, volumes);
             audio.registerAudioDeviceCallback(outputs, main);
             audio.registerAudioPlaybackCallback(playing, main);
         } else {

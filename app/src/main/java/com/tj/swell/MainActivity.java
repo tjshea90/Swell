@@ -76,7 +76,7 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
     protected void onStart() {
         super.onStart();
         // Android may have ended the service while Swell was meant to be on.
-        if (Volume.wantedOn(this) && !volume.isOn()) SwellService.switchOn(this, Float.NaN);
+        if (Volume.wantedOn(this) && !volume.isOn()) SwellService.goOn(this);
         drawn = false;
         volume.add(this);
         onVolume(volume);
@@ -96,7 +96,7 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
             SwellService.switchOff(this);
         } else {
             askForNotification();
-            SwellService.switchOn(this, Float.NaN);
+            SwellService.switchOn(this);
         }
     }
 
@@ -114,7 +114,10 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
 
     private void nudge(int count) {
         if (volume.isOn()) volume.nudge(count);
-        else SwellService.switchOn(this, volume.scale().nudge(volume.level(), count));
+        else {
+            SwellService.switchOn(this, volume.scale().nudge(volume.level(), count));
+            volume.settle();
+        }
     }
 
     /** With Swell in front, the tablet's volume keys turn the knob, past Android's own ends too. */

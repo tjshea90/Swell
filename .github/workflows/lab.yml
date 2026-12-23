@@ -42,7 +42,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends pulseaudio pulseaudio-utils python3-numpy libpulse0 >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends pulseaudio pulseaudio-utils python3-numpy libpulse0 xvfb libxcb-cursor0 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 >/dev/null
           mkdir -p -m 700 $XDG_RUNTIME_DIR
           pulseaudio --start --exit-idle-time=-1 || true
           pactl load-module module-null-sink sink_name=lab rate=48000 && pactl set-default-sink lab && pactl list short sinks
@@ -54,8 +54,10 @@ jobs:
           printf 'hw.lcd.width=600\nhw.lcd.height=1024\nhw.lcd.density=170\nhw.ramSize=2048\nhw.cpu.ncore=4\nhw.audioOutput=yes\nhw.keyboard=yes\nhw.mainKeys=no\n' >> $ANDROID_AVD_HOME/go.avd/config.ini
       - name: Start the emulator as an Android 10 Go tablet
         run: |
-          export QEMU_AUDIO_DRV=pa
-          nohup $ANDROID_HOME/emulator/emulator -avd go -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -memory 2048 -cores 4 \
+          # The emulator without a window has no sound at all, so it gets a window on a screen that nobody sees.
+          Xvfb :9 -screen 0 1280x1200x24 >/dev/null 2>&1 &
+          export DISPLAY=:9; sleep 2
+          nohup $ANDROID_HOME/emulator/emulator -avd go -gpu swiftshader_indirect -no-snapshot -no-boot-anim -memory 2048 -cores 4 \
             -skin 600x1024 -audio pa > /tmp/emulator.log 2>&1 &
           export PATH=$PATH:$ANDROID_HOME/platform-tools
           timeout 240 adb wait-for-device

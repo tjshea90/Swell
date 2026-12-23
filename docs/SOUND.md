@@ -26,7 +26,7 @@ works for any app with the ordinary `MODIFY_AUDIO_SETTINGS` permission (AOSP `Au
 - When any app switches on an effect of its own (many players bring an equalizer), Android suspends the effects on session 0.
   `LoudnessEnhancer` and `Equalizer`, which most booster apps use, then go silent. `DynamicsProcessing` is one of the few that are
   never suspended there (AOSP `EffectChain::isEffectEligibleForSuspend`).
-- It takes any gain, up and down, in fractions of a dB, and cross-fades from one 5 ms piece to the next: no clicks.
+- It takes any gain, up and down, in fractions of a dB, and cross-fades from one 10 ms piece to the next: no clicks.
 - It brings a limiter.
 - While it exists, Android gives no new player the low-latency path that goes around effects (AOSP
   `EffectChain::checkOutputFlagCompatibility`), so sounds started after Swell was switched on are reached as well.
@@ -36,18 +36,22 @@ works for any app with the ordinary `MODIFY_AUDIO_SETTINGS` permission (AOSP `Au
 ## The limiter
 
 Sound cannot go over full scale. Without a limiter a boost of 8 dB cuts the tops off everything loud, which sounds harsh. The
-effect's limiter works on the average level of 10 ms pieces, so its threshold is a compromise between loudness and distortion.
+effect's limiter works on the average level of 20 ms pieces, so its threshold is a compromise between loudness and distortion.
 It was chosen with a copy of Android's algorithm in numpy, on speech and on eight pieces of music (all at +7.96 dB):
 
 | Threshold | Speech gains | Ordinary music gains | Already very loud music gains | Worst share of cut-off samples |
 | - | - | - | - | - |
-| none | 7.4 to 7.9 dB | 7.2 to 7.6 | 5.7 to 5.9 | 47 % |
-| -2 dB (Android's default) | 7.4 to 7.9 | 6.6 to 7.4 | 4.1 to 4.6 | 19 % |
-| **-4 dB (used)** | **7.3 to 7.8** | **5.7 to 7.1** | **2.7 to 3.3** | **6 %** |
-| -6 dB | 6.7 to 7.8 | 4.5 to 6.3 | 1.0 to 1.6 | 1.5 % |
+| none | 7.4 to 7.9 dB | 7.2 to 7.6 | 5.7 to 5.9 | 48 % |
+| -2 dB (Android's default) | 7.4 to 7.9 | 7.0 to 7.5 | 4.4 to 5.2 | 25 % |
+| **-5 dB (used)** | **7.3 to 7.8** | **6.0 to 7.1** | **2.4 to 3.4** | **4 %** |
+| -8 dB | 6.4 to 7.5 | 4.2 to 6.0 | -0.2 to 0.9 | 0.4 % |
 
 With 1 ms attack, 60 ms release and 10:1 every one of them still gets louder over the whole boost part of the knob. Music that is
 already mastered to the limit has no room left; it gains less, on any device, with any app.
+
+The pieces are 20 ms, not Android's default of 10: the effect holds four pieces, and an output that hands over more than that at
+once loses the rest and breaks up (AOSP `DPFrequency.cpp`, `SHCircularBuffer.h`). Four times 20 ms covers the large buffers that
+some tablets use for music. It delays the sound by about 20 ms, which nobody can see in a video.
 
 ## What it cannot reach
 
@@ -56,6 +60,12 @@ already mastered to the limit has no room left; it gains less, on any device, wi
 - A game that was already running on the low-latency path when Swell was switched on is reached after it is started again.
 - Sound that never passes Android's mixer: phone calls, and apps in exclusive mode (AAudio MMAP).
 - The hardware. A small speaker may simply not get louder near its end.
+
+- If Android's sound service crashes while an app goes on playing, the gain is back when any app next starts or stops
+  playing, or when the knob moves.
+
+**Alarms too.** The effect sits behind every sound, so the quiet part of the knob also turns down alarms and notifications, on top of
+their own volume. Switch Swell off, or turn it up to the lowest step, if the tablet has to wake you.
 
 ## Headphones
 

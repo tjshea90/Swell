@@ -45,6 +45,8 @@ final class KnobView extends View {
     private static final float KNOB = 150f, RING = KNOB + 32f, SKIRT = 15f;
     /** The knob catches lightly at Android's lowest step and at its maximum; this much of a turn gets it past. */
     private static final float CATCH = 0.012f;
+    /** Further in than this a finger turns the knob less than it moves around it. */
+    private static final float GRIPPED = 90f;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint bitmaps = new Paint(Paint.FILTER_BITMAP_FLAG);
@@ -66,6 +68,7 @@ final class KnobView extends View {
     private String level = "", meaning = "", output = "";
 
     private boolean turning;
+    private int finger;
     private float lastAngle, held;
 
     KnobView(Context c) {
@@ -420,25 +423,32 @@ final class KnobView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        float x = e.getX() - cx, y = e.getY() - cy, r = (float) Math.hypot(x, y) / unit;
-        float angle = (float) Math.toDegrees(Math.atan2(y, x));
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                if (r > RING + 88) return false;
+                if (reach(e, 0) > RING + 88) return false;
                 turning = true;
-                if (move != null) move.end();
-                lastAngle = angle;
+                if (move != null) move.cancel();
+                position = target;
+                invalidate();
+                follow(e, 0);
                 held = 0;
                 return true;
             case MotionEvent.ACTION_MOVE:
-                if (!turning) return false;
-                float d = angle - lastAngle;
+                int i = turning ? e.findPointerIndex(finger) : -1;
+                if (i < 0) return turning;
+                float angle = angle(e, i), d = angle - lastAngle;
                 if (d > 180) d -= 360;
                 if (d < -180) d += 360;
                 lastAngle = angle;
                 // Close to the middle a small move is a large angle: the knob should not run away there.
-                if (r < 50) d *= r / 50;
+                float r = reach(e, i);
+                if (r < GRIPPED) d *= r / GRIPPED;
                 turnBy(d / SWEEP);
+                return true;
+            case MotionEvent.ACTION_POINTER_UP:
+                // The finger that turned it has gone: another one goes on from where it is, without a jump.
+                int gone = e.getActionIndex();
+                if (turning && e.getPointerId(gone) == finger) follow(e, gone == 0 ? 1 : 0);
                 return true;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
@@ -449,6 +459,19 @@ final class KnobView extends View {
             default:
                 return turning;
         }
+    }
+
+    private void follow(MotionEvent e, int index) {
+        finger = e.getPointerId(index);
+        lastAngle = angle(e, index);
+    }
+
+    private float angle(MotionEvent e, int index) {
+        return (float) Math.toDegrees(Math.atan2(e.getY(index) - cy, e.getX(index) - cx));
+    }
+
+    private float reach(MotionEvent e, int index) {
+        return (float) Math.hypot(e.getX(index) - cx, e.getY(index) - cy) / unit;
     }
 
     private void turnBy(float d) {

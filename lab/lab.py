@@ -121,9 +121,19 @@ def stop_app():
     time.sleep(.3)
 
 
+def android_volume(step, stream=3):
+    sh(f'am start-foreground-service -n {LAB}/.Player --es source volume --ei stream {stream} --ei step {step}')
+
+
+def plan_step(level):
+    return 15 if level >= 100 else max(1, math.ceil(level * 15 / 100 - .005))
+
+
 def set_level(level, wait=1.3):
-    """Exactly this level, through the saved setting: stop, write, start."""
+    """Exactly this level, through the saved setting: stop, write, start. Swell only goes back to a saved level if Android's
+    own volume still belongs to it, so that comes first."""
     stop_app()
+    android_volume(plan_step(level))
     prefs(True, level)
     sh(f'am start-foreground-service -n {APP}/.SwellService')
     time.sleep(wait)

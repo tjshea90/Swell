@@ -35,7 +35,7 @@ def device():
 
 def look():
     say('--- look')
-    stop_app(); sh(f'pm clear {APP}'); sh('cmd media_session volume --stream 3 --set 7')
+    stop_app(); sh(f'pm clear {APP}'); android_volume(7)
     t = sh(f'am start -W -n {APP}/.MainActivity'); say('cold start: ' + ' '.join(re.findall(r'(?:TotalTime|WaitTime): \d+', t)))
     time.sleep(2); shot('1-off'); say(f'off: {words()}')
     p = Panel()
@@ -56,7 +56,7 @@ def sound():
     stop_app(); prefs(False, 100)
     play('track', -20); curve = {}
     for i in (1, 2, 3, 4, 5, 8, 10, 12, 14, 15):
-        sh(f'cmd media_session volume --stream 3 --set {i}'); time.sleep(.5); curve[i] = tone_db(tape.take(.7))
+        android_volume(i); time.sleep(.5); curve[i] = tone_db(tape.take(.7))
     top = curve[15]
     say('Android alone, dB against its maximum: ' + '  '.join(f'{i}:{curve[i] - top:.1f}' for i in curve)); keep('android', curve)
     # the full curve comes from Android itself
@@ -89,7 +89,7 @@ def sound():
 def sources():
     say('--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right; at the lowest step -20 dB)')
     for s, fx in (('track', False), ('media', False), ('pool', False), ('fast', False), ('alarm', False), ('notification', False), ('track', True), ('media', True)):
-        set_level(100); sh('cmd media_session volume --stream 4 --set 7; cmd media_session volume --stream 5 --set 7')
+        set_level(100); android_volume(7, 4); android_volume(7, 5)
         play(s, -26, fx=fx); a = tone_db(tape.take(.8)); set_level(200); b = tone_db(tape.take(.8))
         play(s, -26, fx=fx); b2 = tone_db(tape.take(.8))
         check(f"{s}{' with its own equalizer' if fx else ''}", abs(b2 - a - 6.02) < .7, f'already playing {b - a:+.2f} dB, started afterwards {b2 - a:+.2f} dB')
@@ -160,6 +160,11 @@ def keep_on():
     if tid:
         sh(f'am stack remove {tid.group(1)}; am task remove {tid.group(1)}'); time.sleep(1.5)
     check('swiped away: goes on', abs(tone_db(tape.take(.7)) - ref) < .5, f'task {tid.group(1) if tid else None}')
+    # Android's volume was moved while Swell's process was gone: it must not go back to the old boost
+    set_level(200); stop_app(); android_volume(3); sh(f'am start-foreground-service -n {APP}/.SwellService'); time.sleep(1.5)
+    check('volume lowered while Swell was gone: it stays low', step() == 3, f'step {step()}')
+    set_level(200); android_volume(0); time.sleep(1); check('muted: stays muted', step() == 0, f'step {step()}'); sh('input keyevent VOLUME_UP'); time.sleep(1)
+    check('and comes back at Android\'s step', step() == 1 and abs(saved_level() - LOW) < .1, f'step {step()}, knob {saved_level()}')
     stop_play()
 
 
@@ -170,7 +175,7 @@ def cost():
         t0 = [ticks(p) if p else 0 for p in a]; time.sleep(sec); t1 = [ticks(p) if p else 0 for p in a]
         d = [(y or 0) - (x or 0) for x, y in zip(t0, t1)]
         say(f'{label}: sound service {d[0] / sec:.2f} %, sound driver {d[1] / sec:.2f} %, Swell {d[2] / sec:.2f} % of one core'); return d
-    stop_app(); prefs(False, 100); sh('cmd media_session volume --stream 3 --set 15'); play('track', -20); time.sleep(1)
+    stop_app(); prefs(False, 100); android_volume(15); play('track', -20); time.sleep(1)
     r = {}
     r['android alone, playing'] = cpu(30, 'Android alone, sound playing')
     set_level(150); time.sleep(1); r['boost, playing'] = cpu(30, 'Swell at 150, sound playing')
