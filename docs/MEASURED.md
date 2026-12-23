@@ -48,8 +48,7 @@ crosses one of Android's own steps the level is up to 0.9 dB off for less than 0
 Skips in the sound (moments where a piece of the tone is missing), in ten seconds each: none with Swell at 100, 101 or 200, while the
 emulator by itself had between 8 and 15. When the effect starts for the first time, or anew, the sound skips for about a third
 of a second (about 15 gaps of under a millisecond): Android's effect fills its buffer that way when the size of the output's buffer is
-not a multiple of 512 frames. The emulator's is 1056. With 1024 or 2048 there is
-no gap, with 960 a single one of 9 ms (worked out from Android's source, not measured).
+not a multiple of 512 frames. The emulator's is 1056. With 1024 or 2048 there is no gap, with 960 a single one of 9 ms (worked out from Android's source, not measured).
 
 ## What it costs
 
@@ -63,10 +62,10 @@ no gap, with 960 a single one of 9 ms (worked out from Android's source, not mea
 The effect's own work is lost in the noise between two runs. It is done only while something plays.
 
 - Memory: 8 MB while Swell is on and its screen has not been opened since the start, 21 MB once it has been.
-
 - The APK is 58 KB.
 - Open and not touched, the screen draws nothing: 0 frames in 10 s.
-- Start to first picture: 1.1 to 1.3 s on the emulator, no faster when compiled in advance, so there is nothing to gain from a speed profile.
+- From not running to the first picture: 1.1 to 1.2 s. An empty app needs 0.8 s on this emulator. Compiling Swell in advance changed nothing, so
+  it has no speed profile.
 
 ## Staying on, and letting go
 

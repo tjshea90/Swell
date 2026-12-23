@@ -269,14 +269,13 @@ def ram():
 
 
 def start():
-    say('--- start: where the time of a cold start goes')
+    say('--- start: from not running to the first picture, next to Android\'s settings (always half awake) and an empty app')
     stop_app(); prefs(False, 100); sh('logcat -c')
     for app, screen in ((APP, '.MainActivity'), ('com.android.settings', '.Settings'), (LAB, '.Empty')):
         ts = []
         for i in range(5):
             sh(f'am force-stop {app}'); time.sleep(1); ts += re.findall(r'TotalTime: (\d+)', sh(f'am start -W -n {app}/{screen}')); time.sleep(1.5)
         say(f'{app}: {" ".join(ts)} ms')
-    say('\n'.join(re.findall(r'TIME .*', sh('logcat -d -s Swell'))[-12:]))
 
 
 def reboot():

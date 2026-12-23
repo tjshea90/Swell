@@ -1,17 +1,16 @@
 # Handoff
 
-**State (2026-12-23):** version 1.0 is written, builds on Actions, and is being measured on the emulator. Not released yet.
+**State (2026-12-23):** version 1.0 is finished, tested in the emulator lab and signed with its own key. `main` is what is released;
+pushing a new version to `main` releases it (`docs/BUILD.md`).
 
-- **Done:** sound engine (`Scale`, `GainEffect`, `Volume`, `SwellService`, `RestartReceiver`), screen (`KnobView`, `KeyView`,
-  `MainActivity`, `Look`, `Words`), icons (`tools/make_icon.py`), unit tests, an independent review with its six findings fixed,
-  the Build workflow, the emulator lab with sound recorded from the emulator's output.
-- **In progress:** lab parts `sound`, `sources`, `turn` (run 4 is the first that can hear anything: the emulator needs a window,
-  under Xvfb, because its headless build has no PulseAudio). Then `off`, `keep`, `cost`, `restart`.
-- **Next, exactly:** read the newest `lab-results-<n>` branch (`results.txt` first), fix what fails, put three screenshots
-  (`docs/quiet.png`, `normal.png`, `boost.png`) and `docs/MEASURED.md` in place (the README already links them), then the release.
-- **Waiting on Tj:** where the signing key is kept (in this repository, or as repository secrets). `docs/BUILD.md` describes the
-  secrets way. The key exists outside the repository; its certificate is `docs/CERTIFICATE.txt`. Do not make a second key.
-- **After the answer:** write `.github/workflows/release.yml` (build, sign, check the certificate, publish the APK as release
-  `v1.0`), merge `claude/build-v1` into `main`.
-- **How to resume:** read `CLAUDE.md`, then `git log` on `claude/build-v1` (the work branch), then the newest runs under Actions.
-  Start a lab run by changing `lab/PARTS` (first line: the parts) on a `claude/...` branch.
+- **Done:** the app, its unit tests, an independent review with its findings fixed, the Build, Lab and Release workflows, the measurements
+  (`docs/MEASURED.md`), pictures, release notes.
+- **Not proven:** anything on the real tablet. Ask the owner how it goes there: how loud the speaker gets at 250 %, whether the quiet
+  part reaches low enough, whether the knob turns smoothly, whether every app follows.
+- **In progress:** nothing.
+- **Next, exactly:** wait for what the owner finds on the tablet. Do not add anything unasked (`CLAUDE.md`).
+- **Files:** the sound part is `GainEffect`, `Volume`, `Scale`, `SwellService`, `RestartReceiver`; the screen is `MainActivity`, `KnobView`,
+  `KeyView`, `Look`, `Words`; all in `app/src/main/java/com/tj/swell/`. The icon comes from `tools/make_icon.py`. The lab is in `lab/`.
+- **How to resume:** read `CLAUDE.md`, then `git log`, then `docs/SOUND.md` before touching the sound part. Work on a `claude/...`
+  branch: every push builds, and a commit that changes `lab/PARTS` (first line: the parts, a space starts another emulator) runs the lab
+  and puts its results on branches `lab-results-<run>-<parts>`. Delete those when they have been read.
