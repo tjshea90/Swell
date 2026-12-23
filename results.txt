@@ -1,0 +1,23 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- cost
+Android alone, sound playing: sound service 1.67 %, sound driver 1.67 %, Swell 0.00 % of one core
+Swell at 150, sound playing: sound service 2.17 %, sound driver 3.00 %, Swell 0.07 % of one core
+memory while on, screen never opened: 7.8 MB
+Swell at 100 (effect resting), sound playing: sound service 1.67 %, sound driver 1.63 %, Swell 0.00 % of one core
+Swell at 150, nothing playing: sound service 0.00 %, sound driver 0.00 %, Swell 0.00 % of one core
+FAIL  on, nothing touched: Swell itself takes no processor time  {'android alone, playing': [50, 50, 0], 'boost, playing': [65, 90, 2], 'at 100, playing': [50, 49, 0], 'boost, silent': [0, 0, 0]}
+memory with the screen open: 19.5 MB
+turning: Total frames rendered: 285, Janky frames: 269 (94.39%), 50th percentile: 28ms, 90th percentile: 40ms, 95th percentile: 44ms
+PASS  open but untouched: draws nothing  Total frames rendered: 0
+memory after leaving the screen, still on: 21.2 MB
+cold starts, ms: 1061 1173 1203 1079 1322
+(cost: 181 s)
+PASS  no crash in the whole run  
+FAILED: on, nothing touched: Swell itself takes no processor time
