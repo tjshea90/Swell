@@ -1,0 +1,32 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- look
+cold start: TotalTime: 1351 WaitTime: 1351
+off: Volume knob, 47%, Off. Android sets the volume.
+turned on by the knob: Volume knob, 72%, Android’s normal range
+3-quiet: Volume knob, 2.4%, Quieter than Android’s lowest step
+4-normal: Volume knob, 64%, Android’s normal range
+5-maximum: Volume knob, 100%, Android’s maximum
+6-boost: Volume knob, 188%, Louder than Android’s maximum
+7-full: Volume knob, 250%, Louder than Android’s maximum
+sideways: Volume knob, 250%, Louder than Android’s maximum
+PASS  no crash  
+(look: 52 s)
+--- turn: the knob is turned while the tone plays
+up: -20.0 -> -12.6 dB in 4640 ms; biggest step in 5 ms +98.4 / -96.7 dB; Volume knob, 236%, Louder than Android’s maximum
+   deepest dip on the way up 100.0 dB
+back: -12.6 -> -20.0 dB in 4620 ms; biggest step in 5 ms +14.0 / -14.0 dB; Volume knob, 100%, Android’s maximum
+   highest rise on the way down 14.0 dB
+down: -20.0 -> -59.9 dB in 4800 ms; biggest step in 5 ms +7.6 / -9.1 dB; Volume knob, 20%, Android’s normal range
+   highest rise on the way down 9.2 dB
+up2: -59.9 -> -20.0 dB in 4740 ms; biggest step in 5 ms +7.3 / -7.5 dB; Volume knob, 100%, Android’s maximum
+   deepest dip on the way up 9.3 dB
+(turn: 31 s)
+PASS  no crash in the whole run  
+ALL PASSED
