@@ -1,0 +1,77 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:33:47.255 W/AudioFlinger( 1779): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:33:47.348 W/AudioFlinger( 1779): moveEffects() bad srcOutput 0
+12-23 02:33:47.353 W/AudioFlinger( 1779): no wake lock to update, system not ready yet
+12-23 02:33:47.359 W/AudioFlinger( 1779): no wake lock to update, system not ready yet
+12-23 02:33:47.366 W/AudioFlinger( 1779): no wake lock to update, system not ready yet
+12-23 02:33:47.385 W/AudioFlinger( 1779): no wake lock to update, system not ready yet
+12-23 02:33:47.388 W/AudioFlinger( 1779): no wake lock to update, system not ready yet
+12-23 02:33:50.524 W/AudioFlinger( 1779): no wake lock to update, system not ready yet
+12-23 02:34:06.240 W/AudioFlinger( 1779): systemReady called twice
+12-23 02:34:25.033 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:34:25.085 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:34:25.397 I/SwellLab( 4328): own equalizer on session 9: true
+12-23 02:34:25.397 I/SwellLab( 4328): playing track
+12-23 02:34:29.787 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 19 enabled
+12-23 02:34:29.804 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:34:29.807 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:34:29.814 I/SwellLab( 4328): own equalizer on session 17: true
+12-23 02:34:29.814 I/SwellLab( 4328): playing track
+12-23 02:34:32.318 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 67 enabled
+12-23 02:34:34.181 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 51 enabled
+12-23 02:34:34.301 I/SwellLab( 4328): own equalizer on session 25: true
+12-23 02:34:34.301 I/SwellLab( 4328): playing media
+12-23 02:34:38.843 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 83 enabled
+12-23 02:34:38.944 I/SwellLab( 4328): own equalizer on session 33: true
+12-23 02:34:38.944 I/SwellLab( 4328): playing media
+12-23 02:34:41.424 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 131 enabled
+12-23 02:34:43.214 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 115 enabled
+12-23 02:34:43.244 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:34:43.251 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:34:43.252 I/SwellLab( 4328): playing track
+12-23 02:34:48.820 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 147 enabled
+12-23 02:34:48.843 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:34:48.885 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:34:48.889 I/SwellLab( 4328): playing track
+12-23 02:34:59.912 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 227 enabled
+12-23 02:35:01.717 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:35:01.765 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:35:01.767 I/SwellLab( 4328): playing track
+12-23 02:35:07.286 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 243 enabled
+12-23 02:35:07.298 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:35:07.309 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:35:07.315 I/SwellLab( 4328): playing track
+12-23 02:35:18.363 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 323 enabled
+12-23 02:35:20.200 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:35:20.220 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:35:20.245 I/SwellLab( 4328): playing track
+12-23 02:35:40.358 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 339 enabled
+12-23 02:35:40.722 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 371 enabled
+12-23 02:35:42.900 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:35:42.951 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:35:42.954 I/SwellLab( 4328): playing track
+12-23 02:35:47.596 W/AudioFlinger( 1779): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:35:47.601 I/SwellLab( 4328): track got performance mode 0 at 48000
+12-23 02:35:47.607 I/SwellLab( 4328): playing track
+12-23 02:35:49.634 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 387 enabled
+12-23 02:35:51.771 I/SwellLab( 4328): playing media
+12-23 02:35:56.435 I/SwellLab( 4328): playing media
+12-23 02:35:58.374 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 403 enabled
+12-23 02:36:00.388 I/SwellLab( 4328): playing pool
+12-23 02:36:05.034 I/SwellLab( 4328): playing pool
+12-23 02:36:07.081 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 419 enabled
+12-23 02:36:09.109 I/SwellLab( 4328): fast got performance mode 0 at 44100
+12-23 02:36:09.119 I/SwellLab( 4328): playing fast
+12-23 02:36:13.664 I/SwellLab( 4328): fast got performance mode 0 at 44100
+12-23 02:36:13.666 I/SwellLab( 4328): playing fast
+12-23 02:36:15.645 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 435 enabled
+12-23 02:36:17.711 I/SwellLab( 4328): alarm got performance mode 0 at 48000
+12-23 02:36:17.713 I/SwellLab( 4328): playing alarm
+12-23 02:36:22.343 I/SwellLab( 4328): alarm got performance mode 0 at 48000
+12-23 02:36:22.344 I/SwellLab( 4328): playing alarm
+12-23 02:36:24.375 W/APM_AudioPolicyManager( 1779): unregisterEffect effect 451 enabled
+12-23 02:36:26.316 I/SwellLab( 4328): notification got performance mode 0 at 48000
+12-23 02:36:26.340 I/SwellLab( 4328): playing notification
+12-23 02:36:30.947 I/SwellLab( 4328): notification got performance mode 0 at 48000
+12-23 02:36:30.949 I/SwellLab( 4328): playing notification
