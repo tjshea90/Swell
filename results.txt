@@ -1,0 +1,20 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- ram: what stays after leaving the screen
+service only: 7.7 MB, of that Java Heap 2, Native Heap 0, Code 0, Stack 0, Graphics 0, Private Other 0, System 3
+screen open: 21.2 MB, of that Java Heap 3, Native Heap 10, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+left with home: 21.1 MB, of that Java Heap 3, Native Heap 10, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+asked to trim: 21.4 MB, of that Java Heap 3, Native Heap 10, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+asked to trim all: 21.4 MB, of that Java Heap 3, Native Heap 10, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+open again: 21.5 MB, of that Java Heap 3, Native Heap 10, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+left with back: 18.8 MB, of that Java Heap 3, Native Heap 10, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+after a garbage collection: 18.8 MB, of that Java Heap 3, Native Heap 8, Code 0, Stack 0, Graphics 0, Private Other 0, System 5
+(ram: 47 s)
+PASS  no crash in the whole run  
+ALL PASSED

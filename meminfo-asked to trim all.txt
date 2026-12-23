@@ -1,0 +1,53 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 76115 Realtime: 76115
+
+** MEMINFO in pid 4578 [com.tj.swell] **
+                   Pss  Private  Private     Swap     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap    11299    11236        0        0    24252    18841     5410
+  Dalvik Heap     2482     2420        0        0     1643     1131      512
+ Dalvik Other      213      212        0        0                           
+        Stack       36       36        0        0                           
+       Ashmem        4        0        0        0                           
+    Other dev       12        0       12        0                           
+     .so mmap     2610      148       44        0                           
+    .jar mmap     1169        0        0        0                           
+    .apk mmap      859        0      112        0                           
+    .dex mmap       22        4       16        0                           
+    .oat mmap      815        0        0        0                           
+    .art mmap     1658     1284       16        0                           
+   Other mmap      104       36        0        0                           
+      Unknown      632      612        0        0                           
+        TOTAL    21915    15988      200        0    25895    19972     5922
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:     3720
+         Native Heap:    11236
+                Code:      324
+               Stack:       36
+            Graphics:        0
+       Private Other:      872
+              System:     5727
+ 
+               TOTAL:    21915      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:       11         ViewRootImpl:        1
+         AppContexts:        7           Activities:        1
+              Assets:        4        AssetManagers:        0
+       Local Binders:       10        Proxy Binders:       34
+       Parcel memory:        4         Parcel count:       16
+    Death Recipients:        0      OpenSSL Sockets:        0
+            WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 
+ Asset Allocations
+    : 3K
+    : 11K
