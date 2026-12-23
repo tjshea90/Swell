@@ -253,8 +253,19 @@ def cost():
             sh(f'am force-stop {app}'); time.sleep(1); ts += re.findall(r'TotalTime: (\d+)', sh(f'am start -W -n {app}/{screen}')); time.sleep(1)
         return ' '.join(ts)
     say('cold starts, ms: ' + starts(APP, '.MainActivity'))
-    say('   for comparison, Android\'s calculator: ' + starts('com.android.calculator2', '.Calculator'))
+    say('   for comparison, Android\'s settings: ' + starts('com.android.settings', '.Settings'))
     sh(f'cmd package compile -m speed -f {APP}'); say('   Swell fully compiled: ' + starts(APP, '.MainActivity')); sh(f'cmd package compile --reset {APP}')
+
+
+def ram():
+    say('--- ram: what stays after leaving the screen')
+    def stage(name):
+        d = sh(f'dumpsys meminfo {APP}'); open(f'{OUT}/meminfo-{name}.txt', 'w').write(d); say(f'{name}: {memory()}')
+    set_level(150); time.sleep(5); stage('service only')
+    open_app(); p = Panel(); p.swipe(True); p.swipe(False); stage('screen open'); sh('input keyevent HOME'); time.sleep(10); stage('left with home')
+    sh(f'am send-trim-memory {APP} RUNNING_CRITICAL'); time.sleep(3); stage('asked to trim'); sh(f'am send-trim-memory {APP} COMPLETE'); time.sleep(3); stage('asked to trim all')
+    open_app(); stage('open again'); sh('input keyevent BACK'); time.sleep(10); stage('left with back')
+    sh(f'kill -10 {pid()}'); time.sleep(3); stage('after a garbage collection')
 
 
 def reboot():
@@ -280,7 +291,7 @@ def restart():
     check('off before: not even started after a restart', not pid(), f'pid {pid()!r}')
 
 
-PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'restart': restart}
+PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'ram': ram, 'restart': restart}
 if __name__ == '__main__':
     device()
     for part in [p for p in os.environ.get('PARTS', 'look,sound').split(',') if p]:
