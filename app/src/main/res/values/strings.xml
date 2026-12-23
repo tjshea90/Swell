@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Swell</string>
+    <string name="level">%1$s%%</string>
+
+    <string name="quiet">Quieter than Android’s lowest step</string>
+    <string name="lowest">Android’s lowest step</string>
+    <string name="normal">Android’s normal range</string>
+    <string name="maximum">Android’s maximum</string>
+    <string name="boost">Louder than Android’s maximum</string>
+    <string name="muted">Muted by Android</string>
+    <string name="off">Off. Android sets the volume.</string>
+    <string name="no_effect">Android won’t let Swell adjust the sound. Close other volume or equalizer apps, then turn Swell off and on.</string>
+
+    <string name="speaker">Speaker</string>
+    <string name="wired">Headphones</string>
+    <string name="bluetooth">Bluetooth</string>
+
+    <string name="mark_lowest">lowest</string>
+    <string name="mark_maximum" translatable="false">100</string>
+    <string name="mark_boost" translatable="false">250</string>
+
+    <string name="knob">Volume knob</string>
+    <string name="quieter">Quieter</string>
+    <string name="louder">Louder</string>
+    <string name="turn_on">Turn on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="channel">Swell is on</string>
+</resources>

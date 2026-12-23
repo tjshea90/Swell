@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tj.swell'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.tj.swell'
+        minSdk 29          // the tablet is Android 10 (API 29)
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // The key is never in this repository. The release workflow (or whoever holds the key) passes it in; without it the
+    // release build stays unsigned. See docs/BUILD.md.
+    def ks = System.getenv('SWELL_KEYSTORE')
+    signingConfigs {
+        if (ks) {
+            owner {
+                storeFile file(ks)
+                storePassword System.getenv('SWELL_KEYSTORE_PASSWORD')
+                keyAlias 'swell'
+                keyPassword System.getenv('SWELL_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (ks) signingConfig signingConfigs.owner
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    dependenciesInfo {
+        includeInApk false
+    }
+
+    lint {
+        warningsAsErrors false
+        abortOnError true
+    }
+}
+
+// Nothing goes into the APK: the app uses Android's own classes only.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
