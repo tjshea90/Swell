@@ -1,0 +1,47 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- equalizer: the playing app switches on an equalizer of its own
+PASS  track that already has its equalizer on  already playing +6.01 dB, started afterwards +6.01 dB
+PASS  media that already has its equalizer on  already playing +6.15 dB, started afterwards +6.14 dB
+       33  4745     2
+       33  1831     1
+Output thread 0xef4b7580, name AudioOut_D, tid 1872, type 0 (MIXER):
+  Suspended frames: 0
+	Effect ID 115:
+		Session Status State Registered Enabled Suspended Engine:
+		00033   000    003   y          y       n         0xef4b2c50
+		- name: Equalizer
+	Effect ID 115 HAL dump:
+	Effect ID 131:
+		Session Status State Registered Enabled Suspended Engine:
+		00000   000    003   y          y       n         0xeb4269f0
+		- name: Dynamics Processing
+	Effect ID 131 HAL dump:
+    12-23 02:21:18.267 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:21:18.271 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:21:29.384 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-23 02:21:29.391 UID  1000, 1 KVP received: A2dpSuspended=false
+- Input thread 0xeb167900, name AudioIn_E, tid 1877, type 3 (RECORD):
+- Input thread 0xeb167840, name AudioIn_16, tid 1885, type 3 (RECORD):
+FAIL  at 200, its equalizer goes on, time 1  -3.94 dB afterwards; away for 800 ms, at most -100.0 dB
+PASS     and off again  -0.00 dB
+FAIL  at 200, its equalizer goes on, time 2  -3.94 dB afterwards; away for 840 ms, at most -100.0 dB
+PASS     and off again  -0.00 dB
+FAIL  at 200, its equalizer goes on, time 3  -3.94 dB afterwards; away for 825 ms, at most -100.0 dB
+PASS     and off again  -0.00 dB
+PASS  at 2, its equalizer goes on, time 1  +0.08 dB afterwards; away for 105 ms, at most -36.0 dB
+PASS     and off again  +0.00 dB
+PASS  at 2, its equalizer goes on, time 2  +0.08 dB afterwards; away for 130 ms, at most -36.0 dB
+PASS     and off again  -0.00 dB
+PASS  at 2, its equalizer goes on, time 3  +0.08 dB afterwards; away for 125 ms, at most -36.0 dB
+PASS     and off again  +0.00 dB
+PASS  knob down to 100, rested, and up again while the equalizer is on  Volume knob, 100%, Android’s maximum -> 195.10263: +5.80 dB
+(equalizer: 61 s)
+PASS  no crash in the whole run  
+FAILED: at 200, its equalizer goes on, time 1, at 200, its equalizer goes on, time 2, at 200, its equalizer goes on, time 3
