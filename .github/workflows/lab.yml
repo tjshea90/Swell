@@ -1,5 +1,6 @@
 # The emulator lab: an Android 10 emulator set up like the tablet (Go: 2 GB, 4 cores, low_ram, 600 x 1024 at 170 dpi, font 1.2) plays
-# sounds, the runner records what comes out, and lab/run.py measures it. Results and pictures go to the branch lab-results.
+# sounds, the runner records what comes out, and lab/run.py measures it. Each group of parts gets an emulator of its own; its
+# results and pictures go to the branch lab-results-<run number>-<group>.
 name: Lab
 run-name: Lab ${{ inputs.parts || 'from a commit' }}
 
@@ -7,8 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: 'look,sound,sources,turn,off,keep,cost,restart'
-        default: 'look,sound,sources,turn,off,keep,cost,restart'
+        description: 'A space starts another emulator'
+        default: 'look,sources,turn sound off,keep cost restart equalizer,clean'
   push:
     branches: ['claude/**']
     paths: ['lab/PARTS']
@@ -17,9 +18,28 @@ permissions:
   contents: write   # only to push the results branch
 
 jobs:
+  groups:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.g.outputs.list }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: g
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: |
+          # "look,sound turn" is two groups: the first emulator does two parts, the second one
+          [ -n "$PARTS" ] || PARTS=$(grep -v "^#" lab/PARTS)
+          echo "list=$(printf '%s' "$PARTS" | jq -Rsc 'split("[ \n]+"; null) | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+
   lab:
+    needs: groups
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        parts: ${{ fromJSON(needs.groups.outputs.list) }}
     env:
       ANDROID_AVD_HOME: /home/runner/avd
       XDG_RUNTIME_DIR: /tmp/run-lab   # the emulator looks for the sound server there
@@ -73,10 +93,9 @@ jobs:
           pactl list short sink-inputs; tail -20 /tmp/emulator.log
       - name: Measure
         env:
-          PARTS: ${{ inputs.parts }}
+          PARTS: ${{ matrix.parts }}
         run: |
           export PATH=$PATH:$ANDROID_HOME/platform-tools
-          [ -n "$PARTS" ] || export PARTS=$(grep -v "^#" lab/PARTS)
           python3 lab/run.py
       - name: Keep the results
         if: always()
@@ -84,4 +103,4 @@ jobs:
           mkdir -p out; cp /tmp/emulator.log out/ || true
           cd out && rm -f *.wav.tmp && git init -q -b lab-results && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A && git commit -qm "Lab ${{ github.run_id }} of ${{ github.sha }}" 
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-results:lab-results-${{ github.run_number }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lab-results:lab-results-${{ github.run_number }}-$(echo '${{ matrix.parts }}' | tr , -)

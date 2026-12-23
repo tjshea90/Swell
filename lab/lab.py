@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The emulator lab: plays sounds in an Android 10 Go emulator, records what comes out of it and measures the level.
 
-Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, sound, sources, turn, off, keep, cost, restart.
+Run by .github/workflows/lab.yml. Parts (comma list in PARTS): look, sound, sources, equalizer, clean, turn, off, keep, cost, restart.
 Everything is written to out/: results.txt, results.json, pictures and short recordings.
 """
 import json, math, os, re, subprocess, sys, threading, time
@@ -90,6 +90,20 @@ def tone_db(x, hz=1000):
     return 20 * math.log10(max(a, 1e-7))
 
 
+def jumps(x, hz=1000):
+    """The moments (ms) at which the tone skips or stops: pieces of sound that got lost, wherever that happened."""
+    m = len(x) // 48 * 48
+    z = x[:m, 0] * np.exp(-2j * np.pi * hz * np.arange(m) / RATE)
+    z = 2 * z.reshape(-1, 48).mean(axis=1)
+    ph = np.unwrap(np.angle(z)); j = np.abs(ph[6:] - ph[:-6]); at, i = [], 0
+    while i < len(j):
+        if j[i] > .15:
+            at.append(int(i + 3)); i += 12
+        else:
+            i += 1
+    return at
+
+
 def rms_db(x):
     return 20 * math.log10(max(math.sqrt(np.mean(x[:, 0] ** 2)), 1e-7))
 
@@ -97,6 +111,11 @@ def rms_db(x):
 def play(source, db=-20, hz=1000, fx=False, extra=''):
     sh(f'am start-foreground-service -n {LAB}/.Player --es source {source} --ef db {db} --ei hz {hz} --ez fx {str(fx).lower()} {extra}')
     time.sleep(1.2)
+
+
+def play_fx(on):
+    """The app that plays switches its own equalizer on or off."""
+    sh(f'am start-foreground-service -n {LAB}/.Player --es source equalizer --ez fx {str(on).lower()}')
 
 
 def stop_play():

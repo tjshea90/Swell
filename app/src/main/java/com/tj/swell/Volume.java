@@ -41,6 +41,10 @@ final class Volume {
     private static final int OUTPUT_SETTLE_MS = 600;
     /** A tablet that refuses the effect is not asked again more often than this while the knob turns. */
     private static final int RETRY_MS = 3000;
+    /** How long to wait before asking whether the effect is asleep: after switching it on, and after news from Android. */
+    private static final int ASLEEP_MS = 80, NEWS_MS = 15;
+    /** An app that keeps putting the effect to sleep gets this many new ones in {@link #RETRY_MS}, then its way. */
+    private static final int WAKES = 4;
 
     enum Output { SPEAKER, WIRED, BLUETOOTH }
 
@@ -71,7 +75,8 @@ final class Volume {
     private GainEffect effect;
     private float gain;
     private boolean effectWorks = true;
-    private long nextTry;
+    private long nextTry, firstWake;
+    private int wakes;
 
     private Volume(Context c) {
         context = c;
@@ -250,18 +255,48 @@ final class Volume {
 
     private void applyGain() {
         if (!on || main.hasCallbacks(switchOutput)) return;   // between two outputs: neither one's gain
+        boolean wasOn = effect != null && effect.isOn();
         boolean works = effect != null && effect.set(gain);
+        if (works && !wasOn && effect.isOn()) askAsleep(ASLEEP_MS);
         if (!works && SystemClock.elapsedRealtime() >= nextTry) {
-            // Android's sound service has restarted, or something took the effect: once more with a new one.
-            if (effect != null) effect.close();
-            effect = GainEffect.open();
-            works = effect != null && effect.set(gain);
+            // The first time, or Android's sound service has restarted, or something took the effect: a new one.
+            works = renewEffect();
             if (!works) nextTry = SystemClock.elapsedRealtime() + RETRY_MS;
         }
-        if (works != effectWorks) {
-            effectWorks = works;
-            tell();
+        showWorks(works);
+    }
+
+    private boolean renewEffect() {
+        effect = GainEffect.replace(effect);
+        if (effect == null) return false;
+        effect.listen(() -> askAsleep(NEWS_MS));
+        boolean works = effect.set(gain);
+        askAsleep(ASLEEP_MS);
+        return works;
+    }
+
+    private void showWorks(boolean works) {
+        if (works == effectWorks) return;
+        effectWorks = works;
+        tell();
+    }
+
+    private void askAsleep(int inMs) {
+        main.removeCallbacks(wakeEffect);
+        if (on) main.postDelayed(wakeEffect, inMs);
+    }
+
+    private final Runnable wakeEffect = this::wakeEffect;
+
+    /** An app has switched on an equalizer of its own, and Android has put ours to sleep: a new one takes its place. */
+    private void wakeEffect() {
+        if (!on || effect == null || !effect.asleep()) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - firstWake > RETRY_MS) {
+            firstWake = now;
+            wakes = 0;
         }
+        showWorks(++wakes <= WAKES && renewEffect());
     }
 
     private final Runnable restEffect = this::restEffect;
@@ -350,6 +385,7 @@ final class Volume {
         public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> configs) {
             if (!on || main.hasCallbacks(applyGain) || !scale.plan(level).needsEffect()) return;
             if (effect == null || !effect.works(gain)) applyGain();
+            else askAsleep(NEWS_MS);
         }
     };
 

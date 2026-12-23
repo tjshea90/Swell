@@ -8,9 +8,10 @@ import android.util.Log;
 /**
  * The gain that Android itself applies to everything it plays (audio session 0, the output mix).
  *
- * <p>First choice is DynamicsProcessing: it takes any gain, up or down, changes it without clicks, brings its own limiter,
- * and Android never suspends it when another app switches on an effect of its own. LoudnessEnhancer is for a tablet
- * without it. Why, and where in Android's source: docs/SOUND.md.
+ * <p>First choice is DynamicsProcessing: it takes any gain, up or down, changes it without clicks and brings its own limiter.
+ * LoudnessEnhancer is for a tablet without it. When another app switches on an equalizer of its own, Android 10 can put
+ * an effect on the output mix to sleep without telling its owner; {@link #asleep} finds out and {@link #replace} puts a
+ * new one in its place. Why it works like this, and where in Android's source: docs/SOUND.md.
  */
 abstract class GainEffect {
     private static final String TAG = "Swell";
@@ -33,6 +34,15 @@ abstract class GainEffect {
 
     abstract float gain();
 
+    /** Android has switched the effect off although it should be on. */
+    boolean asleep() {
+        return false;
+    }
+
+    /** To be told, on the main thread, whenever Android has switched the effect on or off. */
+    void listen(Runnable changed) {
+    }
+
     /** Null when this tablet has neither effect. */
     static GainEffect open() {
         try {
@@ -48,7 +58,26 @@ abstract class GainEffect {
         return null;
     }
 
-    /** Sets the gain and says whether Android has really taken it. */
+    /**
+     * A new effect in the place of one that Android has put to sleep, or lost. Android notes which effect it has put to
+     * sleep and leaves a second one alone, as long as the first was switched off before it went and the place on the
+     * output mix was never empty in between. An idle effect of another kind keeps the place.
+     */
+    static GainEffect replace(GainEffect old) {
+        if (old == null) return open();
+        AudioEffect place = null;
+        try {
+            place = new LoudnessEnhancer(OUTPUT_MIX);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "nothing to keep the place with", e);
+        }
+        old.close();
+        GainEffect fresh = open();
+        if (place != null) place.release();
+        return fresh;
+    }
+
+    /** Sets the gain and says whether Android has taken it. */
     final boolean set(float db) {
         try {
             AudioEffect e = effect();
@@ -64,6 +93,14 @@ abstract class GainEffect {
         }
     }
 
+    final boolean isOn() {
+        try {
+            return effect().getEnabled();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     /** Leaves the sound alone, but keeps the effect ready. */
     final void rest() {
         try {
@@ -73,7 +110,7 @@ abstract class GainEffect {
         }
     }
 
-    /** Android still has the effect, it is ours, and it is on with this gain. Asked of Android, not remembered. */
+    /** Android still has the effect, it is ours, and it was switched on with this gain. Asked of Android, not remembered. */
     final boolean works(float db) {
         try {
             AudioEffect e = effect();
@@ -84,25 +121,64 @@ abstract class GainEffect {
     }
 
     final void close() {
+        rest();
         try {
-            effect().release();
+            release();
         } catch (RuntimeException e) {
             Log.w(TAG, "effect not released", e);
         }
     }
 
+    void release() {
+        effect().release();
+    }
+
     private static final class Dynamics extends GainEffect {
-        private final DynamicsProcessing fx;
+        /**
+         * Two holds on one and the same effect. Android tells the one in charge nothing about its own effect, but tells
+         * everybody else who holds it when it is switched on or off. So the second one is there to be told.
+         */
+        private final DynamicsProcessing witness, fx;
 
         Dynamics() {
             DynamicsProcessing.Limiter limiter =
                     new DynamicsProcessing.Limiter(true, true, 0, ATTACK_MS, RELEASE_MS, RATIO, LIMIT_DB, 0f);
-            fx = new DynamicsProcessing(PRIORITY, OUTPUT_MIX,
+            DynamicsProcessing.Config config =
                     new DynamicsProcessing.Config.Builder(DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2,
                             false, 0, false, 0, false, 0, true)
                             .setPreferredFrameDuration(PIECE_MS)
                             .setLimiterAllChannelsTo(limiter)
-                            .build());
+                            .build();
+            witness = new DynamicsProcessing(PRIORITY - 1, OUTPUT_MIX, config);
+            try {
+                fx = new DynamicsProcessing(PRIORITY, OUTPUT_MIX, config);
+            } catch (RuntimeException e) {
+                witness.release();
+                throw e;
+            }
+        }
+
+        @Override
+        boolean asleep() {
+            try {
+                return fx.getEnabled() && !witness.getEnabled();
+            } catch (RuntimeException e) {
+                return true;   // lost altogether
+            }
+        }
+
+        @Override
+        void listen(Runnable changed) {
+            witness.setEnableStatusListener((e, enabled) -> changed.run());
+        }
+
+        @Override
+        void release() {
+            try {
+                witness.release();
+            } finally {
+                fx.release();
+            }
         }
 
         @Override

@@ -21,7 +21,7 @@ import java.nio.ByteOrder;
 /**
  * Plays one steady sound the way an app would, for measuring what comes out of the emulator.
  * am start-foreground-service -n com.tj.swell.lab/.Player --es source track --ef db -20 --ei hz 1000 [--ez fx true]
- * Sources: track, fast, media, pool, alarm, notification, stop.
+ * Sources: track, fast, media, pool, alarm, notification, equalizer (of the sound that plays), volume, stop.
  */
 public final class Player extends Service {
     private static final int RATE = 48000;
@@ -29,6 +29,7 @@ public final class Player extends Service {
     private MediaPlayer media;
     private SoundPool pool;
     private Equalizer equalizer;
+    private int session;
 
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
@@ -38,6 +39,11 @@ public final class Player extends Service {
         String source = i.getStringExtra("source");
         if ("volume".equals(source)) {   // what the volume panel would do: --ei stream 3 --ei step 7
             getSystemService(android.media.AudioManager.class).setStreamVolume(i.getIntExtra("stream", 3), i.getIntExtra("step", 7), 0);
+            return START_NOT_STICKY;
+        }
+        if ("equalizer".equals(source)) {   // the playing app switches its own equalizer: --ez fx true or false
+            if (equalizer == null && session != 0) equalizer = new Equalizer(0, session);
+            if (equalizer != null) equalizer.setEnabled(i.getBooleanExtra("fx", false));
             return START_NOT_STICKY;
         }
         if (!i.getBooleanExtra("keep", false)) silence();
@@ -56,8 +62,8 @@ public final class Player extends Service {
     }
 
     private void play(String source, float db, int hz, boolean fx) throws Exception {
-        short[] pcm = tone(db, hz);
-        int session = 0;
+        short[] pcm = tone(db, hz, RATE);
+        session = 0;
         switch (source) {
             case "media": {
                 media = new MediaPlayer();
@@ -81,6 +87,7 @@ public final class Player extends Service {
                         : "fast".equals(source) ? AudioAttributes.USAGE_GAME : AudioAttributes.USAGE_MEDIA;
                 boolean fast = "fast".equals(source);
                 int rate = fast ? AudioTrack.getNativeOutputSampleRate(android.media.AudioManager.STREAM_MUSIC) : RATE;
+                short[] sound = tone(db, hz, rate);
                 AudioFormat f = new AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                         .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build();
                 int min = AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT);
@@ -95,9 +102,9 @@ public final class Player extends Service {
                 Thread feeder = new Thread(() -> {
                     int at = 0;
                     while (mine.getPlayState() == AudioTrack.PLAYSTATE_PLAYING) {
-                        int n = mine.write(pcm, at, Math.min(2048, pcm.length - at));
+                        int n = mine.write(sound, at, Math.min(2048, sound.length - at));
                         if (n < 0) break;
-                        at = (at + n) % pcm.length;
+                        at = (at + n) % sound.length;
                     }
                 });
                 feeder.setPriority(Thread.MAX_PRIORITY);
@@ -116,11 +123,11 @@ public final class Player extends Service {
     }
 
     /** One second, stereo: loops without a seam at any whole frequency. */
-    private static short[] tone(float db, int hz) {
-        short[] pcm = new short[RATE * 2];
+    private static short[] tone(float db, int hz, int rate) {
+        short[] pcm = new short[rate * 2];
         double amp = 32767 * Math.pow(10, db / 20);
-        for (int i = 0; i < RATE; i++) {
-            pcm[2 * i] = pcm[2 * i + 1] = (short) Math.round(amp * Math.sin(2 * Math.PI * hz * i / RATE));
+        for (int i = 0; i < rate; i++) {
+            pcm[2 * i] = pcm[2 * i + 1] = (short) Math.round(amp * Math.sin(2 * Math.PI * hz * i / rate));
         }
         return pcm;
     }

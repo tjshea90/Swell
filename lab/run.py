@@ -87,15 +87,72 @@ def sound():
 
 
 def sources():
-    say('--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right; at the lowest step -20 dB)')
-    for s, fx in (('track', False), ('media', False), ('pool', False), ('fast', False), ('alarm', False), ('notification', False), ('track', True), ('media', True)):
+    say('--- sources: which sounds the effect reaches (each at 100 and at 200: +6.0 dB is right)')
+    for s in ('track', 'media', 'pool', 'fast', 'alarm', 'notification'):
         set_level(100); android_volume(7, 4); android_volume(7, 5)
-        play(s, -26, fx=fx); a = tone_db(tape.take(.8)); set_level(200); b = tone_db(tape.take(.8))
-        play(s, -26, fx=fx); b2 = tone_db(tape.take(.8))
-        check(f"{s}{' with its own equalizer' if fx else ''}", abs(b2 - a - 6.02) < .7, f'already playing {b - a:+.2f} dB, started afterwards {b2 - a:+.2f} dB')
-        keep(f'source {s} {fx}', (b - a, b2 - a))
-    say(sh('dumpsys media.audio_flinger | grep -E "Output thread|Normal mixer raw|Effect Chains|HAL format|Processing format|fast track|FastMixer|Sample rate" | head -30'))
+        play(s, -26); a = tone_db(tape.take(.8)); set_level(200); b = tone_db(tape.take(.8))
+        play(s, -26); x = tape.take(.8); b2 = tone_db(x)
+        check(s, abs(b2 - a - 6.02) < .7 and abs(b - a - 6.02) < .7, f'at 100: {a:.2f} dB, already playing {b - a:+.2f} dB, started afterwards {b2 - a:+.2f} dB, skips {len(jumps(x))}')
+        keep(f'source {s}', (a, b - a, b2 - a))
     stop_play()
+
+
+def spell(x, want, near=1.0):
+    """How long the tone was away from its level, in ms, and the farthest it got."""
+    e = pops(x); off = [v for v in e if abs(v - want) > near]
+    return len(off) * 5, max((v - want for v in off), key=abs, default=0)
+
+
+def equalizer():
+    say('--- equalizer: the playing app switches on an equalizer of its own')
+    def effects():
+        d = sh('dumpsys media.audio_flinger'); return '\n'.join(l for l in d.splitlines() if re.search(r'Effect ID|Session:|Status Engine|^\s+\d+\s+\d+\s+\d|- name|Suspended|suspended|type ', l))[:1800]
+    for s in ('track', 'media'):
+        set_level(100); play(s, -26, fx=True); a = tone_db(tape.take(.8)); set_level(200); b = tone_db(tape.take(.8))
+        play(s, -26, fx=True); time.sleep(.5); b2 = tone_db(tape.take(.8))
+        check(f'{s} that already has its equalizer on', abs(b - a - 6.02) < .7 and abs(b2 - a - 6.02) < .7, f'already playing {b - a:+.2f} dB, started afterwards {b2 - a:+.2f} dB')
+    say(effects())
+    for level in (200, 2):
+        set_level(level); play('track', -26 if level > 100 else -3); time.sleep(.5); ref = tone_db(tape.take(.7))
+        for n in range(3):
+            m = tape.mark(); play_fx(True); time.sleep(1); x = tape.since(m); record(f'equalizer-{level}-{n}', x)
+            g = tone_db(tape.take(.7)); ms, far = spell(x, ref)
+            check(f'at {level}, its equalizer goes on, time {n + 1}', abs(g - ref) < .7, f'{g - ref:+.2f} dB afterwards; away for {ms} ms, at most {far:+.1f} dB')
+            play_fx(False); time.sleep(.6); g = tone_db(tape.take(.5)); check(f'   and off again', abs(g - ref) < .7, f'{g - ref:+.2f} dB')
+    set_level(200); play('track', -26); ref = tone_db(tape.take(.7)); play_fx(True); time.sleep(.6)
+    open_app(); p = Panel(); p.turn(.8867, .655); time.sleep(1.2); lo = tone_db(tape.take(.5)); w = words(); p.turn(.66, .8867); time.sleep(1); hi = tone_db(tape.take(.5)); L = saved_level()
+    check('knob down to 100, rested, and up again while the equalizer is on', L and L > 100 and abs(hi - lo - 20 * math.log10(L / 100)) < .7, f'{w} -> {L}: {hi - lo:+.2f} dB')
+    stop_play()
+
+
+def clean():
+    say('--- clean: how often the sound skips, 10 s each. Skips that are there without Swell are the emulator\'s own')
+    stop_app(); prefs(False, 100); android_volume(15); play('track', -20); time.sleep(2)
+    def count(name, act=None, sec=10):
+        m = tape.mark(); t = time.time()
+        while time.time() - t < sec:
+            act() if act else time.sleep(.2)
+        x = tape.since(m); j = jumps(x); e = pops(x); say(f'{name}: {len(j)} skips {j[:12]}, longest silence {5 * longest(e < e.max() - 30)} ms'); keep('clean ' + name, len(j)); return len(j)
+    count('Android alone')
+    sh('am start -n com.android.settings/.Settings'); time.sleep(2)
+    count('Android alone, scrolling its settings', lambda: sh('input swipe 300 800 300 300 300; input swipe 300 300 300 800 300'))
+    set_level(100); count('Swell at 100, resting')
+    set_level(101); time.sleep(2); count('Swell at 101')
+    set_level(200); time.sleep(2); count('Swell at 200'); count('Swell at 200, scrolling settings', lambda: sh('input swipe 300 800 300 300 300; input swipe 300 300 300 800 300'))
+    def tick():
+        service('louder'); time.sleep(.7); service('quieter'); time.sleep(.7)
+    set_level(180); time.sleep(2); count('Swell between 180 and 185, from the notification', tick)
+    def onoff():
+        service('louder'); time.sleep(1); service('quieter'); time.sleep(1.5)
+    set_level(100); time.sleep(2); count('Swell between 100 and 105, resting at 100 each time (4 times on, 4 times off)', onoff)
+    stop_play()
+
+
+def longest(flags):
+    n = best = 0
+    for f in flags:
+        n = n + 1 if f else 0; best = max(best, n)
+    return best
 
 
 def pops(x, hz=1000):
@@ -216,7 +273,7 @@ def restart():
     check('off before: not even started after a restart', not pid(), f'pid {pid()!r}')
 
 
-PARTS = {'look': look, 'sound': sound, 'sources': sources, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'restart': restart}
+PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'restart': restart}
 if __name__ == '__main__':
     device()
     for part in [p for p in os.environ.get('PARTS', 'look,sound').split(',') if p]:
