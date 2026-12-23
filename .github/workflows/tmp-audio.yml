@@ -1,0 +1,36 @@
+name: Tmp audio
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/tmp-audio.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
+      XDG_RUNTIME_DIR: /tmp/run-lab
+    steps:
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends pulseaudio pulseaudio-utils libpulse0 libasound2-plugins strace >/dev/null 2>&1
+          mkdir -p -m 700 $XDG_RUNTIME_DIR $ANDROID_AVD_HOME
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=lab rate=48000; pactl set-default-sink lab
+          pactl load-module module-native-protocol-tcp auth-anonymous=1 listen=127.0.0.1
+          find /tmp/run-lab ~/.config/pulse | head -20
+          printf 'pcm.!default {\n type pulse\n}\nctl.!default {\n type pulse\n}\n' > ~/.asoundrc
+          SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
+          $SDKM/sdkmanager --install emulator platform-tools "system-images;android-29;default;x86" >/dev/null 2>&1
+          echo no | $SDKM/avdmanager create avd -n go -k "system-images;android-29;default;x86" --force >/dev/null 2>&1
+          EM=$ANDROID_HOME/emulator
+          ls $EM $EM/lib64 | grep -iE "pulse|asound|audio"; for b in $EM/qemu/linux-x86_64/*; do echo "== $b"; ldd $b | grep -iE "pulse|asound|not found"; strings $b | grep -E "libpulse|libasound" | head; done
+          try() { echo "##### $1"; shift; ( env "$@" timeout 40 $EM/emulator -avd go -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim $ARGS > /tmp/e.log 2>&1 ) & sleep 22; grep -iE "audio|alsa|pulse" /tmp/e.log | head -5; echo "sink inputs:"; pactl list short sink-inputs; wait; }
+          ARGS="" try "nothing said" A=1
+          ARGS="-audio pa" try "-audio pa, server named" PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native
+          ARGS="-audio pa" try "-audio pa over tcp" PULSE_SERVER=127.0.0.1
+          ARGS="-audio alsa" try "-audio alsa" QEMU_AUDIO_DRV=alsa
+          ARGS="" try "env pa only" QEMU_AUDIO_DRV=pa
+          echo "##### strace"; (timeout 30 strace -f -e trace=connect,openat -o /tmp/st $EM/emulator -avd go -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -audio pa > /tmp/e.log 2>&1); grep -iE "pulse|asound|connect" /tmp/st | head -40
+          $EM/emulator -help-audio; $EM/emulator -version | head -2
