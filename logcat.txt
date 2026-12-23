@@ -1,0 +1,95 @@
+--------- beginning of main
+--------- beginning of system
+12-23 01:26:36.521 W/AudioFlinger( 1751): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 01:26:36.545 W/AudioFlinger( 1751): no wake lock to update, system not ready yet
+12-23 01:26:36.548 W/AudioFlinger( 1751): no wake lock to update, system not ready yet
+12-23 01:26:36.554 W/AudioFlinger( 1751): moveEffects() bad srcOutput 0
+12-23 01:26:39.823 W/AudioFlinger( 1751): no wake lock to update, system not ready yet
+12-23 01:26:53.300 W/AudioFlinger( 1751): systemReady called twice
+12-23 01:27:11.105 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:27:11.111 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:27:11.237 I/SwellLab( 4609): playing track
+12-23 01:27:24.695 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:27:24.705 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:27:24.707 I/SwellLab( 4609): playing track
+12-23 01:27:28.378 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 11 enabled
+12-23 01:27:30.861 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 19 enabled
+12-23 01:27:33.339 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 27 enabled
+12-23 01:27:35.739 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 35 enabled
+12-23 01:27:38.224 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 43 enabled
+12-23 01:27:40.670 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 51 enabled
+12-23 01:27:43.090 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 59 enabled
+12-23 01:27:45.561 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 67 enabled
+12-23 01:27:50.468 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 83 enabled
+12-23 01:27:52.940 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 91 enabled
+12-23 01:27:55.423 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 99 enabled
+12-23 01:27:57.863 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:27:57.866 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:27:57.868 I/SwellLab( 4609): playing track
+12-23 01:28:01.632 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 115 enabled
+12-23 01:28:04.082 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 123 enabled
+12-23 01:28:09.055 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 139 enabled
+12-23 01:28:11.509 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 147 enabled
+12-23 01:28:16.409 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 163 enabled
+12-23 01:28:18.808 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 171 enabled
+12-23 01:28:21.306 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 179 enabled
+12-23 01:28:23.720 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 187 enabled
+12-23 01:28:26.238 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 195 enabled
+12-23 01:28:28.710 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 203 enabled
+12-23 01:28:33.624 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 219 enabled
+12-23 01:28:36.079 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 227 enabled
+12-23 01:28:38.561 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 235 enabled
+12-23 01:28:40.993 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 243 enabled
+12-23 01:28:43.443 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 251 enabled
+12-23 01:28:45.890 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 259 enabled
+12-23 01:28:48.342 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 267 enabled
+12-23 01:28:50.807 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 275 enabled
+12-23 01:28:52.542 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:28:52.547 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:28:52.549 I/SwellLab( 4609): playing track
+12-23 01:28:57.115 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:28:57.122 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:28:57.122 I/SwellLab( 4609): playing track
+12-23 01:28:59.221 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 291 enabled
+12-23 01:29:00.980 I/SwellLab( 4609): playing media
+12-23 01:29:05.590 I/SwellLab( 4609): playing media
+12-23 01:29:07.627 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 307 enabled
+12-23 01:29:09.376 I/SwellLab( 4609): playing pool
+12-23 01:29:13.948 I/SwellLab( 4609): playing pool
+12-23 01:29:16.008 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 323 enabled
+12-23 01:29:17.760 I/SwellLab( 4609): fast got performance mode 0 at 44100
+12-23 01:29:17.761 I/SwellLab( 4609): playing fast
+12-23 01:29:22.300 I/SwellLab( 4609): fast got performance mode 0 at 44100
+12-23 01:29:22.302 I/SwellLab( 4609): playing fast
+12-23 01:29:24.373 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 339 enabled
+12-23 01:29:26.119 I/SwellLab( 4609): alarm got performance mode 0 at 48000
+12-23 01:29:26.121 I/SwellLab( 4609): playing alarm
+12-23 01:29:30.683 I/SwellLab( 4609): alarm got performance mode 0 at 48000
+12-23 01:29:30.684 I/SwellLab( 4609): playing alarm
+12-23 01:29:32.769 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 355 enabled
+12-23 01:29:34.486 I/SwellLab( 4609): notification got performance mode 0 at 48000
+12-23 01:29:34.489 I/SwellLab( 4609): playing notification
+12-23 01:29:39.067 I/SwellLab( 4609): notification got performance mode 0 at 48000
+12-23 01:29:39.069 I/SwellLab( 4609): playing notification
+12-23 01:29:41.139 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 371 enabled
+12-23 01:29:42.845 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:29:42.851 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:29:42.885 I/SwellLab( 4609): own equalizer on session 129: true
+12-23 01:29:42.885 I/SwellLab( 4609): playing track
+12-23 01:29:47.392 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 387 enabled
+12-23 01:29:47.404 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:29:47.409 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:29:47.442 I/SwellLab( 4609): own equalizer on session 137: true
+12-23 01:29:47.442 I/SwellLab( 4609): playing track
+12-23 01:29:49.431 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 395 enabled
+12-23 01:29:51.184 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 403 enabled
+12-23 01:29:51.273 I/SwellLab( 4609): own equalizer on session 145: true
+12-23 01:29:51.273 I/SwellLab( 4609): playing media
+12-23 01:29:55.768 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 419 enabled
+12-23 01:29:55.877 I/SwellLab( 4609): own equalizer on session 153: true
+12-23 01:29:55.878 I/SwellLab( 4609): playing media
+12-23 01:29:57.852 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 435 enabled
+12-23 01:29:58.245 W/APM_AudioPolicyManager( 1751): unregisterEffect effect 427 enabled
+12-23 01:30:04.209 W/AudioFlinger( 1751): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 01:30:04.213 I/SwellLab( 4609): track got performance mode 0 at 48000
+12-23 01:30:04.215 I/SwellLab( 4609): playing track
