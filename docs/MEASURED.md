@@ -62,7 +62,7 @@ not a multiple of 512 frames. The emulator's is 1056. With 1024 or 2048 there is
 The effect's own work is lost in the noise between two runs. It is done only while something plays.
 
 - Memory: 8 MB while Swell is on and its screen has not been opened since the start, 21 MB once it has been.
-- The APK is 58 KB.
+- The APK is 65 KB.
 - Open and not touched, the screen draws nothing: 0 frames in 10 s.
 - From not running to the first picture: 1.1 to 1.2 s. An empty app needs 0.8 s on this emulator. Compiling Swell in advance changed nothing, so
   it has no speed profile.

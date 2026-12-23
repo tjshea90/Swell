@@ -1,6 +1,6 @@
 # Handoff
 
-**State (2026-12-23):** version 1.0 is finished, tested in the emulator lab and signed with its own key. `main` is what is released;
+**State (2026-12-23):** version 1.0 is released (`v1.0`), tested in the emulator lab and signed with its own key. `main` is what is released;
 pushing a new version to `main` releases it (`docs/BUILD.md`).
 
 - **Done:** the app, its unit tests, an independent review with its findings fixed, the Build, Lab and Release workflows, the measurements
