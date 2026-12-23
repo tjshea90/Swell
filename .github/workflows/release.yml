@@ -1,0 +1,55 @@
+# Every push to main whose version has not been released yet: tests, Android's checks, the APK, and a release with it.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only to publish the release
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Is this version out already?
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n "s/^ *versionName '\(.*\)'.*/\1/p" app/build.gradle)
+          [ -n "$V" ]
+          echo "name=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V is out already"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-java@v5
+        if: steps.version.outputs.new
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.version.outputs.new
+      - name: Tests, checks, APK
+        if: steps.version.outputs.new
+        run: ./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease --console=plain
+      - name: The right key?
+        if: steps.version.outputs.new
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          cp app/build/outputs/apk/release/app-release.apk "Swell-${{ steps.version.outputs.name }}.apk"
+          $BT/apksigner verify --verbose --print-certs Swell-*.apk | tee /tmp/certs
+          GOT=$(sed -n 's/.*certificate SHA-256 digest: //p' /tmp/certs | sort -u)
+          [ "$GOT" = "$(tr -d ':\n ' < docs/CERTIFICATE.txt | tr A-F a-f)" ]
+          sha256sum Swell-*.apk
+      - name: Publish
+        if: steps.version.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.version.outputs.name }}" Swell-*.apk --target "$GITHUB_SHA" \
+            --title "Swell ${{ steps.version.outputs.name }}" --notes-file docs/release-notes.md

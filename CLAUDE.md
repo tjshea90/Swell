@@ -1,6 +1,6 @@
 # Swell: working agreement
 
-Swell is TJ's volume app for one Android 10 (Go edition) tablet: a single knob that takes every sound from far below Android's lowest step up to 250 %.
+Swell is a volume app made for one Android 10 (Go edition) tablet: a single knob that takes every sound from far below Android's lowest step up to 250 %.
 Read this file and `HANDOFF.md` before any work. `docs/SOUND.md` says how the sound part works and why.
 
 ## Saving work (the owner's rule, for every Claude account)
@@ -16,7 +16,8 @@ Read this file and `HANDOFF.md` before any work. `docs/SOUND.md` says how the so
 MediaTek MT8168, 4 x Cortex-A53, 32-bit (armeabi-v7a), 2 GB, Android 10 Go (API 29), 600 x 1024 at 170 dpi, font size 1.2, no Google services. Go does not let apps draw over other apps.
 
 ## This repository is public
-Never commit or publish: a signing key or its password, an email address, anything from the owner's private repositories, personal details.
+Swell's own signing key (`signing/swell.p12`) is in it by the owner's choice (23 December 2026): do not replace or remove it, updates would stop installing.
+Never commit or publish any other key or password, an email address, anything from the owner's private repositories, personal details.
 
 ## Building
 GitHub Actions builds and tests everything (`.github/workflows`). `docs/BUILD.md` has the details, the lab and the signing.

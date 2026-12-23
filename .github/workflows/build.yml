@@ -1,4 +1,4 @@
-# Every push: unit tests, Android's own checks and the release APK. Without the signing key the APK stays unsigned.
+# Every push: unit tests, Android's own checks and the signed release APK.
 name: Build
 
 on:

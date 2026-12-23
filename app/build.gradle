@@ -14,17 +14,13 @@ android {
         versionName '1.0'
     }
 
-    // The key is never in this repository. The release workflow (or whoever holds the key) passes it in; without it the
-    // release build stays unsigned. See docs/BUILD.md.
-    def ks = System.getenv('SWELL_KEYSTORE')
+    // Swell's own key, public on purpose: every build anywhere installs over the one before. See docs/BUILD.md.
     signingConfigs {
-        if (ks) {
-            owner {
-                storeFile file(ks)
-                storePassword System.getenv('SWELL_KEYSTORE_PASSWORD')
-                keyAlias 'swell'
-                keyPassword System.getenv('SWELL_KEYSTORE_PASSWORD')
-            }
+        owner {
+            storeFile rootProject.file('signing/swell.p12')
+            storePassword 'swell-app'
+            keyAlias 'swell'
+            keyPassword 'swell-app'
         }
     }
 
@@ -33,7 +29,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (ks) signingConfig signingConfigs.owner
+            signingConfig signingConfigs.owner
         }
     }
 

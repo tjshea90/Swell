@@ -36,12 +36,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Release APK and test player, signed with a throw-away key
+      - name: Release APK and test player
         run: |
           ./gradlew :app:assembleRelease :lab:assembleDebug -x lintVitalRelease --console=plain -q
-          keytool -genkeypair -keystore /tmp/k.jks -storepass android -keypass android -alias k -keyalg RSA -keysize 2048 -validity 30 -dname CN=lab
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/apksigner sign --ks /tmp/k.jks --ks-pass pass:android --out /tmp/swell.apk app/build/outputs/apk/release/*.apk
+          cp app/build/outputs/apk/release/app-release.apk /tmp/swell.apk
           cp lab/build/outputs/apk/debug/*.apk /tmp/lab.apk
           ls -l /tmp/*.apk
       - uses: actions/upload-artifact@v4

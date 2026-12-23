@@ -38,7 +38,7 @@ A tone played at 100 and at 200: right is +6.0 dB. Both while it was already pla
 | An app with its own equalizer switched on | 6.0 dB |
 
 When an app switches its equalizer on in the middle of a sound, Android takes Swell's effect away; Swell has it back after 20 to
-100 ms (six tries). This Android 10 is one that does that, see `SOUND.md`.
+90 ms (six tries). This Android 10 is one that does that, see `SOUND.md`.
 
 ## Turning
 
@@ -58,11 +58,11 @@ no gap, with 960 a single one of 9 ms (worked out from Android's source, not mea
 | Android alone, sound playing | 3.3 % and 6.4 % of one core (two runs) | - |
 | Swell at 150, sound playing | 5.2 % and 5.8 % | 0, and not woken once in 30 s |
 | Swell at 150, nothing playing | 0 | 0 |
-| Switched off, for a minute | - | 0.06 ms |
+| Switched off, for a minute | - | 0, and not woken once |
 
 The effect's own work is lost in the noise between two runs. It is done only while something plays.
 
-- Memory: being measured.
+- Memory: 8 MB while Swell is on and its screen has not been opened since the start, 21 MB once it has been.
 
 - The APK is 58 KB.
 - Open and not touched, the screen draws nothing: 0 frames in 10 s.
@@ -78,5 +78,5 @@ All of these were checked on the emulator:
 - Android's sound service restarted: the boost is back.
 - Android's volume lowered while Swell was gone: it stays low, the old boost does not come back.
 - Muted stays muted.
-- Restart of the tablet: being measured.
+- Restart of the tablet: on before, on afterwards, at the same level; off before, not even started afterwards.
 - Switched off: no service, no effect in Android's mixer, no alarm, no job, no wake lock.
