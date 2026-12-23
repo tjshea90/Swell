@@ -81,13 +81,10 @@ class Tape:
 
 
 def tone_db(x, hz=1000):
-    """Level of one tone, in dB below full scale; the noise around it is reported too."""
-    m = x[:, 0] * np.hanning(len(x))
-    f = np.abs(np.fft.rfft(m)) / (len(m) / 4)
-    k = int(round(hz * len(m) / RATE))
-    w = f[max(0, k - 4):k + 5]
-    a = math.sqrt(np.sum(w ** 2) / 1.5)
-    return 20 * math.log10(max(a, 1e-7))
+    """Level of the tone in dB below full scale: the median over pieces of 50 ms, so that a skip of the emulator does not count."""
+    n = RATE // 20; m = len(x) // n * n
+    z = (x[:m, 0] * np.exp(-2j * np.pi * hz * np.arange(m) / RATE)).reshape(-1, n).mean(axis=1)
+    return 20 * math.log10(max(2 * float(np.median(np.abs(z))), 1e-7))
 
 
 def jumps(x, hz=1000):

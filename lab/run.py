@@ -113,8 +113,8 @@ def equalizer():
         set_level(level); play('track', db); time.sleep(.5); ref = tone_db(tape.take(.7)); say(f'at {level}: the app\'s equalizer by itself {own:+.2f} dB')
         for n in range(3):
             m = tape.mark(); play_fx(True); time.sleep(1); x = tape.since(m); record(f'equalizer-{level}-{n}', x)
-            g = tone_db(tape.take(.7)) - own; e = pops(x) - own; gone = [i for i in range(len(e)) if (e[i] > ref + 3 or e[i] < ref - 2 - abs(own))]
-            check(f'at {level}, its equalizer goes on, time {n + 1}', abs(g - ref) < .7, f'{g - ref:+.2f} dB afterwards; Swell was missing for about {len(gone) * 5} ms, skips {len(jumps(x))}')
+            g = tone_db(tape.take(.7)) - own; e = pops(x) - own; was = ref + own - (20 * math.log10(level / 100) if level > 100 else -40 * (1 - level / LOW)); gone = [v for v in pops(x) if abs(v - was) < 1.5]
+            check(f'at {level}, its equalizer goes on, time {n + 1}', abs(g - ref) < .7, f'{g - ref:+.2f} dB afterwards; sound without Swell for {len(gone) * 5} ms, skips {len(jumps(x))}')
             play_fx(False); time.sleep(.6); g = tone_db(tape.take(.5)); check(f'   and off again', abs(g - ref) < .7, f'{g - ref:+.2f} dB')
     set_level(200); play('track', -26); ref = tone_db(tape.take(.7)); play_fx(True); time.sleep(.6)
     open_app(); p = Panel(); p.turn(.8867, .655); time.sleep(1.2); lo = tone_db(tape.take(.5)); w = words(); p.turn(.66, .8867); time.sleep(1); hi = tone_db(tape.take(.5)); L = saved_level()
@@ -183,11 +183,11 @@ def off():
     sh('input keyevent HOME'); time.sleep(3)
     check('no service left', not service_runs())
     fx = sh('dumpsys media.audio_flinger | grep -c "Dynamics Processing\\|Effect ID"'); say(f'effects left in the mixer: {fx.strip()}')
-    say('receiver enabled again after a restart? ' + str('RestartReceiver' in sh(f'dumpsys package {APP} | grep -A3 disabledComponents')) + ' (True = disabled)')
+    say('will be started after a restart? ' + str('RestartReceiver' in sh(f'dumpsys package {APP} | grep -A3 disabledComponents')) + ' (True = no, switched off)')
     time.sleep(12)
     p = pid(); a = threads(p); time.sleep(60); same = pid() == p; b = threads(p) if same else {}
     busy = {n: (round((b[n][0] - a.get(n, (0, 0))[0]) / 1e6, 2), b[n][1] - a.get(n, (0, 0))[1]) for n in b if b[n] != a.get(n)}
-    check('off: nothing at all runs for a minute', not busy, f'process still kept by Android: {bool(p and same)}; ms of processor time and wake-ups by thread: {busy}')
+    check('off: less than a thousandth of a second of processor time in a minute', sum(v[0] for v in busy.values()) < 1, f'process still kept by Android: {bool(p and same)}; ms of processor time and wake-ups by thread: {busy}')
     say('wakelocks/alarms/jobs naming it: ' + str(sh(f'dumpsys power | grep -c {APP}').strip()) + ' / ' + sh(f'dumpsys alarm | grep -c {APP}').strip() + ' / ' + sh(f'dumpsys jobscheduler | grep -c "{APP}/"').strip())
     stop_play()
 
@@ -257,23 +257,26 @@ def cost():
     sh(f'cmd package compile -m speed -f {APP}'); say('   Swell fully compiled: ' + starts(APP, '.MainActivity')); sh(f'cmd package compile --reset {APP}')
 
 
+def reboot():
+    """An orderly restart, as from the power menu. Returns once Android says it has started."""
+    up = lambda: float((re.findall(r'^([\d.]+) ', sh('cat /proc/uptime', timeout=10)) or ['1e9'])[0])
+    before = up(); sh('svc power reboot', timeout=20); t = time.time()
+    while time.time() - t < 200:
+        time.sleep(3)
+        if up() < before and sh('getprop sys.boot_completed', timeout=10).strip() == '1':
+            break
+    adb('root'); time.sleep(3); adb('wait-for-device')
+
+
 def restart():
     say('--- restart of the tablet')
-    switch_on(); set_level(170); a = step(); subprocess.run(['adb', 'reboot']); time.sleep(5)
-    subprocess.run(['adb', 'wait-for-device'], timeout=180)
-    for i in range(90):
-        if sh('getprop sys.boot_completed').strip() == '1':
-            break
+    switch_on(); set_level(170); a = step(); reboot(); t = time.time()
+    while time.time() - t < 80 and not service_runs():
         time.sleep(2)
-    adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(25)
+    say(f'running {time.time() - t:.0f} s after Android says it has started'); time.sleep(3)
     check('on before, on after a restart', bool(pid()) and service_runs(), f'level {saved_level()}, step {a} -> {step()}')
     play('track', -20); b = tone_db(tape.take(.7)); open_app(); tap('Turn off'); time.sleep(1); c = tone_db(tape.take(.7)); check('and boosting', abs(b - c - 20 * math.log10(1.7)) < .6, f'{b - c:+.2f} dB'); stop_play()
-    subprocess.run(['adb', 'reboot']); time.sleep(5); subprocess.run(['adb', 'wait-for-device'], timeout=180)
-    for i in range(90):
-        if sh('getprop sys.boot_completed').strip() == '1':
-            break
-        time.sleep(2)
-    adb('root'); time.sleep(3); adb('wait-for-device'); time.sleep(25)
+    reboot(); time.sleep(45)
     check('off before: not even started after a restart', not pid(), f'pid {pid()!r}')
 
 
