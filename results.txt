@@ -1,0 +1,27 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- start: where the time of a cold start goes
+com.tj.swell: 1122 1082 1219 1172 1112 ms
+com.android.settings: 341 222 246 452 228 ms
+com.tj.swell.lab: 772 754 853 798 778 ms
+TIME shade and grip 22.86 ms
+TIME glow 56.71 ms
+TIME first frame laid out 1017.819 ms
+TIME process to onCreate 99 ms
+TIME onCreate 86.45619 ms
+TIME dots 22.01 ms
+TIME shadow, skirt, edge 3.04 ms
+TIME sweep 1.58 ms
+TIME grooves 2.83 ms
+TIME shade and grip 5.88 ms
+TIME glow 11.1 ms
+TIME first frame laid out 960.4756 ms
+(start: 50 s)
+PASS  no crash in the whole run  
+ALL PASSED

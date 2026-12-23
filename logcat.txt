@@ -1,0 +1,47 @@
+--------- beginning of system
+--------- beginning of main
+12-23 02:40:56.967 I/Swell   ( 4823): TIME process to onCreate 48 ms
+12-23 02:40:57.061 I/Swell   ( 4823): TIME onCreate 94.16761 ms
+12-23 02:40:57.265 I/Swell   ( 4823): TIME dots 130.16 ms
+12-23 02:40:57.282 I/Swell   ( 4823): TIME shadow, skirt, edge 16.25 ms
+12-23 02:40:57.283 I/Swell   ( 4823): TIME sweep 1.84 ms
+12-23 02:40:57.300 I/Swell   ( 4823): TIME grooves 16.57 ms
+12-23 02:40:57.305 I/Swell   ( 4823): TIME shade and grip 4.54 ms
+12-23 02:40:57.316 I/Swell   ( 4823): TIME glow 10.92 ms
+12-23 02:40:57.951 I/Swell   ( 4823): TIME first frame laid out 984.08374 ms
+12-23 02:41:00.659 I/Swell   ( 4862): TIME process to onCreate 44 ms
+12-23 02:41:00.672 I/Swell   ( 4862): TIME onCreate 12.59068 ms
+12-23 02:41:00.752 I/Swell   ( 4862): TIME dots 2.77 ms
+12-23 02:41:00.756 I/Swell   ( 4862): TIME shadow, skirt, edge 3.92 ms
+12-23 02:41:00.784 I/Swell   ( 4862): TIME sweep 27.64 ms
+12-23 02:41:00.785 I/Swell   ( 4862): TIME grooves 1.43 ms
+12-23 02:41:00.789 I/Swell   ( 4862): TIME shade and grip 4.18 ms
+12-23 02:41:00.808 I/Swell   ( 4862): TIME glow 18.68 ms
+12-23 02:41:01.612 I/Swell   ( 4862): TIME first frame laid out 952.2904 ms
+12-23 02:41:04.334 I/Swell   ( 4899): TIME process to onCreate 29 ms
+12-23 02:41:04.386 I/Swell   ( 4899): TIME onCreate 52.26272 ms
+12-23 02:41:04.442 I/Swell   ( 4899): TIME dots 4.32 ms
+12-23 02:41:04.446 I/Swell   ( 4899): TIME shadow, skirt, edge 4.3 ms
+12-23 02:41:04.477 I/Swell   ( 4899): TIME sweep 30.79 ms
+12-23 02:41:04.478 I/Swell   ( 4899): TIME grooves 1.2 ms
+12-23 02:41:04.483 I/Swell   ( 4899): TIME shade and grip 4.47 ms
+12-23 02:41:04.489 I/Swell   ( 4899): TIME glow 5.84 ms
+12-23 02:41:05.384 I/Swell   ( 4899): TIME first frame laid out 1050.9615 ms
+12-23 02:41:08.164 I/Swell   ( 4948): TIME process to onCreate 43 ms
+12-23 02:41:08.184 I/Swell   ( 4948): TIME onCreate 20.06862 ms
+12-23 02:41:08.331 I/Swell   ( 4948): TIME dots 42.51 ms
+12-23 02:41:08.339 I/Swell   ( 4948): TIME shadow, skirt, edge 7.9 ms
+12-23 02:41:08.343 I/Swell   ( 4948): TIME sweep 4.1 ms
+12-23 02:41:08.347 I/Swell   ( 4948): TIME grooves 2.51 ms
+12-23 02:41:08.369 I/Swell   ( 4948): TIME shade and grip 22.86 ms
+12-23 02:41:08.426 I/Swell   ( 4948): TIME glow 56.71 ms
+12-23 02:41:09.182 I/Swell   ( 4948): TIME first frame laid out 1017.819 ms
+12-23 02:41:11.901 I/Swell   ( 4984): TIME process to onCreate 99 ms
+12-23 02:41:11.988 I/Swell   ( 4984): TIME onCreate 86.45619 ms
+12-23 02:41:12.141 I/Swell   ( 4984): TIME dots 22.01 ms
+12-23 02:41:12.145 I/Swell   ( 4984): TIME shadow, skirt, edge 3.04 ms
+12-23 02:41:12.146 I/Swell   ( 4984): TIME sweep 1.58 ms
+12-23 02:41:12.149 I/Swell   ( 4984): TIME grooves 2.83 ms
+12-23 02:41:12.155 I/Swell   ( 4984): TIME shade and grip 5.88 ms
+12-23 02:41:12.166 I/Swell   ( 4984): TIME glow 11.1 ms
+12-23 02:41:12.862 I/Swell   ( 4984): TIME first frame laid out 960.4756 ms
