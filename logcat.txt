@@ -1,0 +1,46 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:27:54.817 W/AudioFlinger( 1745): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:27:54.832 W/AudioFlinger( 1745): moveEffects() bad srcOutput 0
+12-23 02:27:54.833 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:54.836 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:54.853 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:27:54.856 W/AudioFlinger( 1745): no wake lock to update, system not ready yet
+12-23 02:28:10.930 W/AudioFlinger( 1745): systemReady called twice
+12-23 02:28:25.417 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:25.426 I/SwellLab( 4827): track got performance mode 0 at 48000
+12-23 02:28:25.550 I/SwellLab( 4827): playing track
+12-23 02:28:38.820 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:28:38.831 I/SwellLab( 4827): track got performance mode 0 at 48000
+12-23 02:28:38.832 I/SwellLab( 4827): playing track
+12-23 02:28:42.540 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 11 enabled
+12-23 02:28:44.975 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 19 enabled
+12-23 02:28:47.445 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 27 enabled
+12-23 02:28:49.915 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 35 enabled
+12-23 02:28:52.326 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 43 enabled
+12-23 02:28:54.795 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 51 enabled
+12-23 02:28:57.245 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 59 enabled
+12-23 02:28:59.686 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 67 enabled
+12-23 02:29:04.656 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 83 enabled
+12-23 02:29:07.086 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 91 enabled
+12-23 02:29:09.595 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 99 enabled
+12-23 02:29:11.999 W/AudioFlinger( 1745): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:29:12.003 I/SwellLab( 4827): track got performance mode 0 at 48000
+12-23 02:29:12.006 I/SwellLab( 4827): playing track
+12-23 02:29:15.715 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 115 enabled
+12-23 02:29:18.145 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 123 enabled
+12-23 02:29:23.125 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 139 enabled
+12-23 02:29:25.568 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 147 enabled
+12-23 02:29:30.475 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 163 enabled
+12-23 02:29:32.955 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 171 enabled
+12-23 02:29:35.420 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 179 enabled
+12-23 02:29:37.845 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 187 enabled
+12-23 02:29:40.286 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 195 enabled
+12-23 02:29:42.786 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 203 enabled
+12-23 02:29:47.685 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 219 enabled
+12-23 02:29:50.156 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 227 enabled
+12-23 02:29:52.638 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 235 enabled
+12-23 02:29:55.035 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 243 enabled
+12-23 02:29:57.485 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 251 enabled
+12-23 02:29:59.975 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 259 enabled
+12-23 02:30:02.438 W/APM_AudioPolicyManager( 1745): unregisterEffect effect 267 enabled
