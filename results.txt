@@ -1,0 +1,16 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- restart of the tablet
+running 0 s after Android says it has started
+PASS  on before, on after a restart  level 170.0, step 15 -> 15
+PASS  and boosting  +4.60 dB
+PASS  off before: not even started after a restart  pid ''
+(restart: 119 s)
+PASS  no crash in the whole run  
+ALL PASSED
