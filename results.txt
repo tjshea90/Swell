@@ -1,0 +1,20 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- clean: how often the sound skips, 10 s each. Skips that are there without Swell are the emulator's own
+Android alone: 15 skips [105, 190, 217, 229, 242, 2428, 2445, 2564, 4493, 4545, 4725, 5941], longest silence 0 ms
+Android alone, scrolling its settings: 37 skips [22, 49, 323, 560, 611, 633, 866, 1059, 1087, 1177, 1327, 1684], longest silence 5 ms
+Swell at 100, resting: 0 skips [], longest silence 0 ms
+Swell at 101: 0 skips [], longest silence 0 ms
+Swell at 200: 0 skips [], longest silence 0 ms
+Swell at 200, scrolling settings: 19 skips [258, 666, 785, 1151, 1388, 1918, 3045, 3600, 3874, 4034, 4427, 4967], longest silence 0 ms
+Swell between 180 and 185, from the notification: 4 skips [1493, 4462, 7613, 8764], longest silence 0 ms
+Swell between 100 and 105, resting at 100 each time (4 times on, 4 times off): 26 skips [270, 282, 294, 319, 342, 366, 390, 414, 438, 462, 486, 510], longest silence 10 ms
+(clean: 105 s)
+PASS  no crash in the whole run  
+ALL PASSED

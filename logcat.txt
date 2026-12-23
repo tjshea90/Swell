@@ -1,0 +1,18 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:21:17.644 W/AudioFlinger( 1755): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:21:17.672 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:17.679 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:17.683 W/AudioFlinger( 1755): moveEffects() bad srcOutput 0
+12-23 02:21:17.703 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:17.706 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:17.710 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:17.711 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:32.976 W/AudioFlinger( 1755): power manager service died !!!
+12-23 02:21:35.769 W/AudioFlinger( 1755): systemReady called twice
+12-23 02:21:51.002 W/AudioFlinger( 1755): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:21:51.004 I/SwellLab( 4688): track got performance mode 0 at 48000
+12-23 02:21:51.131 I/SwellLab( 4688): playing track
+12-23 02:22:42.907 W/APM_AudioPolicyManager( 1755): unregisterEffect effect 19 enabled
+12-23 02:23:07.101 W/APM_AudioPolicyManager( 1755): unregisterEffect effect 27 enabled
+12-23 02:23:21.157 W/APM_AudioPolicyManager( 1755): unregisterEffect effect 35 enabled
