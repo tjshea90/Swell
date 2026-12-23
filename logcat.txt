@@ -1,0 +1,64 @@
+--------- beginning of main
+--------- beginning of system
+12-23 02:21:13.334 W/AudioFlinger( 1755): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:21:13.360 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:13.363 W/AudioFlinger( 1755): moveEffects() bad srcOutput 0
+12-23 02:21:13.365 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:13.373 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:13.376 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:13.389 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:13.390 W/AudioFlinger( 1755): no wake lock to update, system not ready yet
+12-23 02:21:29.213 W/AudioFlinger( 1755): power manager service died !!!
+12-23 02:21:31.970 W/AudioFlinger( 1755): systemReady called twice
+12-23 02:21:51.624 W/AudioFlinger( 1755): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:21:51.629 I/SwellLab( 4680): track got performance mode 0 at 48000
+12-23 02:21:51.784 I/SwellLab( 4680): playing track
+12-23 02:23:02.780 W/AudioFlinger( 1755): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:23:02.784 I/SwellLab( 4680): track got performance mode 0 at 48000
+12-23 02:23:02.786 I/SwellLab( 4680): playing track
+12-23 02:23:13.007 W/APM_AudioPolicyManager( 1755): unregisterEffect effect 19 enabled
+12-23 02:23:16.228 W/APM_AudioPolicyManager( 1755): unregisterEffect effect 27 enabled
+12-23 02:23:18.041 W/AudioFlinger( 1755): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:23:18.044 I/SwellLab( 4680): track got performance mode 0 at 48000
+12-23 02:23:18.045 I/SwellLab( 4680): playing track
+12-23 02:23:19.978 W/AudioEffect( 5140): IEffect died
+12-23 02:23:19.982 W/AudioEffect( 5140): IEffect died
+12-23 02:23:20.083 W/AudioFlinger( 5181): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-23 02:23:20.086 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:20.086 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:20.091 W/AudioFlinger( 5181): moveEffects() bad srcOutput 0
+12-23 02:23:20.100 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:20.100 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:20.102 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:20.102 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:20.986 W/AudioFlinger( 5181): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:23:20.988 W/APM_AudioPolicyManager( 5181): setPhoneState() invalid or same state 0
+12-23 02:23:21.113 W/AudioFlinger( 5181): no wake lock to update, system not ready yet
+12-23 02:23:25.983 W/Swell   ( 5140): gain not taken
+12-23 02:23:25.983 W/Swell   ( 5140): java.lang.RuntimeException: AudioEffect: set/get parameter error
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.media.audiofx.AudioEffect.checkStatus(AudioEffect.java:1352)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.media.audiofx.DynamicsProcessing.setTwoFloat(DynamicsProcessing.java:2150)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.media.audiofx.DynamicsProcessing.setInputGainbyChannel(DynamicsProcessing.java:1790)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.media.audiofx.DynamicsProcessing.setInputGainAllChannelsTo(DynamicsProcessing.java:1794)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at a.b.n(r8-map-id-d66b2829271a9b82ab885e261ff741f72ab52d0c9707b597a9175a582d6370ef:3)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at a.i.m(r8-map-id-d66b2829271a9b82ab885e261ff741f72ab52d0c9707b597a9175a582d6370ef:5)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at a.v.a(r8-map-id-d66b2829271a9b82ab885e261ff741f72ab52d0c9707b597a9175a582d6370ef:43)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at a.s.onPlaybackConfigChanged(r8-map-id-d66b2829271a9b82ab885e261ff741f72ab52d0c9707b597a9175a582d6370ef:57)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.media.AudioManager$ServiceEventHandlerDelegate$1.handleMessage(AudioManager.java:2508)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.os.Looper.loop(Looper.java:214)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+12-23 02:23:25.983 W/Swell   ( 5140): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+12-23 02:23:25.993 W/AudioFlinger( 5181): session id 33 not found for pid 4680
+12-23 02:23:26.004 W/AudioFlinger( 5181): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-23 02:23:26.012 I/SwellLab( 4680): track got performance mode 0 at 48000
+12-23 02:23:26.013 I/SwellLab( 4680): playing track
+12-23 02:23:26.027 E/AudioFlinger( 5181): no wake lock to update, but system ready!
+12-23 02:23:26.092 E/AudioFlinger( 5181): no wake lock to update, but system ready!
+12-23 02:23:28.977 W/APM_AudioPolicyManager( 5181): unregisterEffect effect 19 enabled
+12-23 02:23:31.928 W/APM_AudioPolicyManager( 5181): unregisterEffect effect 27 enabled
+12-23 02:23:41.036 W/APM_AudioPolicyManager( 5181): unregisterEffect effect 35 enabled
+12-23 02:23:42.968 W/APM_AudioPolicyManager( 5181): unregisterEffect effect 43 enabled
+12-23 02:23:49.617 E/AudioFlinger( 5181): no wake lock to update, but system ready!

@@ -1,0 +1,30 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=1 minSdk=29 targetSdk=36
+    versionName=1.0
+--- off
+PASS  off takes the boost away  -6.01 dB
+FAIL  no service left  
+effects left in the mixer: 0
+receiver enabled again after a restart? True (True = disabled)
+FAIL  off: not one tick of processor time in a minute  199 -> 200 (hundredths of a second), times it was woken 8
+wakelocks/alarms/jobs naming it: 0 / 0 / 0
+(off: 74 s)
+--- keep: other apps, volume keys, losing things
+PASS  the boost stays while other apps are in front  
+FAIL  volume down in another app: one of Android's own steps, no boost  step 15, knob 180.0, -0.0 dB
+Louder in the notification: 185.0
+FAIL  volume up while quiet: the next step  step 1, knob 3.0
+PASS  sound service restarted: the boost is back  -0.00 dB
+PASS  killed: never louder, and back by itself  meanwhile -6.0 dB, back after 2 s
+PASS  swiped away: goes on  task 6
+PASS  volume lowered while Swell was gone: it stays low  step 3
+PASS  muted: stays muted  step 0
+FAIL  and comes back at Android's step  step 0, knob 200.0
+(keep: 49 s)
+PASS  no crash in the whole run  
+FAILED: no service left, off: not one tick of processor time in a minute, volume down in another app: one of Android's own steps, no boost, volume up while quiet: the next step, and comes back at Android's step
