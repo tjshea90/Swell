@@ -1,0 +1,41 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=2 minSdk=29 targetSdk=36
+    versionName=1.1
+--- swipe: Swell is swiped away from the recent apps
+Go rules:  low_ram true
+PASS  on at 200, by hand  Volume knob, 200%, Louder than Android’s maximum
+PASS  its notification and its effect are there  True 1
+PASS  Home: goes on  
+PASS  another app: goes on  
+PASS  recent apps opened and left again: goes on  
+PASS  the card is gone  3 -> None
+PASS  swiped away: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+PASS  and it stays that way  pid ''
+   Success
+PASS  an update after the swipe does not start it  pid ''
+PASS  opened again: off, at Android's volume, nothing louder  Volume knob, 100%, Off. Android sets the volume.
+PASS  swiped away while off: gone as well  pid '', card None
+PASS  left with Back: goes on  
+PASS  its card is gone  
+PASS  swiped away after Back: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+FAIL  swiped away straight from its screen, while quiet: closed and asleep  left: process 5576, service, notification, effect, restart receiver, switch still on; sound -21.65 dB against Android alone
+   quiet before -74.9 dB, step 1
+PASS  Clear all: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+PASS  the card had gone too  
+FAIL  killed together with its card: does not come back  left: process 6067, service, notification, restart receiver, switch still on; sound +0.00 dB against Android alone
+PASS  only its process killed: back again  
+PASS  forced to stop, then opened: off, nothing louder  Volume knob, 100%, Off. Android sets the volume.
+PASS  updated while on: goes on  
+--------- beginning of main
+--------- beginning of system
+12-26 01:25:20.345 I/Swell   ( 4924): swiped away
+12-26 01:26:16.993 I/Swell   ( 5413): swiped away
+12-26 01:26:54.618 I/Swell   ( 5773): swiped away
+(swipe: 184 s)
+PASS  no crash in the whole run  
+FAILED: swiped away straight from its screen, while quiet: closed and asleep, killed together with its card: does not come back
