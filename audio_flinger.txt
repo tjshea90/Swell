@@ -1,0 +1,308 @@
+Libraries NOT loaded:
+Libraries loaded:
+ Library dynamics_processing
+  path: /vendor/lib/soundfx/libdynproc.so
+  Dynamics Processing / The Android Open Source Project
+    UUID: e0e6539b-1781-7261-676f-6d7573696340
+    TYPE: 7261676f-6d75-7369-6364-28e2fd3ac39e
+    apiVersion: 00020000
+    flags: 00000050
+ Library loudness_enhancer
+  path: /vendor/lib/soundfx/libldnhncr.so
+  Loudness Enhancer / The Android Open Source Project
+    UUID: fa415329-2034-4bea-b5dc-5b381c8d1e2c
+    TYPE: fe3199be-aed0-413f-87bb-11260eb63cf1
+    apiVersion: 00020000
+    flags: 00000008
+ Library downmix
+  path: /vendor/lib/soundfx/libdownmix.so
+  Multichannel Downmix To Stereo / The Android Open Source Project
+    UUID: 93f04452-e4fe-41cc-91f9-e475b6d1d69f
+    TYPE: 381e49cc-a858-4aa2-87f6-e8388e7601b2
+    apiVersion: 00020000
+    flags: 00000008
+ Library visualizer
+  path: /vendor/lib/soundfx/libvisualizer.so
+  Visualizer / The Android Open Source Project
+    UUID: d069d9e0-8329-11df-9168-0002a5d5c51b
+    TYPE: e46b26a0-dddd-11db-8afd-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000008
+ Library reverb
+  path: /vendor/lib/soundfx/libreverbwrapper.so
+  Insert Preset Reverb / NXP Software Ltd.
+    UUID: 172cdf00-a3bc-11df-a72f-0002a5d5c51b
+    TYPE: 47382d60-ddd8-11db-bf3a-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+  Auxiliary Preset Reverb / NXP Software Ltd.
+    UUID: f29a1400-a3bb-11df-8ddc-0002a5d5c51b
+    TYPE: 47382d60-ddd8-11db-bf3a-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000001
+  Insert Environmental Reverb / NXP Software Ltd.
+    UUID: c7a511a0-a3bb-11df-860e-0002a5d5c51b
+    TYPE: c2e5d5f0-94bd-4763-9cac-4e234d06839e
+    apiVersion: 00020000
+    flags: 00000048
+  Auxiliary Environmental Reverb / NXP Software Ltd.
+    UUID: 4a387fc0-8ab3-11df-8bad-0002a5d5c51b
+    TYPE: c2e5d5f0-94bd-4763-9cac-4e234d06839e
+    apiVersion: 00020000
+    flags: 00000001
+ Library bundle
+  path: /vendor/lib/soundfx/libbundlewrapper.so
+  Volume / NXP Software Ltd.
+    UUID: 119341a0-8469-11df-81f9-0002a5d5c51b
+    TYPE: 09e8ede0-ddde-11db-b4f6-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000050
+  Equalizer / NXP Software Ltd.
+    UUID: ce772f20-847d-11df-bb17-0002a5d5c51b
+    TYPE: 0bed4300-ddd6-11db-8f34-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+  Virtualizer / NXP Software Ltd.
+    UUID: 1d4033c0-8557-11df-9f2d-0002a5d5c51b
+    TYPE: 37cc2c00-dddd-11db-8577-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000250
+  Dynamic Bass Boost / NXP Software Ltd.
+    UUID: 8631f300-72e2-11df-b57e-0002a5d5c51b
+    TYPE: 0634f220-ddd4-11db-a0fc-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000248
+XML effect configuration loaded successfully.
+Clients:
+  pid: 1940
+  pid: 3339
+Notification Clients:
+  pid: 1754
+  pid: 1940
+  pid: 3339
+  pid: 3374
+Global session refs:
+  session   pid count
+        9  1940     1
+       17  3339     1
+Hardware status: 0
+Standby Time mSec: 3000
+
+Output thread 0xea19f2c0, name AudioOut_D, tid 1881, type 0 (MIXER):
+  I/O handle: 13
+  Standby: no
+  Sample rate: 44100 Hz
+  HAL frame count: 661
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 2644 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output device: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=556 disc=3 cold=0 nRdy=3 err=62 rate=1 jitterMs(ave=0.031629 std=0.627322 min=-0.0211566 max=14.9875) localSR(44100, 2.23109e-11) correctedJitterMs(ave=0.0397262 std=0.226705 min=-0.0892405 max=2.76527)
+  Timestamp corrected: no
+  Last write occurred (msecs): 38
+  Process time ms stats: ave=0.279248 std=0.899743 min=0.07497 max=11.885
+  Hal write jitter ms stats: ave=0.0139167 std=2.30737 min=-13.3885 max=12.6494
+  Threadloop write latency stats: ave=100.002 std=3.02905 min=84.8528 max=109.487
+  Master mute: off
+  Normal frame count: 1056
+  Total writes: 496
+  Delayed writes: 0
+  Blocked in write: yes
+  Suspend count: 0
+  Sink buffer : 0xea15a000
+  Mixer buffer: 0xea155000
+  Effect buffer: 0xea157800
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0xea12dec0 flags 0x2 (AUDIO_OUTPUT_FLAG_PRIMARY)
+  Frames written: 523776
+  Suspended frames: 0
+  PipeSink frames written: 523776
+  Hal stream dump:
+	out_dump:
+		sample rate: 44100
+		buffer size: 2644
+		channel mask: 00000003
+		format: 1
+		device: 00000002
+		audio dev: 0xf4347000
+
+      Signal power history:
+       12-26 01:55:41.799: [  -50.3  -76.0  -82.4 ] sum(-13.8)
+       12-26 01:55:47.242: [  -21.6  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0
+       12-26 01:55:47.752:    -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0
+       12-26 01:55:48.246:    -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0
+       12-26 01:55:48.741:    -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0
+       12-26 01:55:49.250:    -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0
+       12-26 01:55:49.745:    -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0  -17.0
+       12-26 01:55:50.240:    -17.0  -17.0  -17.0  -17.0  -19.8  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:50.750:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:51.244:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:51.753:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:52.248:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:52.743:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:53.252:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:53.750:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:54.245:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:54.754:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:55.249:    -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0  -23.0
+       12-26 01:55:55.743:    -23.0  -23.0  -23.0  -23.0  -23.0
+
+    -10.4 -|   |
+    -17.0 -|   | ****************************************************************
+    -23.5 -|   |*                                                                *************************************************************************************************************
+    -30.1 -|   |
+    -36.6 -|   |
+    -43.1 -|   |
+    -49.7 -|*  |
+    -56.2 -|   |
+    -62.8 -|   |
+    -69.3 -|   |
+    -75.9 -| * |
+    -82.4 -|  *|
+    -88.9 -|   |
+    -95.5 -|   |
+           |__________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Thread throttle time (msecs): 1
+  AudioMixer tracks: 55 56 
+  Master mono: off
+  Master balance: 0.000000 (0.000000)
+  FastMixer thread 0xe5dcfcc0 tid=1879  FastMixer command=MIX_WRITE writeSequence=1605 framesWritten=530122
+            numTracks=1 writeErrors=0 underruns=1 overruns=4
+            sampleRate=44100 frameCount=661 measuredWarmup=32 ms, warmupCycles=5
+            mixPeriod=14.99 ms latency=41.36 ms
+  FastMixer Timestamp stats: n=792 disc=1 cold=0 nRdy=0 err=0 rate=1 jitterMs(ave=-5.77368e-06 std=0.00939665 min=-0.0211566 max=0.0221802) localSR(44100, 2.18474e-11) correctedJitterMs(ave=5.99707e-06 std=0.00936669 min=-0.02333 max=0.0208436)
+  Simple moving statistics over last 8.8 seconds:
+    wall clock time in ms per mix cycle:
+      mean=14.99 min=2.86 max=30.93 stddev=1.74
+    raw CPU load in us per mix cycle:
+      mean=517 min=0 max=7252 stddev=697
+  Fast tracks: sMaxFastTracks=8 activeMask=0x1
+  Index Active Full Partial Empty  Recent Ready    Written
+      0    yes  791       1     1    full  2238     522594
+      1     no    0       0     0    full     0          0
+      2     no    0       0     0    full     0          0
+      3     no    0       0     0    full     0          0
+      4     no    0       0     0    full     0          0
+      5     no    0       0     0    full     0          0
+      6     no    0       0     0    full     0          0
+      7     no    0       0     0    full     0          0
+  Stream volumes in dB: 0:nan, 1:-11, 2:nan, 3:0, 4:nan, 5:nan, 6:-inf, 7:nan, 8:nan, 9:0, 10:nan, 11:0, 12:0
+  Normal mixer raw underrun counters: partial=1 empty=1
+  2 Tracks of which 1 are active
+    Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed   Latency
+       S     55     no   1940       9       8 S  0x601 00000001 00000003  48000  1   d  4   -17  -inf  -inf     0  00002340   4512       0 f         0        0  103.27 k
+             56    yes   3339      17       9 A  0x000 00000001 00000003  48000  3   1  2     0     0     0     0  0006743E   9224    9224 A         0        0  290.96 t
+  0 Effect Chains
+  Local log:
+   12-26 01:54:41.496 CFG_EVENT_CREATE_AUDIO_PATCH: old device 0x2 (AUDIO_DEVICE_OUT_SPEAKER) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   12-26 01:55:41.780 AT::add       (0xe61a5000)    S     55     no   1940       9       8 A  0x000 00000001 00000003  48000  1   d  4  -inf    -6    -6     0  00000000   4512    4512 F         0        0       new
+   12-26 01:55:41.974 AT::remove    (0xe61a5000)    S     55     no   1940       9       8 S  0x601 00000001 00000003  48000  1   d  4   -17  -inf  -inf     0  000011A0   4512       0 f         0        0   94.61 k
+   12-26 01:55:44.853 threadLoop_standby: framesWritten:135168  suspendedFrames:0  monoPipeWritten:135168  monoPipeLeft:1903
+   12-26 01:55:44.853 threadLoop_standby: BOOTTIME offset 0
+ExtendedTimestamp[0]  position: 0  time: -1
+ExtendedTimestamp[1]  position: 135168  time: 69820410320
+ExtendedTimestamp[2]  position: 130659  time: 69820725650
+ExtendedTimestamp[3]  position: 134112  time: 69796748640
+ExtendedTimestamp[4]  position: 129998  time: 69805731520
+   12-26 01:55:47.149 AT::add       (0xea13c900)          56     no   3339      17       9 A  0x000 00000001 00000003  48000  3   1  2  -inf     0     0     0  00000000   9224       0 f         0        0       new
+   12-26 01:55:50.404 AT::add       (0xe61a5000)    S     55     no   1940       9       8 A  0x201 00000001 00000003  48000  1   d  4   -17    -6    -6     0  000011A0   4512       0 F         0        0   94.61 k
+   12-26 01:55:50.616 AT::remove    (0xe61a5000)    S     55     no   1940       9       8 S  0x601 00000001 00000003  48000  1   d  4   -17  -inf  -inf     0  00002340   4512       0 f         0        0  103.27 k
+
+Reroute submix audio module:
+ route[0] rate in=0 out=0, addr=[]
+ route[1] rate in=0 out=0, addr=[]
+ route[2] rate in=0 out=0, addr=[]
+ route[3] rate in=0 out=0, addr=[]
+ route[4] rate in=0 out=0, addr=[]
+ route[5] rate in=0 out=0, addr=[]
+ route[6] rate in=0 out=0, addr=[]
+ route[7] rate in=0 out=0, addr=[]
+ route[8] rate in=0 out=0, addr=[]
+ route[9] rate in=48000 out=48000, addr=[]
+
+Rejected setParameters:
+
+App setParameters:
+
+System setParameters:
+    12-26 01:54:43.381 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-26 01:54:43.383 UID  1000, 1 KVP received: BT_SCO=off
+    12-26 01:54:43.389 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-26 01:54:43.390 UID  1000, 1 KVP received: BT_SCO=off
+Historical Thread Log 12-26 01:54:41.516 - 
+- Input thread 0xe5e481c0, name AudioIn_E, tid 1894, type 3 (RECORD):
+-   I/O handle: 14
+-   Standby: no
+-   Sample rate: 16000 Hz
+-   HAL frame count: 240
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 480 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000010 (front)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 2 bytes
+-   Pending config events: none
+-   Output device: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+-   Input device: 0x80000004 (AUDIO_DEVICE_IN_BUILTIN_MIC)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(-nan, -nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xea1633c0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+- 	in_dump:
+- 		sample rate: 16000
+- 		buffer size: 480
+- 		channel mask: 00000010
+- 		format: 1
+- 		device: 80000004
+- 		audio dev: 0xf4347000
+- 
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-26 01:54:41.526 - 
+- Input thread 0xe5e48fc0, name AudioIn_16, tid 1896, type 3 (RECORD):
+-   I/O handle: 22
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 1024
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 4096 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output device: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+-   Input device: 0x80000100 (AUDIO_DEVICE_IN_REMOTE_SUBMIX)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(-nan, -nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xea1633e0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
