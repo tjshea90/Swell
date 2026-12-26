@@ -1,0 +1,21 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=2 minSdk=29 targetSdk=36
+    versionName=1.1
+--- keep: other apps, volume keys, losing things
+PASS  the boost stays while other apps are in front  
+PASS  volume down in another app: one of Android's own steps, no boost  step 14, knob 93.333336, -8.1 dB
+Louder in the notification: 98.0
+PASS  volume up while quiet: the next step  step 2, knob 13.333333
+PASS  sound service restarted: the boost is back  +0.00 dB
+PASS  killed: never louder, and back by itself  meanwhile -6.0 dB, back after 1 s
+PASS  volume lowered while Swell was gone: it stays low  step 3
+PASS  muted: stays muted  step 0
+PASS  and comes back at Android's step  step 1, knob 6.6666665
+(keep: 45 s)
+PASS  no crash in the whole run  
+ALL PASSED
