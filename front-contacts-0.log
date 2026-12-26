@@ -1,0 +1,204 @@
+--------- beginning of main
+12-26 02:09:47.129 W/system_server( 3550): Long monitor contention with owner android.anim (3574) at void com.android.server.wm.WindowSurfacePlacer.lambda$new$0$WindowSurfacePlacer()(WindowSurfacePlacer.java:61) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 166ms
+12-26 02:09:47.157 W/ServiceManager( 3526): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10100 pid=3809
+12-26 02:09:47.157 D/PermissionCache( 3526): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10100 => denied (691 us)
+12-26 02:09:47.520 I/system_server( 3550): Explicit concurrent copying GC freed 10159(820KB) AllocSpace objects, 5(228KB) LOS objects, 19% free, 6376KB/7970KB, paused 56us total 84.169ms
+12-26 02:09:47.663 D/EGL_emulation( 4397): eglMakeCurrent: 0xf407f640: ver 3 0 (tinfo 0xf40c0250)
+12-26 02:09:47.700 E/SurfaceFlinger( 3526): ro.sf.lcd_density must be defined as a build property
+12-26 02:09:47.701 E/SurfaceFlinger( 3526): ro.sf.lcd_density must be defined as a build property
+12-26 02:09:47.701 D/libEGL  ( 3550): Emulator has host GPU support, qemu.gles is set to 1.
+12-26 02:09:47.723 W/libc    ( 3550): Unable to set property "qemu.gles" to "1": error code: 0x18
+12-26 02:09:47.726 D/libEGL  ( 3550): loaded /vendor/lib/egl/libEGL_emulation.so
+12-26 02:09:47.727 D/libEGL  ( 3550): loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-26 02:09:47.729 D/libEGL  ( 3550): loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-26 02:09:47.766 D/HostConnection( 3550): HostConnection::get() New Host Connection established 0xbfbe1780, tid 4866
+12-26 02:09:47.767 D/HostConnection( 3550): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:09:47.770 D/EGL_emulation( 3550): eglCreateContext: 0xb98c0a80: maj 3 min 0 rcv 3
+12-26 02:09:47.771 D/EGL_emulation( 3550): eglMakeCurrent: 0xb98c0a80: ver 3 0 (tinfo 0xc1053c70)
+12-26 02:09:47.922 D/AndroidRuntime( 4867): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:09:47.924 I/AndroidRuntime( 4867): Using default boot image
+12-26 02:09:47.924 I/AndroidRuntime( 4867): Leaving lock profiling enabled
+12-26 02:09:47.925 I/app_process( 4867): Core platform API reporting enabled, enforcing=false
+12-26 02:09:47.961 D/ICU     ( 4867): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:09:47.964 W/app_process( 4867): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:09:47.966 I/app_process( 4867): The ClassLoaderContext is a special shared library.
+12-26 02:09:47.978 D/AndroidRuntime( 4867): Calling main entry com.android.commands.input.Input
+12-26 02:09:47.979 D/AndroidRuntime( 4867): Shutting down VM
+--------- beginning of system
+12-26 02:09:47.980 D/AutofillManagerService( 3550): Close system dialogs
+12-26 02:09:47.981 V/StatusBar( 3694): mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{3245099 V.E...... ........ 0,0-600,26} canPanelBeCollapsed(): false
+12-26 02:09:47.981 I/ActivityTaskManager( 3550): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.Launcher (has extras)} from uid 0
+12-26 02:09:49.026 I/ActivityTaskManager( 3550): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.android.contacts/.activities.PeopleActivity} from uid 0
+12-26 02:09:49.034 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:49.034 I/chatty  ( 3550): uid=1000(system) Binder:3550_1 identical 28 lines
+12-26 02:09:49.034 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:49.034 W/ActivityThread( 4422): handleWindowVisibility: no activity for token android.os.BinderProxy@2681f89
+12-26 02:09:49.035 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:49.035 I/chatty  ( 3550): uid=1000(system) Binder:3550_1 identical 8 lines
+12-26 02:09:49.035 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:49.035 E/SurfaceFlinger( 3526): ro.sf.lcd_density must be defined as a build property
+12-26 02:09:49.035 E/SurfaceFlinger( 3526): ro.sf.lcd_density must be defined as a build property
+12-26 02:09:49.036 D/libEGL  ( 4422): Emulator has host GPU support, qemu.gles is set to 1.
+12-26 02:09:49.036 W/libc    ( 4422): Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-26 02:09:49.021 W/RenderThread( 4422): type=1400 audit(0.0:15): avc: denied { write } for name="property_service" dev="tmpfs" ino=7423 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.android.contacts
+12-26 02:09:49.064 E/system_server( 3550): Invalid ID 0x00000000.
+12-26 02:09:49.081 D/libEGL  ( 4422): loaded /vendor/lib/egl/libEGL_emulation.so
+12-26 02:09:49.082 D/libEGL  ( 4422): loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-26 02:09:49.083 D/libEGL  ( 4422): loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-26 02:09:49.094 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:49.129 I/ContactsIntentResolver( 4422): Called with action: android.intent.action.MAIN
+12-26 02:09:49.131 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:49.131 I/chatty  ( 3550): uid=1000(system) android.anim identical 8 lines
+12-26 02:09:49.131 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:49.172 I/ContactPhotoManager( 4422): Cache adj: 0.5
+12-26 02:09:49.237 W/BackupManagerService( 3550): dataChanged but no participant pkg='com.android.contacts' uid=10101
+12-26 02:09:49.462 D/EGL_emulation( 3809): eglMakeCurrent: 0xe0e1a300: ver 3 0 (tinfo 0xe0e0f430)
+12-26 02:09:49.517 D/HostConnection( 4422): HostConnection::get() New Host Connection established 0xe0e4c2d0, tid 4891
+12-26 02:09:49.533 D/HostConnection( 4422): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:09:49.536 D/EGL_emulation( 4422): eglCreateContext: 0xe0e1a360: maj 3 min 0 rcv 3
+12-26 02:09:49.537 D/EGL_emulation( 4422): eglMakeCurrent: 0xe0e1a360: ver 3 0 (tinfo 0xe0e0f1b0)
+12-26 02:09:49.542 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:49.544 I/hwservicemanager( 1617): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:09:49.544 W/Gralloc3( 4422): mapper 3.x is not supported
+12-26 02:09:49.544 D/HostConnection( 4422): createUnique: call
+12-26 02:09:49.545 D/HostConnection( 4422): HostConnection::get() New Host Connection established 0xe0e4c5a0, tid 4891
+12-26 02:09:49.545 D/HostConnection( 4422): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:09:49.545 D/eglCodecCommon( 4422): allocate: Ask for block of size 0x1000
+12-26 02:09:49.546 D/eglCodecCommon( 4422): allocate: ioctl allocate returned offset 0x3ffd96000 size 0x2000
+12-26 02:09:49.546 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:49.549 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:49.550 D/EGL_emulation( 4422): eglMakeCurrent: 0xe0e1a360: ver 3 0 (tinfo 0xe0e0f1b0)
+12-26 02:09:50.053 I/OpenGLRenderer( 4422): Davey! duration=748ms; Flags=1, IntendedVsync=39412357929, Vsync=39595691255, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=39608517670, AnimationStart=39608524207, PerformTraversalsStart=39608566148, DrawStart=39655918243, SyncQueued=39659275540, SyncStart=39660086379, IssueDrawCommandsStart=39660710844, SwapBuffers=40106255711, FrameCompleted=40162119130, DequeueBufferDuration=26000, QueueBufferDuration=179000, 
+12-26 02:09:50.061 I/Choreographer( 4422): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-26 02:09:50.061 I/ActivityTaskManager( 3550): Displayed com.android.contacts/.activities.PeopleActivity: +1s31ms
+12-26 02:09:50.065 W/OpenGLRenderer( 4422): Incorrectly called buildLayer on View: AppCompatImageButton, destroying layer...
+12-26 02:09:52.189 D/AndroidRuntime( 4917): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:09:52.191 I/AndroidRuntime( 4917): Using default boot image
+12-26 02:09:52.191 I/AndroidRuntime( 4917): Leaving lock profiling enabled
+12-26 02:09:52.192 I/app_process( 4917): Core platform API reporting enabled, enforcing=false
+12-26 02:09:52.228 D/ICU     ( 4917): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:09:52.231 W/app_process( 4917): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:09:52.233 I/app_process( 4917): The ClassLoaderContext is a special shared library.
+12-26 02:09:52.245 D/AndroidRuntime( 4917): Calling main entry com.android.commands.input.Input
+12-26 02:09:52.247 D/AndroidRuntime( 4917): Shutting down VM
+12-26 02:09:49.286 I/chatty  ( 3550): uid=1000(system) Binder:3550_1 identical 1 line
+12-26 02:09:49.291 W/BackupManagerService( 3550): dataChanged but no participant pkg='com.android.contacts' uid=10101
+12-26 02:09:52.249 D/AutofillManagerService( 3550): Close system dialogs
+12-26 02:09:52.250 V/StatusBar( 3694): mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{3245099 V.E...... ........ 0,0-600,26} canPanelBeCollapsed(): false
+12-26 02:09:52.253 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:52.254 I/ActivityTaskManager( 3550): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.Launcher (has extras)} from uid 10100
+--------- beginning of events
+12-26 02:09:52.255 I/am_new_intent( 3550): [0,32318937,2,com.android.launcher3/.Launcher,android.intent.action.MAIN,NULL,NULL,268435712]
+12-26 02:09:52.255 I/wm_task_moved( 3550): [2,0,2147483647]
+12-26 02:09:52.255 I/am_focused_stack( 3550): [0,0,0,2,bringingFoundTaskToFront]
+12-26 02:09:52.255 I/wm_task_moved( 3550): [2,0,2147483647]
+12-26 02:09:52.255 I/am_set_resumed_activity( 3550): [0,com.android.launcher3/.Launcher,bringingFoundTaskToFront]
+12-26 02:09:52.255 I/am_on_top_resumed_lost_called( 4422): [0,com.android.contacts.activities.PeopleActivity,topStateChangedWhenResumed]
+12-26 02:09:52.255 I/am_pause_activity( 3550): [0,123583558,com.android.contacts/.activities.PeopleActivity,userLeaving=true]
+12-26 02:09:52.253 I/chatty  ( 3550): uid=1000(system) Binder:3550_8 identical 8 lines
+12-26 02:09:52.253 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:52.256 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:52.256 I/am_set_resumed_activity( 3550): [0,com.android.launcher3/.Launcher,resumeTopActivityInnerLocked]
+12-26 02:09:52.256 I/am_add_to_stopping( 3550): [0,123583558,com.android.contacts/.activities.PeopleActivity,makeInvisible]
+12-26 02:09:52.257 I/am_resume_activity( 3550): [0,32318937,2,com.android.launcher3/.Launcher]
+12-26 02:09:52.257 I/am_task_to_front( 3550): [0,2]
+12-26 02:09:52.261 I/am_on_paused_called( 4422): [0,com.android.contacts.activities.PeopleActivity,performPause]
+12-26 02:09:52.261 I/am_on_restart_called( 3809): [0,com.android.launcher3.Launcher,performRestartActivity]
+12-26 02:09:52.263 I/am_on_start_called( 3809): [0,com.android.launcher3.Launcher,handleStartActivity]
+12-26 02:09:52.265 I/am_on_resume_called( 3809): [0,com.android.launcher3.Launcher,RESUME_ACTIVITY]
+12-26 02:09:52.265 I/sysui_multi_action( 3550): [757,803,799,window_time_0,802,3]
+12-26 02:09:52.257 I/chatty  ( 3550): uid=1000(system) Binder:3550_3 identical 38 lines
+12-26 02:09:52.257 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:52.308 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:52.311 I/chatty  ( 1734): uid=1000(system) HwBinder:1734_3 identical 1 line
+12-26 02:09:52.312 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:52.314 D/EGL_emulation( 3809): eglMakeCurrent: 0xe0e1a300: ver 3 0 (tinfo 0xe0e0f430)
+12-26 02:09:52.464 I/am_on_top_resumed_gained_called( 3809): [0,com.android.launcher3.Launcher,topStateChangedWhenResumed]
+12-26 02:09:52.465 D/AlarmManagerService( 3550): Kernel timezone updated to 0 minutes west of GMT
+12-26 02:09:52.465 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:52.466 D/timedetector.SimpleTimeDetectorStrategy( 3550): adjustAndSetDeviceSystemClock: Not setting system clock. New time and system clock are close enough. elapsedRealtimeMillis=42576 newTime=TimestampedValue{mReferenceTimeMillis=42572, mValue=1798250993000} reason=New time signal systemClockUpdateThreshold=2000 absTimeDifference=538
+12-26 02:09:52.466 I/chatty  ( 3550): uid=1000(system) android.anim identical 18 lines
+12-26 02:09:52.466 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:09:52.468 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 884736
+12-26 02:09:52.479 I/sysui_multi_action( 3550): [319,219,322,212,325,42,757,761,758,9,759,2,806,com.android.launcher3,871,com.android.launcher3.Launcher,905,0,1320,5,1321,1]
+12-26 02:09:52.700 E/TaskPersister( 3550): File error accessing recents directory (directory doesn't exist?).
+12-26 02:09:52.884 W/EmuHWC2 ( 1735): validate: layer 25 CompositionType 1, fallback
+12-26 02:09:53.000 D/EGL_emulation( 4422): eglMakeCurrent: 0xe0e1a360: ver 3 0 (tinfo 0xe0e0f1b0)
+12-26 02:09:53.009 W/EmuHWC2 ( 1735): No layers, exit, buffer 0xea613200
+12-26 02:09:53.014 E/Layer   ( 3526): [Surface(name=AppWindowToken{c37267f token=Token{2576b9e ActivityRecord{1ed25d9 u0 com.android.launcher3/.Launcher t2}}})/@0xf7cda0a - animation-leash#0] No local sync point found
+12-26 02:09:53.014 E/Layer   ( 3526): [Surface(name=AppWindowToken{cdc6b34 token=Token{66aae07 ActivityRecord{75dbc46 u0 com.android.contacts/.activities.PeopleActivity t4}}})/@0x1ff1e3d - animation-leash#0] No local sync point found
+12-26 02:09:53.045 E/Layer   ( 3526): [Surface(name=AppWindowToken{c37267f token=Token{2576b9e ActivityRecord{1ed25d9 u0 com.android.launcher3/.Launcher t2}}})/@0xf7cda0a - animation-leash#0] No local sync point found
+12-26 02:09:53.046 E/Layer   ( 3526): [Surface(name=AppWindowToken{cdc6b34 token=Token{66aae07 ActivityRecord{75dbc46 u0 com.android.contacts/.activities.PeopleActivity t4}}})/@0x1ff1e3d - animation-leash#0] No local sync point found
+12-26 02:09:53.549 I/am_stop_activity( 3550): [0,123583558,com.android.contacts/.activities.PeopleActivity]
+12-26 02:09:53.550 I/am_on_stop_called( 4422): [0,com.android.contacts.activities.PeopleActivity,STOP_ACTIVITY_ITEM]
+12-26 02:09:54.273 W/AlarmManager( 3550): Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$2@a57a79b
+12-26 02:09:54.288 D/WifiConfigStore( 3550): Writing to stores completed in 16 ms.
+12-26 02:09:54.321 I/netd    ( 3525): trafficSwapActiveStatsMap() <46.25ms>
+12-26 02:09:54.322 I/netd    ( 3525): tetherGetStats() <0.65ms>
+12-26 02:09:54.325 I/netstats_mobile_sample( 3550): [23147,75,20648,65,23147,75,20648,65,26833,70,11498,44,1798250994976]
+12-26 02:09:54.326 I/netstats_wifi_sample( 3550): [13320,50,11367,53,13320,50,11367,53,17542,60,6961,39,1798250994976]
+12-26 02:09:54.326 I/netd    ( 3525): bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-26 02:09:54.327 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:09:54.327 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:09:54.329 I/am_pss  ( 3550): [4127,10111,com.android.deskclock,10558464,7266304,0,96190464,0,20,2]
+12-26 02:09:54.812 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:54.820 I/hwservicemanager( 1617): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:09:54.821 W/Gralloc3( 4949): mapper 3.x is not supported
+12-26 02:09:54.826 D/HostConnection( 4949): createUnique: call
+12-26 02:09:54.826 D/HostConnection( 4949): HostConnection::get() New Host Connection established 0xef912d70, tid 4949
+12-26 02:09:54.829 D/HostConnection( 4949): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:09:54.829 D/eglCodecCommon( 4949): allocate: Ask for block of size 0x1000
+12-26 02:09:54.829 D/eglCodecCommon( 4949): allocate: ioctl allocate returned offset 0x3ffd94000 size 0x2000
+12-26 02:09:54.834 D/eglCodecCommon( 4949): allocate: Ask for block of size 0x259000
+12-26 02:09:54.835 D/eglCodecCommon( 4949): allocate: ioctl allocate returned offset 0x3ffb3c000 size 0x25a000
+12-26 02:09:55.067 D/AndroidRuntime( 4957): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:09:55.068 I/AndroidRuntime( 4957): Using default boot image
+12-26 02:09:55.068 I/AndroidRuntime( 4957): Leaving lock profiling enabled
+12-26 02:09:55.070 I/app_process( 4957): Core platform API reporting enabled, enforcing=false
+12-26 02:09:55.107 D/ICU     ( 4957): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:09:55.110 W/app_process( 4957): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:09:55.111 I/app_process( 4957): The ClassLoaderContext is a special shared library.
+12-26 02:09:55.123 D/AndroidRuntime( 4957): Calling main entry com.android.commands.input.Input
+12-26 02:09:55.489 D/AndroidRuntime( 4957): Shutting down VM
+12-26 02:09:55.877 I/am_finish_activity( 3550): [0,123583558,4,com.android.contacts/.activities.PeopleActivity,remove-task]
+12-26 02:09:55.878 I/am_destroy_activity( 3550): [0,123583558,4,com.android.contacts/.activities.PeopleActivity,finish-imm:finishActivityLocked]
+12-26 02:09:55.883 I/sysui_multi_action( 3550): [757,803,799,window_time_0,802,3]
+12-26 02:09:55.903 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:09:55.904 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:09:55.905 I/am_on_destroy_called( 4422): [0,com.android.contacts.activities.PeopleActivity,performDestroy]
+12-26 02:09:55.887 E/TaskPersister( 3550): File error accessing recents directory (directory doesn't exist?).
+12-26 02:09:55.918 I/ActivityManager( 3550): Killing 4422:com.android.contacts/u0a101 (adj 905): remove task
+12-26 02:09:55.918 I/am_kill ( 3550): [0,4422,com.android.contacts,905,remove task]
+12-26 02:09:55.922 I/am_pss  ( 3550): [3765,10057,com.android.permissioncontroller,12870656,9367552,0,95752192,0,6,4]
+12-26 02:09:55.922 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:09:55.922 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:09:55.925 I/am_pss  ( 3550): [3895,1000,com.android.settings,31001600,25878528,0,126951424,0,20,3]
+12-26 02:09:55.925 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:09:55.925 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:09:55.926 I/am_pss  ( 3550): [3978,10113,com.android.inputmethod.latin,15982592,11595776,0,108818432,0,8,1]
+12-26 02:09:55.926 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:09:55.926 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:09:55.928 I/am_pss  ( 3550): [4334,1000,com.android.keychain,5978112,3448832,0,77717504,0,20,1]
+12-26 02:09:55.928 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:09:55.928 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:09:55.929 I/am_pss  ( 3550): [4241,10076,com.android.smspush,12347392,6574080,0,91676672,0,7,1]
+12-26 02:09:55.978 I/WindowManager( 3550): WIN DEATH: Window{b7b2592 u0 com.android.contacts/com.android.contacts.activities.PeopleActivity}
+12-26 02:09:55.979 I/Zygote  ( 3530): Process 4422 exited due to signal 9 (Killed)
+12-26 02:09:55.982 I/am_proc_died( 3550): [0,4422,com.android.contacts,905,20]
+12-26 02:09:55.991 I/am_uid_stopped( 3550): 10101
+12-26 02:09:56.006 I/libprocessgroup( 3550): Successfully killed process cgroup uid 10101 pid 4422 in 87ms
+12-26 02:09:56.013 I/wm_task_removed( 3550): [4,removeAppToken: last token]
+12-26 02:09:56.013 I/am_remove_task( 3550): [4,2]
+12-26 02:09:56.013 I/wm_task_removed( 3550): [4,removeTask]
+12-26 02:09:56.015 I/wm_stack_removed( 3550): 2
+12-26 02:09:56.019 W/ActivityManager( 3550): setHasOverlayUi called on unknown pid: 4422
+12-26 02:09:57.693 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:09:57.701 I/hwservicemanager( 1617): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:09:57.702 W/Gralloc3( 4975): mapper 3.x is not supported
+12-26 02:09:57.707 D/HostConnection( 4975): createUnique: call
+12-26 02:09:57.709 D/HostConnection( 4975): HostConnection::get() New Host Connection established 0xf0b12d70, tid 4975
+12-26 02:09:57.711 D/HostConnection( 4975): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:09:57.711 D/eglCodecCommon( 4975): allocate: Ask for block of size 0x1000
+12-26 02:09:57.711 D/eglCodecCommon( 4975): allocate: ioctl allocate returned offset 0x3ffd96000 size 0x2000
+12-26 02:09:57.716 D/eglCodecCommon( 4975): allocate: Ask for block of size 0x259000
+12-26 02:09:57.717 D/eglCodecCommon( 4975): allocate: ioctl allocate returned offset 0x3ffb3e000 size 0x25a000

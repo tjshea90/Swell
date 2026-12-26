@@ -1,0 +1,156 @@
+--------- beginning of system
+12-26 02:10:00.239 E/TaskPersister( 3550): File error accessing recents directory (directory doesn't exist?).
+--------- beginning of main
+12-26 02:10:00.247 I/OpenGLRenderer( 5016): Davey! duration=858ms; Flags=1, IntendedVsync=49495747723, Vsync=49612414385, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=49623115130, AnimationStart=49623122335, PerformTraversalsStart=49623168941, DrawStart=49743935257, SyncQueued=49745358998, SyncStart=49747154667, IssueDrawCommandsStart=49747802015, SwapBuffers=50261929259, FrameCompleted=50356006373, DequeueBufferDuration=486000, QueueBufferDuration=227000, 
+12-26 02:10:00.264 I/Choreographer( 5016): Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-26 02:10:00.270 I/ActivityTaskManager( 3550): Displayed com.android.contacts/.activities.PeopleActivity: +1s148ms
+12-26 02:10:00.293 W/OpenGLRenderer( 5016): Incorrectly called buildLayer on View: AppCompatImageButton, destroying layer...
+12-26 02:10:00.318 I/OpenGLRenderer( 5016): Davey! duration=782ms; Flags=0, IntendedVsync=49629013943, Vsync=50362347247, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=50373358737, AnimationStart=50373372057, PerformTraversalsStart=50383013666, DrawStart=50385750805, SyncQueued=50386103381, SyncStart=50402539712, IssueDrawCommandsStart=50402867211, SwapBuffers=50423747826, FrameCompleted=50428098905, DequeueBufferDuration=29000, QueueBufferDuration=142000, 
+12-26 02:10:00.398 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:00.398 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:01.399 D/Zygote  ( 3530): Forked child process 5051
+12-26 02:10:01.400 W/ActivityManager( 3550): Slow operation: 61ms so far, now at startProcess: returned from zygote!
+12-26 02:10:01.400 W/ActivityManager( 3550): Slow operation: 61ms so far, now at startProcess: done updating battery stats
+12-26 02:10:01.400 W/ActivityManager( 3550): Slow operation: 61ms so far, now at startProcess: building log message
+12-26 02:10:01.400 I/ActivityManager( 3550): Start proc 5051:android.ext.services/u0a60 for service {android.ext.services/android.ext.services.storage.CacheQuotaServiceImpl}
+12-26 02:10:01.400 W/ActivityManager( 3550): Slow operation: 61ms so far, now at startProcess: starting to update pids map
+12-26 02:10:01.401 W/ActivityManager( 3550): Slow operation: 61ms so far, now at startProcess: done updating pids map
+12-26 02:10:01.415 W/id.ext.service( 5051): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:10:01.460 I/id.ext.service( 5051): The ClassLoaderContext is a special shared library.
+12-26 02:10:02.421 D/AndroidRuntime( 5082): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:10:02.423 I/AndroidRuntime( 5082): Using default boot image
+12-26 02:10:02.423 I/AndroidRuntime( 5082): Leaving lock profiling enabled
+12-26 02:10:02.424 I/app_process( 5082): Core platform API reporting enabled, enforcing=false
+12-26 02:10:02.461 D/ICU     ( 5082): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:10:02.464 W/app_process( 5082): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:10:02.465 I/app_process( 5082): The ClassLoaderContext is a special shared library.
+12-26 02:10:02.477 D/AndroidRuntime( 5082): Calling main entry com.android.commands.input.Input
+12-26 02:10:02.481 D/AutofillManagerService( 3550): onBackKeyPressed()
+12-26 02:10:02.481 D/AutofillManagerServiceImpl( 3550): Reset component for user 0:
+12-26 02:10:02.481 D/AutofillUI( 3550): destroySaveUiUiThread(): already destroyed
+12-26 02:10:02.483 D/AndroidRuntime( 5082): Shutting down VM
+12-26 02:10:02.484 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:02.484 I/chatty  ( 3550): uid=1000(system) Binder:3550_2 identical 8 lines
+12-26 02:10:02.484 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:02.487 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:02.487 I/chatty  ( 3550): uid=1000(system) Binder:3550_3 identical 8 lines
+12-26 02:10:02.487 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:02.553 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:10:02.586 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:10:02.587 D/EGL_emulation( 3809): eglMakeCurrent: 0xe0e1a300: ver 3 0 (tinfo 0xe0e0f430)
+12-26 02:10:02.590 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:10:02.601 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:02.601 I/chatty  ( 3550): uid=1000(system) android.anim identical 8 lines
+12-26 02:10:02.601 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:02.602 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 884736
+12-26 02:10:02.681 I/DropBoxManagerService( 3550): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 02:10:02.835 I/ndroid.systemu( 3694): NativeAlloc concurrent copying GC freed 30551(841KB) AllocSpace objects, 0(0B) LOS objects, 24% free, 4777KB/6369KB, paused 18us total 199.516ms
+12-26 02:10:03.103 D/EGL_emulation( 5016): eglMakeCurrent: 0xe0e1a120: ver 3 0 (tinfo 0xe0e0f690)
+12-26 02:10:03.706 D/AndroidRuntime( 5102): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:10:03.708 I/AndroidRuntime( 5102): Using default boot image
+12-26 02:10:03.708 I/AndroidRuntime( 5102): Leaving lock profiling enabled
+12-26 02:10:03.709 I/app_process( 5102): Core platform API reporting enabled, enforcing=false
+12-26 02:10:03.762 D/ICU     ( 5102): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:10:03.765 W/app_process( 5102): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:10:03.770 I/app_process( 5102): The ClassLoaderContext is a special shared library.
+12-26 02:10:03.816 D/AndroidRuntime( 5102): Calling main entry com.android.commands.input.Input
+12-26 02:10:02.752 I/chatty  ( 3550): uid=1000(system) android.io identical 2 lines
+12-26 02:10:02.781 I/DropBoxManagerService( 3550): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 02:10:03.827 D/AutofillManagerService( 3550): Close system dialogs
+12-26 02:10:03.828 V/StatusBar( 3694): mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{3245099 V.E...... ........ 0,0-600,26} canPanelBeCollapsed(): false
+12-26 02:10:03.828 D/AndroidRuntime( 5102): Shutting down VM
+12-26 02:10:03.892 I/hwservicemanager( 1617): getTransport: Cannot find entry android.hardware.graphics.allocator@3.0::IAllocator/default in either framework or device manifest.
+12-26 02:10:03.892 W/Gralloc3( 3550): allocator 3.x is not supported
+12-26 02:10:03.894 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 884736
+12-26 02:10:03.897 D/HostConnection( 3550): HostConnection::get() New Host Connection established 0xbfbe1f50, tid 5115
+12-26 02:10:03.898 D/HostConnection( 3550): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:10:03.899 D/EGL_emulation( 3550): eglCreateContext: 0xc10c40a0: maj 3 min 0 rcv 3
+12-26 02:10:03.900 D/EGL_emulation( 3550): eglMakeCurrent: 0xc10c40a0: ver 3 0 (tinfo 0xe0e59ee0)
+12-26 02:10:03.902 D/HostConnection( 3550): HostConnection::get() New Host Connection established 0xe0e65dd0, tid 3569
+12-26 02:10:03.922 D/HostConnection( 3550): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:10:04.166 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:04.223 I/ActivityManager( 3550): Killing 4015:com.android.cellbroadcastreceiver/u0a62 (adj 985): empty #17
+--------- beginning of events
+12-26 02:10:04.224 I/am_kill ( 3550): [0,4015,com.android.cellbroadcastreceiver,985,empty #17]
+12-26 02:10:04.301 I/am_proc_died( 3550): [0,4015,com.android.cellbroadcastreceiver,985,20]
+12-26 02:10:04.301 I/am_uid_stopped( 3550): 10062
+12-26 02:10:04.166 I/chatty  ( 3550): uid=1000(system) Binder:3550_2 identical 8 lines
+12-26 02:10:04.166 W/InputReader( 3550): Device has associated, but no associated display id.
+12-26 02:10:04.301 I/Zygote  ( 3530): Process 4015 exited due to signal 9 (Killed)
+12-26 02:10:04.320 I/libprocessgroup( 3550): Successfully killed process cgroup uid 10062 pid 4015 in 77ms
+12-26 02:10:04.618 I/DropBoxManagerService( 3550): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 02:10:05.707 I/service_manager_slow( 3550): [10,isub]
+12-26 02:10:05.738 I/service_manager_slow( 3550): [29,isub]
+12-26 02:10:04.623 I/chatty  ( 3550): uid=1000(system) android.io identical 3 lines
+12-26 02:10:04.624 I/DropBoxManagerService( 3550): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 02:10:06.213 E/TaskPersister( 3550): File error accessing recents directory (directory doesn't exist?).
+12-26 02:10:06.411 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:10:06.418 I/hwservicemanager( 1617): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:10:06.418 W/Gralloc3( 5118): mapper 3.x is not supported
+12-26 02:10:06.424 D/HostConnection( 5118): createUnique: call
+12-26 02:10:06.424 D/HostConnection( 5118): HostConnection::get() New Host Connection established 0xf5312d70, tid 5118
+12-26 02:10:06.427 D/HostConnection( 5118): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:10:06.427 D/eglCodecCommon( 5118): allocate: Ask for block of size 0x1000
+12-26 02:10:06.428 D/eglCodecCommon( 5118): allocate: ioctl allocate returned offset 0x3ffd94000 size 0x2000
+12-26 02:10:06.433 D/eglCodecCommon( 5118): allocate: Ask for block of size 0x259000
+12-26 02:10:06.433 D/eglCodecCommon( 5118): allocate: ioctl allocate returned offset 0x3ffb3c000 size 0x25a000
+12-26 02:10:06.472 I/id.ext.service( 5051): Waiting for a blocking GC ProfileSaver
+12-26 02:10:06.680 D/AndroidRuntime( 5126): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:10:06.681 I/AndroidRuntime( 5126): Using default boot image
+12-26 02:10:06.681 I/AndroidRuntime( 5126): Leaving lock profiling enabled
+12-26 02:10:06.682 W/app_process( 5126): Could not reserve sentinel fault page
+12-26 02:10:06.683 I/app_process( 5126): Core platform API reporting enabled, enforcing=false
+12-26 02:10:06.720 D/ICU     ( 5126): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:10:06.723 W/app_process( 5126): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:10:06.724 I/app_process( 5126): The ClassLoaderContext is a special shared library.
+12-26 02:10:06.735 D/AndroidRuntime( 5126): Calling main entry com.android.commands.input.Input
+12-26 02:10:06.923 D/AndroidRuntime( 5126): Shutting down VM
+12-26 02:10:07.316 I/ActivityManager( 3550): Killing 5016:com.android.contacts/u0a101 (adj 900): remove task
+12-26 02:10:07.316 I/am_kill ( 3550): [0,5016,com.android.contacts,900,remove task]
+12-26 02:10:07.396 E/TaskPersister( 3550): File error accessing recents directory (directory doesn't exist?).
+12-26 02:10:07.454 I/am_proc_died( 3550): [0,5016,com.android.contacts,900,19]
+12-26 02:10:07.455 I/Zygote  ( 3530): Process 5016 exited due to signal 9 (Killed)
+12-26 02:10:07.455 I/am_uid_stopped( 3550): 10101
+12-26 02:10:07.456 I/ActivityManager( 3550): Killing 4127:com.android.deskclock/u0a111 (adj 985): empty #17
+12-26 02:10:07.456 I/am_kill ( 3550): [0,4127,com.android.deskclock,985,empty #17]
+12-26 02:10:07.457 W/ActivityManager( 3550): setHasOverlayUi called on unknown pid: 5016
+12-26 02:10:07.459 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:07.460 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:07.461 I/am_pss  ( 3550): [4187,1001,com.android.ims.rcsservice,12616704,7417856,0,95006720,0,0,2]
+12-26 02:10:07.461 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:07.461 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:07.462 I/am_pss  ( 3550): [4171,1068,com.android.se,9608192,4771840,0,88469504,0,0,1]
+12-26 02:10:07.462 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:07.462 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:07.464 I/am_pss  ( 3550): [3872,1001,com.android.phone,28909568,21827584,0,129691648,0,0,2]
+12-26 02:10:07.465 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:07.465 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:07.466 I/am_pss  ( 3550): [3749,1073,com.android.networkstack,16105472,10588160,0,110342144,0,0,1]
+12-26 02:10:07.466 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:07.466 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:07.468 I/am_pss  ( 3550): [3694,10102,com.android.systemui,68318208,56811520,0,202199040,0,0,1]
+12-26 02:10:07.468 E/memtrack( 3550): Couldn't load memtrack module
+12-26 02:10:07.468 W/android.os.Debug( 3550): failed to get memory consumption info: -1
+12-26 02:10:07.470 I/am_pss  ( 3550): [3550,1000,system,124431360,110047232,0,268496896,0,0,2]
+12-26 02:10:07.482 I/libprocessgroup( 3550): Successfully killed process cgroup uid 10101 pid 5016 in 165ms
+12-26 02:10:07.491 I/am_proc_died( 3550): [0,4127,com.android.deskclock,985,20]
+12-26 02:10:07.491 I/Zygote  ( 3530): Process 4127 exited due to signal 9 (Killed)
+12-26 02:10:07.491 I/am_uid_stopped( 3550): 10111
+12-26 02:10:07.520 I/libprocessgroup( 3550): Successfully killed process cgroup uid 10111 pid 4127 in 37ms
+12-26 02:10:09.092 D/gralloc_ranchu( 1734): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:10:09.096 D/ConnectivityService( 3550): handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+12-26 02:10:09.098 I/hwservicemanager( 1617): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:10:09.099 W/Gralloc3( 5144): mapper 3.x is not supported
+12-26 02:10:09.100 I/netd    ( 3525): networkSetPermissionForNetwork(100, 1) <3.58ms>
+12-26 02:10:09.107 D/HostConnection( 5144): createUnique: call
+12-26 02:10:09.109 D/HostConnection( 5144): HostConnection::get() New Host Connection established 0xedb12d70, tid 5144
+12-26 02:10:09.113 D/HostConnection( 5144): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:10:09.113 D/eglCodecCommon( 5144): allocate: Ask for block of size 0x1000
+12-26 02:10:09.114 D/eglCodecCommon( 5144): allocate: ioctl allocate returned offset 0x3ffd96000 size 0x2000
+12-26 02:10:09.119 D/eglCodecCommon( 5144): allocate: Ask for block of size 0x259000
+12-26 02:10:09.119 D/eglCodecCommon( 5144): allocate: ioctl allocate returned offset 0x3ffb3e000 size 0x25a000
+12-26 02:10:09.131 I/netd    ( 3525): trafficSwapActiveStatsMap() <25.77ms>
+12-26 02:10:09.132 I/netd    ( 3525): tetherGetStats() <0.72ms>
+12-26 02:10:09.135 I/netstats_mobile_sample( 3550): [25243,79,23168,69,25243,79,23168,69,30209,76,12758,46,1798251009786]
+12-26 02:10:09.135 I/netstats_wifi_sample( 3550): [15416,54,13039,57,15416,54,13039,57,20494,66,7797,41,1798251009786]
+12-26 02:10:09.136 I/service_manager_stats( 3550): [100,106,26417]
