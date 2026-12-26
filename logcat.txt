@@ -1,0 +1,17 @@
+--------- beginning of system
+--------- beginning of main
+12-26 02:09:24.441 W/AudioFlinger( 1756): systemReady called twice
+12-26 02:09:37.433 W/AudioFlinger( 1756): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-26 02:09:37.437 I/SwellLab( 4942): track got performance mode 0 at 48000
+12-26 02:09:37.562 I/SwellLab( 4942): playing track
+12-26 02:10:07.805 I/Swell   ( 5012): swiped away
+12-26 02:11:12.049 I/Swell   ( 5630): swiped away
+12-26 02:11:29.305 I/Swell   ( 5798): swiped away
+12-26 02:12:50.983 I/Swell   ( 5975): swiped away
+12-26 02:14:12.392 I/Swell   ( 6157): swiped away
+12-26 02:14:33.280 I/Swell   ( 6356): swiped away
+12-26 02:14:46.751 W/APM_AudioPolicyManager( 1756): unregisterEffect effect 59 enabled
+12-26 02:14:47.797 I/Swell   ( 6662): closed together with its card
+12-26 02:15:10.618 W/APM_AudioPolicyManager( 1756): unregisterEffect effect 67 enabled
+12-26 02:15:19.341 W/APM_AudioPolicyManager( 1756): unregisterEffect effect 75 enabled
+12-26 02:15:32.254 W/APM_AudioPolicyManager( 1756): unregisterEffect effect 83 enabled
