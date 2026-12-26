@@ -1,5 +1,6 @@
 package com.tj.swell;
 
+import android.annotation.SuppressLint;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -131,6 +132,7 @@ public final class SwellService extends Service implements Volume.Listener {
 
     // ---------------------------------------------------------------------------------------------- swiped away
 
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")   // older versions do not know the flag, and need none
     private void listen() {
         if (listening) return;
         listening = true;
