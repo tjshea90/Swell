@@ -36,6 +36,10 @@ Added on top of every other rule in this file; it changes and removes none of th
 
 **5. Big Java jobs** (the owner, 2026-12-20): for a large job in Java code (many files, or a big round of changes), install the Java language server (jdtls) at the start of the session, so that the jdtls-lsp plugin catches errors while editing. Small jobs skip it, because the GitHub Actions build still catches compile errors.
 
+**6. Review findings** (the owner, 2026-12-12): "Do not assume correctness". Check every finding in the code before you fix it.
+
+**A new repository** gets all of these rules in its `CLAUDE.md`, and a `HANDOFF.md`, with its first commit.
+
 ## The tablet
 MediaTek MT8168, 4 x Cortex-A53, 32-bit (armeabi-v7a), 2 GB, Android 10 Go (API 29), 600 x 1024 at 170 dpi, font size 1.2, no Google services. Go does not let apps draw over other apps.
 
