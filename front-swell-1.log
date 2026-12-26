@@ -1,0 +1,101 @@
+--------- beginning of main
+12-26 02:04:38.929 W/AccessibilityNodeInfoDumper( 5420): Fetch time: 5ms
+--------- beginning of system
+12-26 02:04:38.931 W/WindowManager( 3147): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@a733586
+12-26 02:04:38.932 V/SettingsProvider( 3147): Notifying for 0: content://settings/secure/accessibility_enabled
+12-26 02:04:38.937 D/AndroidRuntime( 5420): Shutting down VM
+12-26 02:04:39.082 D/AndroidRuntime( 5438): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:04:39.083 I/AndroidRuntime( 5438): Using default boot image
+12-26 02:04:39.083 I/AndroidRuntime( 5438): Leaving lock profiling enabled
+12-26 02:04:39.084 I/app_process( 5438): Core platform API reporting enabled, enforcing=false
+12-26 02:04:39.130 D/ICU     ( 5438): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:04:39.133 W/app_process( 5438): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:04:39.135 I/app_process( 5438): The ClassLoaderContext is a special shared library.
+12-26 02:04:39.154 D/AndroidRuntime( 5438): Calling main entry com.android.commands.input.Input
+12-26 02:04:39.162 D/AndroidRuntime( 5438): Shutting down VM
+12-26 02:04:39.236 E/EffectDP( 1740): DP_reset(0xe685d0c0): null DynamicsProcessing
+12-26 02:04:39.237 E/EffectDP( 1740): DP_reset(0xe685d0c0): null DynamicsProcessing
+12-26 02:04:39.239 W/DynamicsProcessing( 5393): WARNING: attaching a DynamicsProcessing to global output mix isdeprecated!
+12-26 02:04:39.248 W/DynamicsProcessing( 5393): WARNING: attaching a DynamicsProcessing to global output mix isdeprecated!
+12-26 02:04:39.257 E/memtrack( 3147): Couldn't load memtrack module
+12-26 02:04:39.257 W/android.os.Debug( 3147): failed to get memory consumption info: -1
+12-26 02:04:39.258 D/PackageManager( 3147): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-26 02:04:39.258 D/PackageManager( 3147): Clear ephemeral installer activity
+12-26 02:04:40.060 D/WificondControl( 3147): Scan result ready event
+12-26 02:04:40.303 I/RoleManagerService( 3147): Granting default permissions...
+12-26 02:04:40.316 W/VoiceInteractionManagerService( 3147): no available voice interaction services found for user 0
+12-26 02:04:40.318 I/Telecom ( 3147): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AHg
+12-26 02:04:40.318 I/InputReader( 3147): Reconfiguring input devices.  changes=0x00000010
+12-26 02:04:40.372 D/CarrierSvcBindHelper( 3475): No carrier app for: 0
+12-26 02:04:40.648 D/AndroidRuntime( 5460): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:04:40.651 I/AndroidRuntime( 5460): Using default boot image
+12-26 02:04:40.651 I/AndroidRuntime( 5460): Leaving lock profiling enabled
+12-26 02:04:40.652 I/app_process( 5460): Core platform API reporting enabled, enforcing=false
+12-26 02:04:40.698 D/ICU     ( 5460): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:04:40.701 W/app_process( 5460): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:04:40.704 I/app_process( 5460): The ClassLoaderContext is a special shared library.
+12-26 02:04:40.722 D/AndroidRuntime( 5460): Calling main entry com.android.commands.input.Input
+12-26 02:04:40.728 D/AndroidRuntime( 5460): Shutting down VM
+12-26 02:04:40.729 D/AutofillManagerService( 3147): Close system dialogs
+12-26 02:04:40.729 V/StatusBar( 3290): mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{f682bd2 V.E...... ........ 0,0-600,26} canPanelBeCollapsed(): false
+12-26 02:04:40.730 I/ActivityTaskManager( 3147): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.Launcher (has extras)} from uid 0
+12-26 02:04:40.733 W/InputReader( 3147): Device has associated, but no associated display id.
+12-26 02:04:40.734 I/chatty  ( 3147): uid=1000(system) android.ui identical 18 lines
+12-26 02:04:40.734 W/InputReader( 3147): Device has associated, but no associated display id.
+12-26 02:04:40.825 D/gralloc_ranchu( 1754): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:04:40.830 D/gralloc_ranchu( 1754): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:04:40.849 D/EGL_emulation( 3421): eglMakeCurrent: 0xe331a300: ver 3 0 (tinfo 0xe330f830)
+12-26 02:04:40.850 D/gralloc_ranchu( 1754): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:04:40.870 W/InputReader( 3147): Device has associated, but no associated display id.
+12-26 02:04:40.870 I/chatty  ( 3147): uid=1000(system) android.anim identical 8 lines
+12-26 02:04:40.870 W/InputReader( 3147): Device has associated, but no associated display id.
+12-26 02:04:40.884 D/gralloc_ranchu( 1754): gralloc_alloc: Creating ashmem region of size 884736
+12-26 02:04:40.889 I/RoleUserState( 3147): Wrote roles.xml successfully
+12-26 02:04:41.475 D/EGL_emulation( 5393): eglMakeCurrent: 0xebc05120: ver 3 0 (tinfo 0xebc56c10)
+12-26 02:04:42.007 D/AndroidRuntime( 5480): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:04:42.010 I/AndroidRuntime( 5480): Using default boot image
+12-26 02:04:42.010 I/AndroidRuntime( 5480): Leaving lock profiling enabled
+12-26 02:04:42.012 I/app_process( 5480): Core platform API reporting enabled, enforcing=false
+12-26 02:04:42.106 D/ICU     ( 5480): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:04:42.113 W/app_process( 5480): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:04:42.114 I/app_process( 5480): The ClassLoaderContext is a special shared library.
+12-26 02:04:42.140 D/AndroidRuntime( 5480): Calling main entry com.android.commands.input.Input
+12-26 02:04:42.150 D/AndroidRuntime( 5480): Shutting down VM
+12-26 02:04:42.152 D/AutofillManagerService( 3147): Close system dialogs
+12-26 02:04:42.154 V/StatusBar( 3290): mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{f682bd2 V.E...... ........ 0,0-600,26} canPanelBeCollapsed(): false
+12-26 02:04:42.350 I/DropBoxManagerService( 3147): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 02:04:42.522 W/InputReader( 3147): Device has associated, but no associated display id.
+--------- beginning of events
+12-26 02:04:43.816 I/am_uid_idle( 3147): 10050
+12-26 02:04:42.522 I/chatty  ( 3147): uid=1000(system) Binder:3147_B identical 8 lines
+12-26 02:04:42.522 W/InputReader( 3147): Device has associated, but no associated display id.
+12-26 02:04:44.770 D/gralloc_ranchu( 1754): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:04:44.781 I/hwservicemanager( 1616): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:04:44.782 W/Gralloc3( 5496): mapper 3.x is not supported
+12-26 02:04:44.787 D/HostConnection( 5496): createUnique: call
+12-26 02:04:44.788 D/HostConnection( 5496): HostConnection::get() New Host Connection established 0xe8b12d70, tid 5496
+12-26 02:04:44.789 D/HostConnection( 5496): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:04:44.791 D/eglCodecCommon( 5496): allocate: Ask for block of size 0x1000
+12-26 02:04:44.791 D/eglCodecCommon( 5496): allocate: ioctl allocate returned offset 0x3ffd96000 size 0x2000
+12-26 02:04:44.799 D/eglCodecCommon( 5496): allocate: Ask for block of size 0x259000
+12-26 02:04:44.800 D/eglCodecCommon( 5496): allocate: ioctl allocate returned offset 0x3ffb3e000 size 0x25a000
+12-26 02:04:44.824 I/commit_sys_config_file( 3147): [package-user-0,4]
+12-26 02:04:45.166 D/AndroidRuntime( 5504): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 02:04:45.167 I/AndroidRuntime( 5504): Using default boot image
+12-26 02:04:45.167 I/AndroidRuntime( 5504): Leaving lock profiling enabled
+12-26 02:04:45.169 I/app_process( 5504): Core platform API reporting enabled, enforcing=false
+12-26 02:04:45.213 D/ICU     ( 5504): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 02:04:45.217 W/app_process( 5504): Unexpected CPU variant for X86 using defaults: x86
+12-26 02:04:45.218 I/app_process( 5504): The ClassLoaderContext is a special shared library.
+12-26 02:04:45.238 D/AndroidRuntime( 5504): Calling main entry com.android.commands.input.Input
+12-26 02:04:45.458 D/AndroidRuntime( 5504): Shutting down VM
+12-26 02:04:47.535 D/gralloc_ranchu( 1754): gralloc_alloc: Creating ashmem region of size 2461696
+12-26 02:04:47.543 I/hwservicemanager( 1616): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 02:04:47.543 W/Gralloc3( 5520): mapper 3.x is not supported
+12-26 02:04:47.550 D/HostConnection( 5520): createUnique: call
+12-26 02:04:47.551 D/HostConnection( 5520): HostConnection::get() New Host Connection established 0xf187cd70, tid 5520
+12-26 02:04:47.553 D/HostConnection( 5520): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 02:04:47.553 D/eglCodecCommon( 5520): allocate: Ask for block of size 0x1000
+12-26 02:04:47.554 D/eglCodecCommon( 5520): allocate: ioctl allocate returned offset 0x3ffd96000 size 0x2000
+12-26 02:04:47.559 D/eglCodecCommon( 5520): allocate: Ask for block of size 0x259000
+12-26 02:04:47.560 D/eglCodecCommon( 5520): allocate: ioctl allocate returned offset 0x3ffb3e000 size 0x25a000

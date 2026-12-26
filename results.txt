@@ -1,0 +1,44 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=2 minSdk=29 targetSdk=36
+    versionName=1.1
+--- front: what the recent apps do when they are opened straight from an app
+  contacts 0, straight from it: [('3', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.contacts/.activities.PeopleActivity
+  list open: [('3', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.android.contacts 0: its card is gone  
+  contacts 1, home first: [('4', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.contacts/.activities.PeopleActivity
+  list open: [('4', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.android.contacts 1: its card is gone  
+  contacts 2, straight from it: [('5', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.contacts/.activities.PeopleActivity
+  list open: [('5', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.android.contacts 2: its card is gone  
+  contacts 3, straight from it: [('6', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.contacts/.activities.PeopleActivity
+  list open: [('6', 'android.task.contacts'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.android.contacts 3: its card is gone  
+  swell 0, straight from it: [('7', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.tj.swell/.MainActivity
+  list open: [('7', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.tj.swell 0: its card is gone  
+  swell 1, home first: [('8', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.tj.swell/.MainActivity
+  list open: [('8', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('8', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+FAIL  com.tj.swell 1: its card is gone  
+  swell 2, straight from it: [('9', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.tj.swell/.MainActivity
+  list open: [('9', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.tj.swell 2: its card is gone  
+  swell 3, straight from it: [('10', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.tj.swell/.MainActivity
+  list open: [('10', 'com.tj.swell'), ('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+  swiped: [('1', 'com.android.settings.FallbackHome')] in front: com.android.launcher3/.Launcher
+PASS  com.tj.swell 3: its card is gone  
+(front: 112 s)
+PASS  no crash in the whole run  
+FAILED: com.tj.swell 1: its card is gone
