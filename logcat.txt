@@ -1,0 +1,14 @@
+--------- beginning of main
+--------- beginning of system
+12-26 01:19:31.834 W/AudioFlinger( 1739): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-26 01:19:31.843 W/AudioFlinger( 1739): no wake lock to update, system not ready yet
+12-26 01:19:31.844 W/AudioFlinger( 1739): no wake lock to update, system not ready yet
+12-26 01:19:31.844 W/AudioFlinger( 1739): moveEffects() bad srcOutput 0
+12-26 01:19:31.850 W/AudioFlinger( 1739): no wake lock to update, system not ready yet
+12-26 01:19:31.852 W/AudioFlinger( 1739): no wake lock to update, system not ready yet
+12-26 01:19:31.855 W/AudioFlinger( 1739): no wake lock to update, system not ready yet
+12-26 01:20:30.437 W/APM_AudioPolicyManager( 1739): unregisterEffect effect 11 enabled
+12-26 01:20:34.443 W/AudioFlinger( 1739): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-26 01:20:34.444 I/SwellLab( 3367): track got performance mode 0 at 48000
+12-26 01:20:34.446 I/SwellLab( 3367): playing track
+--------- beginning of crash

@@ -1,0 +1,35 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=2 minSdk=29 targetSdk=36
+    versionName=1.1
+--- restart of the tablet
+running 0 s after Android says it has started
+PASS  on before, on after a restart  level 170.0, step 15 -> 15
+PASS  and boosting  +4.60 dB
+PASS  off before: not even started after a restart  pid ''
+PASS  swiped away  
+PASS  swiped away before: not even started after a restart  pid ''
+(restart: 187 s)
+--- off
+PASS  off takes the boost away  -6.01 dB
+PASS  no service left  
+effects left in the mixer: 0
+will be started after a restart? True (True = no, switched off)
+PASS  off: less than a thousandth of a second of processor time in a minute  process still kept by Android: False; ms of processor time and wake-ups by thread: {}
+wakelocks/alarms/jobs naming it: 0 / 0 / 0
+(off: 90 s)
+PASS  no crash in the whole run  050cc38e87de79206ca07c3b8bcca)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #21 pc 00054899  /system/lib/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+169) (BuildId: d9d050cc38e87de79206ca07c3b8bcca)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #22 pc 00055218  /system/lib/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+72) (BuildId: d9d050cc38e87de79206ca07c3b8bcca)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #23 pc 00082019  /system/lib/libbinder.so (android::PoolThread::threadLoop()+41) (BuildId: d9d050cc38e87de79206ca07c3b8bcca)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #24 pc 00014166  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+342) (BuildId: 288ba3aff5b46dbd7e74be954af88b83)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #25 pc 000b660b  /system/lib/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+171) (BuildId: 3643bee2c4fb7899d7781c565843060b)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #26 pc 00013aa6  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+246) (BuildId: 288ba3aff5b46dbd7e74be954af88b83)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #27 pc 0011a8e5  /apex/com.android.runtime/lib/bionic/libc.so (__pthread_start(void*)+53) (BuildId: 471745f0fbbcedb3db1553d5bd6fcd8b)
+12-26 01:20:37.892  3479  3479 F DEBUG   :       #28 pc 000af6a7  /apex/com.android.runtime/lib/bionic/libc.so (__start_thread+71) (BuildId: 471745f0fbbcedb3db1553d5bd6fcd8b)
+
+ALL PASSED
