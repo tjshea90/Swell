@@ -1,0 +1,35 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of crash
+12-26 01:28:30.125 E/AndroidRuntime( 5334): FATAL EXCEPTION: main
+12-26 01:28:30.125 E/AndroidRuntime( 5334): Process: com.android.camera2, PID: 5334
+12-26 01:28:30.125 E/AndroidRuntime( 5334): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.android.camera2/com.android.camera.CameraActivity}: java.lang.NullPointerException
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3270)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3409)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:83)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2016)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.os.Looper.loop(Looper.java:214)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): Caused by: java.lang.NullPointerException
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at java.util.Hashtable.put(Hashtable.java:461)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.one.v2.Camera2OneCameraManagerImpl.findCameraId(Camera2OneCameraManagerImpl.java:148)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.one.v2.Camera2OneCameraManagerImpl.findFirstCameraFacing(Camera2OneCameraManagerImpl.java:114)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.one.v2.Camera2OneCameraManagerImpl.<init>(Camera2OneCameraManagerImpl.java:78)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.one.v2.Camera2OneCameraManagerImpl.create(Camera2OneCameraManagerImpl.java:61)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.one.OneCameraModule.provideOneCameraManager(OneCameraModule.java:68)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.CameraActivity.onCreateTasks(CameraActivity.java:1473)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at com.android.camera.util.QuickActivity.onCreate(QuickActivity.java:114)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.Activity.performCreate(Activity.java:7802)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.Activity.performCreate(Activity.java:7791)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1299)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3245)
+12-26 01:28:30.125 E/AndroidRuntime( 5334): 	... 11 more
+12-26 01:28:46.135 I/Swell   ( 5105): Android has tidied the recent apps: going on
+12-26 01:28:56.236 W/APM_AudioPolicyManager( 1758): unregisterEffect effect 11 enabled
+12-26 01:29:12.731 I/Swell   ( 5891): swiped away
