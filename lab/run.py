@@ -264,7 +264,7 @@ def swipe_card(then=''):
     for i in range(3):
         sh('input swipe 300 450 300 40 180' + then); time.sleep(1.5)
         if card() != had: break
-        shot(f'swipe-missed-{int(time.time())}'); recents(f'swipe-again-{int(time.time())}')
+        shot(f'swipe-missed-{int(time.time())}'); say(f'   the launcher did not take the card away (try {i + 1})'); sh('input keyevent HOME'); time.sleep(1); recents(f'swipe-again-{int(time.time())}')
 
 
 def others(n):
@@ -292,9 +292,9 @@ def swipe():
     say(f'   {adb("install", "-r", "/tmp/swell.apk").strip().splitlines()[-1]}'); time.sleep(6); check('an update after the swipe does not start it', not pid() and near(plain), f'pid {pid()!r}')
     sh('input keyevent HOME'); open_app(); w = words(); shot('22-opened-again'); check('opened again: off, at Android\'s volume, nothing louder', w and '100%' in w and 'Off' in w and near(plain) and not service_runs(), w)
     sh('input keyevent HOME'); time.sleep(1); recents(); swipe_card(); time.sleep(3); check('swiped away while off: gone as well', not pid() and not card(), f'pid {pid()!r}, card {card()}')
-    # left with Back, and straight from the screen
-    by_hand(200); sh('input keyevent BACK'); time.sleep(1); check('left with Back: goes on', near(boosted) and service_runs()); recents(); swipe_card(); check('its card is gone', not card()); asleep('swiped away after Back: closed and asleep', plain)
+    # straight from the screen, and left with Back
     by_hand(3); quiet = tone_db(tape.take(.7)); recents(); swipe_card(); asleep('swiped away straight from its screen, while quiet: closed and asleep', plain - 53.3); say(f'   quiet before {quiet - plain:.1f} dB, step {step()}'); android_volume(15)
+    by_hand(200); sh('input keyevent BACK'); time.sleep(1); check('left with Back: goes on', near(boosted) and service_runs()); recents(); swipe_card(); check('its card is gone', not card()); asleep('swiped away after Back: closed and asleep', plain)
     # the everyday case: Swell was opened a while ago, and only the list tells it from Android tidying up
     by_hand(200); sh('input keyevent HOME'); time.sleep(66); recents(); swipe_card(); check('a minute later: its card is gone', not card()); asleep('swiped away more than a minute later: closed and asleep', plain)
     by_hand(200); sh('input keyevent HOME'); time.sleep(66); recents(); swipe_card('; input keyevent HOME'); check('Home at once after the flick: its card is gone', not card()); asleep('swiped away, then Home at once: closed and asleep', plain)
@@ -336,12 +336,13 @@ def front():
     def start(p):
         if p == APP: by_hand(200)
         else: sh('input keyevent HOME'); time.sleep(1); sh(f'am start -W $(cmd package resolve-activity --brief {p} | tail -1)'); time.sleep(2)
+    others(1)
     for p in (other, APP):
-        for i, home in enumerate((False, True, False, False)):
-            start(p); step(f'{p.split(".")[-1]} {i}, {"home first" if home else "straight from it"}')
-            if home: sh('input keyevent HOME'); time.sleep(1)
+        for i, home in enumerate((False, 'back', False, False)):   # the third follows a card that was left with Back
+            start(p); step(f'{p.split(".")[-1]} {i}, {"left with Back" if home else "straight from it"}')
+            if home: sh('input keyevent BACK'); time.sleep(1)
             had = [t for t, a in tasks() if a == p]; sh('logcat -c -b all'); recents(f'front-{p.split(".")[-1]}-{i}-a'); step('list open')
-            if i == 3: time.sleep(6); shot(f'front-{p.split(".")[-1]}-{i}-b')
+            if i == 3: time.sleep(3); shot(f'front-{p.split(".")[-1]}-{i}-b')
             sh('input swipe 300 450 300 40 180'); time.sleep(2); shot(f'front-{p.split(".")[-1]}-{i}-c'); step('swiped')
             check(f'{p} {i}: its card is gone', not [t for t, a in tasks() if t in had])
             open(f'{OUT}/front-{p.split(".")[-1]}-{i}.log', 'w').write(sh('logcat -d -b events,main,system -v time | grep -vE "APM_|audio|Audio" | tail -400'))
