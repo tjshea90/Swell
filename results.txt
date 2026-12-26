@@ -1,0 +1,48 @@
+--- the emulator
+ro.build.version.release = 10
+ro.config.low_ram = true
+ro.product.cpu.abi = x86
+ro.build.fingerprint = Android/sdk_phone_x86/generic_x86:10/QSR1.210820.001/7663313:userdebug/test-keys
+MemTotal:        2040208 kB | Physical size: 600x1024 | Physical density: 170
+versionCode=2 minSdk=29 targetSdk=36
+    versionName=1.1
+--- swipe: Swell is swiped away from the recent apps
+Go rules:  low_ram true
+PASS  on at 200, by hand  Volume knob, 200%, Louder than Android’s maximum
+PASS  its notification and its effect are there  True 1
+PASS  Home: goes on  
+PASS  another app: goes on  
+PASS  recent apps opened and left again: goes on  
+PASS  the card is gone  3 -> None
+PASS  swiped away: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+PASS  and it stays that way  pid ''
+   Success
+PASS  an update after the swipe does not start it  pid ''
+PASS  opened again: off, at Android's volume, nothing louder  Volume knob, 100%, Off. Android sets the volume.
+PASS  swiped away while off: gone as well  pid '', card None
+PASS  left with Back: goes on  
+PASS  its card is gone  
+PASS  swiped away after Back: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+FAIL  swiped away straight from its screen, while quiet: closed and asleep  left: process 5712, service, notification, effect, restart receiver, switch still on; sound -21.64 dB against Android alone
+   quiet before -74.9 dB, step 1
+PASS  a minute later: its card is gone  
+PASS  swiped away more than a minute later: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+PASS  Home at once after the flick: its card is gone  
+PASS  swiped away, then Home at once: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+PASS  Clear all: closed and asleep  left: nothing; sound +0.00 dB against Android alone
+PASS  the card had gone too  
+PASS  killed together with its card: does not come back  left: nothing; sound +0.00 dB against Android alone
+PASS  only its process killed: back again  
+PASS  forced to stop, then opened: off, nothing louder  Volume knob, 100%, Off. Android sets the volume.
+PASS  updated while on: goes on  
+--------- beginning of main
+--------- beginning of system
+12-26 01:42:14.175 I/Swell   ( 4994): swiped away
+12-26 01:43:11.406 I/Swell   ( 5546): swiped away
+12-26 01:44:59.099 I/Swell   ( 5972): swiped away
+12-26 01:46:19.166 I/Swell   ( 6139): swiped away
+12-26 01:46:38.273 I/Swell   ( 6319): swiped away
+12-26 01:46:51.401 I/Swell   ( 6610): closed together with its card
+(swipe: 358 s)
+PASS  no crash in the whole run  
+FAILED: swiped away straight from its screen, while quiet: closed and asleep
