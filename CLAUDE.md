@@ -9,6 +9,7 @@ Read this file and `HANDOFF.md` before any work. `docs/SOUND.md` says how the so
 ## Changes
 - "do not make up improvements if there are none or if they are likely to cause regressions." Saying that nothing is worth building is a good answer. A change has to be legitimate, worth building, and unlikely to break something, slow the app down or waste battery.
 - Off means off: no service, no effect, no receiver, no timer. On means idle until the knob, the volume keys or the sound output changes. Nothing polls, nothing animates by itself.
+- Swiping Swell away from the recent apps means off, and the process ends (the owner's wish, December 2026). Leaving it with Home or for another app does not, and neither does Android tidying its list (`docs/SOUND.md`).
 - The app has no dependencies in the APK, and it stays that way: the tablet has 2 GB of memory and four slow cores.
 - Never let a lost effect or a crash make sound louder: Android's own volume always sits at or just above what the knob asks for, and the effect only takes away or adds the rest.
 

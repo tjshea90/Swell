@@ -78,6 +78,21 @@ some tablets use for music. It delays the sound by about 20 ms, which nobody can
 **Alarms too.** The effect sits behind every sound, so the quiet part of the knob also turns down alarms and notifications, on top of
 their own volume. Switch Swell off, or turn it up to the lowest step, if the tablet has to wake you.
 
+## Swiped away from the recent apps
+
+The owner's wish (December 2026): swiping Swell away closes it and puts it to sleep. It ends like the power key, and the process ends too.
+
+Android's call for that, `onTaskRemoved`, also comes when Android tidies the list by itself. The Go edition keeps nine cards (AOSP
+`RecentTasks.trimInactiveRecentTasks`, `config_maxNumVisibleRecentTasks_lowRam`), so opening the tenth other app takes Swell's card
+away. Switching off then would look like Swell failing by itself. `Card.byHand` tells the two apart: it was a swipe if the list
+was opened within the last five minutes and nobody has pressed Home since, or if Swell's screen was in front less than a minute ago.
+The two keys reach apps as `ACTION_CLOSE_SYSTEM_DIALOGS`, with the reason `recentapps` (sent by Android's launcher, which holds the
+list, whatever the home app is) or `homekey`.
+
+A process that Android ends together with the card is never told. Android then brings the service back, finds the card missing
+(`Card.goneUnseen`), and closes it. And if a process has ended while Swell was on, for example by "Force stop", Swell is off when it is opened
+again, so that opening it never makes anything louder. After a restart of the tablet or an update it goes on, as before.
+
 ## Headphones
 
 Android keeps a volume per output. When headphones are plugged in, Swell takes the effect off at once and starts from the volume

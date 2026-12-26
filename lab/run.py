@@ -182,7 +182,7 @@ def off():
     check('off takes the boost away', abs(a - b - 6.02) < .5, f'{b - a:+.2f} dB'); shot('11-turned-off')
     sh('input keyevent HOME'); time.sleep(3)
     check('no service left', not service_runs())
-    fx = sh('dumpsys media.audio_flinger | grep -c "Dynamics Processing\\|Effect ID"'); say(f'effects left in the mixer: {fx.strip()}')
+    check('no effect left in the mixer', effects() == 0)
     say('will be started after a restart? ' + str('RestartReceiver' in sh(f'dumpsys package {APP} | grep -A3 disabledComponents')) + ' (True = no, switched off)')
     time.sleep(12)
     p = pid(); a = threads(p); time.sleep(60); same = pid() == p; b = threads(p) if same else {}
@@ -218,13 +218,25 @@ def keep_on():
     stop_play()
 
 
+def shown():
+    """Swell's notification is there now (Android's list also has a part for old ones)."""
+    d = sh('dumpsys notification'); d = d[d.find('Notification List:'):]; d = d[:re.search(r'\n  m[A-Z]\w+[=:]', d).start()] if re.search(r'\n  m[A-Z]\w+[=:]', d) else d
+    return bool(re.search(rf'NotificationRecord\(\S+ pkg={re.escape(APP)} ', d))
+
+
+def effects():
+    """The effects of Swell's kind that Android's mixer holds now."""
+    d = sh('dumpsys media.audio_flinger'); open(f'{OUT}/audio_flinger.txt', 'w').write(d)
+    return len(re.findall(r'Effect ID \d+:(?:(?!Effect ID \d+:)[\s\S])*?- name: Dynamics Processing', d))
+
+
 def asleep(what, plain):
     """Nothing of Swell is left, and the tone is at Android's own level."""
     time.sleep(3); left = []
     if pid(): left.append('process ' + pid())
     if service_runs(): left.append('service')
-    if f'pkg={APP} ' in sh('dumpsys notification --noredact'): left.append('notification')
-    if 'Dynamics Processing' in sh('dumpsys media.audio_flinger'): left.append('effect')
+    if shown(): left.append('notification')
+    if effects(): left.append('effect')
     if 'RestartReceiver' not in sh(f'dumpsys package {APP} | grep -A3 disabledComponents'): left.append('restart receiver')
     if 'name="on" value="false"' not in saved(): left.append('switch still on')
     g = tone_db(tape.take(.7)); check(what, not left and abs(g - plain) < .5, f'left: {", ".join(left) or "nothing"}; sound {g - plain:+.2f} dB against Android alone')
@@ -248,7 +260,11 @@ def recents(name=None):
 
 def swipe_card():
     """The card in the middle of the recent apps, thrown upwards with a finger."""
-    sh('input swipe 300 450 300 40 180'); time.sleep(1.5)
+    had = card()
+    for i in range(3):
+        sh('input swipe 300 450 300 40 180'); time.sleep(1.5)
+        if card() != had: break
+        shot(f'swipe-missed-{int(time.time())}')
 
 
 def others(n):
@@ -266,7 +282,7 @@ def swipe():
     say('Go rules: ' + ' '.join(re.findall(r'm(?:Min|Max|Global)[A-Za-z]*(?:Tasks)=-?\d+', sh('dumpsys activity recents'))) + ' low_ram ' + sh('getprop ro.config.low_ram').strip())
     stop_app(); prefs(False, 100); android_volume(15); play('track', -20); time.sleep(.5); plain = tone_db(tape.take(.7)); boosted = plain + 20 * math.log10(2)
     near = lambda want: abs(tone_db(tape.take(.7)) - want) < .5
-    by_hand(200); check('on at 200, by hand', near(boosted), words())
+    by_hand(200); check('on at 200, by hand', near(boosted), words()); check('its notification and its effect are there', shown() and effects() == 1, f'{shown()} {effects()}')
     sh('input keyevent HOME'); time.sleep(1); check('Home: goes on', near(boosted) and service_runs())
     sh('am start -n com.android.calculator2/.Calculator'); time.sleep(1.5); check('another app: goes on', near(boosted) and service_runs())
     recents(); sh('input keyevent BACK'); time.sleep(1); check('recent apps opened and left again: goes on', near(boosted) and service_runs())
@@ -289,7 +305,7 @@ def swipe():
     if done: asleep('Clear all: closed and asleep', plain)
     else: shot('23-no-clear-all'); check('found Clear all', False)
     # the process is killed together with the card, and nobody tells Swell
-    by_hand(200); sh('input keyevent HOME'); time.sleep(1); t = card(); sh(f'kill -9 {pid()}; am stack remove {t}; am task remove {t}'); time.sleep(12); check('the card had gone too', not card()); asleep('killed together with its card: does not come back', plain)
+    by_hand(200); sh('input keyevent HOME'); time.sleep(1); m = re.search(rf'Stack id=(\d+)(?:(?!Stack id=)[\s\S])*?{re.escape(APP)}/', sh('am stack list')); sh(f'kill -9 {pid()}; am stack remove {m.group(1) if m else 0}'); time.sleep(12); check('the card had gone too', not card()); asleep('killed together with its card: does not come back', plain)
     # only killed: comes back (as before); forced to stop: stays off, and opening it makes nothing louder
     by_hand(200); sh('input keyevent HOME'); time.sleep(1); sh(f'kill -9 {pid()}'); time.sleep(8); check('only its process killed: back again', near(boosted) and service_runs())
     stop_app(); time.sleep(1); open_app(); w = words(); check('forced to stop, then opened: off, nothing louder', w and 'Off' in w and near(plain) and not service_runs(), w)

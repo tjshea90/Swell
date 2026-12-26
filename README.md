@@ -12,7 +12,7 @@ One smooth volume knob for every sound on an Android tablet: from far below Andr
 - **Quieter:** 67 steps between Android's lowest step and silence, for when the lowest step is still too loud at night.
 - **In between:** the knob also fills the gaps between Android's own steps.
 - **Everything at once:** it works on Android's output mix, so every app that plays there follows, while you use other apps.
-- **Off is off:** no service, no effect, nothing running. On, it only acts when the volume or the sound output changes.
+- **Off is off:** no service, no effect, nothing running. Swiping Swell away from the recent apps switches it off as well. On, it only acts when the volume or the sound output changes.
 
 The tablet's volume keys keep working and move the knob. The notification has Quieter, Louder and Turn off.
 
