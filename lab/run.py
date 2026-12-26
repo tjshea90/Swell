@@ -210,17 +210,102 @@ def keep_on():
     while time.time() - t < 60 and not (pid() and abs(tone_db(tape.take(.3)) - ref) < .5):
         time.sleep(.5)
     check('killed: never louder, and back by itself', lost < ref + .3 and time.time() - t < 59, f'meanwhile {lost - ref:+.1f} dB, back after {time.time() - t:.0f} s')
-    # swiped away from the recent apps
-    open_app(); sh('input keyevent HOME'); time.sleep(1); tid = re.search(r'Task(?:Record)?\{\S+ #(\d+) [^\n]*com\.tj\.swell', sh('dumpsys activity recents'))
-    if tid:
-        sh(f'am stack remove {tid.group(1)}; am task remove {tid.group(1)}'); time.sleep(1.5)
-    check('swiped away: goes on', abs(tone_db(tape.take(.7)) - ref) < .5, f'task {tid.group(1) if tid else None}')
     # Android's volume was moved while Swell's process was gone: it must not go back to the old boost
     set_level(200); stop_app(); android_volume(3); sh(f'am start-foreground-service -n {APP}/.SwellService'); time.sleep(1.5)
     check('volume lowered while Swell was gone: it stays low', step() == 3, f'step {step()}')
     set_level(200); android_volume(0); time.sleep(1); check('muted: stays muted', step() == 0, f'step {step()}'); press('VOLUME_UP')
     check('and comes back at Android\'s step', step() == 1 and abs(saved_level() - LOW) < .1, f'step {step()}, knob {saved_level()}')
     stop_play()
+
+
+def asleep(what, plain):
+    """Nothing of Swell is left, and the tone is at Android's own level."""
+    time.sleep(3); left = []
+    if pid(): left.append('process ' + pid())
+    if service_runs(): left.append('service')
+    if f'pkg={APP} ' in sh('dumpsys notification --noredact'): left.append('notification')
+    if 'Dynamics Processing' in sh('dumpsys media.audio_flinger'): left.append('effect')
+    if 'RestartReceiver' not in sh(f'dumpsys package {APP} | grep -A3 disabledComponents'): left.append('restart receiver')
+    if 'name="on" value="false"' not in saved(): left.append('switch still on')
+    g = tone_db(tape.take(.7)); check(what, not left and abs(g - plain) < .5, f'left: {", ".join(left) or "nothing"}; sound {g - plain:+.2f} dB against Android alone')
+
+
+def by_hand(level):
+    """Swell is opened from the launcher's icon and switched on with its power key, at the level it had last."""
+    stop_app(); prefs(False, level); android_volume(15)
+    sh(f'am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainActivity'); time.sleep(1.2); tap('Turn on'); time.sleep(.5)
+
+
+def card():
+    """Swell's card, as Android's own list has it."""
+    m = re.search(rf'Recent #\d+: TaskRecord\{{\S+ #(\d+) A=\S*{re.escape(APP)} ', sh('dumpsys activity recents')); return m.group(1) if m else None
+
+
+def recents(name=None):
+    sh('input keyevent APP_SWITCH'); time.sleep(2.5)
+    if name: shot(name)
+
+
+def swipe_card():
+    """The card in the middle of the recent apps, thrown upwards with a finger."""
+    sh('input swipe 300 450 300 40 180'); time.sleep(1.5)
+
+
+def others(n):
+    """Opens n other apps, each from the home screen."""
+    apps = [l.strip() for l in sh('cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER').splitlines() if '/' in l and APP not in l]
+    opened = []
+    for a in apps:
+        if len(opened) == n: break
+        sh('input keyevent HOME'); time.sleep(.6); sh(f'am start -W -n {a}'); time.sleep(.8); opened.append(a.split('/')[0].split('.')[-1])
+    sh('input keyevent HOME'); time.sleep(1); return opened
+
+
+def swipe():
+    say('--- swipe: Swell is swiped away from the recent apps')
+    say('Go rules: ' + ' '.join(re.findall(r'm(?:Min|Max|Global)[A-Za-z]*(?:Tasks)=-?\d+', sh('dumpsys activity recents'))) + ' low_ram ' + sh('getprop ro.config.low_ram').strip())
+    stop_app(); prefs(False, 100); android_volume(15); play('track', -20); time.sleep(.5); plain = tone_db(tape.take(.7)); boosted = plain + 20 * math.log10(2)
+    near = lambda want: abs(tone_db(tape.take(.7)) - want) < .5
+    by_hand(200); check('on at 200, by hand', near(boosted), words())
+    sh('input keyevent HOME'); time.sleep(1); check('Home: goes on', near(boosted) and service_runs())
+    sh('am start -n com.android.calculator2/.Calculator'); time.sleep(1.5); check('another app: goes on', near(boosted) and service_runs())
+    recents(); sh('input keyevent BACK'); time.sleep(1); check('recent apps opened and left again: goes on', near(boosted) and service_runs())
+    open_app(); sh('input keyevent HOME'); time.sleep(1); recents('20-recents'); before = card(); swipe_card(); shot('21-after-swipe'); after = card()
+    check('the card is gone', bool(before) and not after, f'{before} -> {after}'); asleep('swiped away: closed and asleep', plain)
+    time.sleep(20); check('and it stays that way', not pid() and near(plain), f'pid {pid()!r}')
+    say(f'   {adb("install", "-r", "/tmp/swell.apk").strip().splitlines()[-1]}'); time.sleep(6); check('an update after the swipe does not start it', not pid() and near(plain), f'pid {pid()!r}')
+    sh('input keyevent HOME'); open_app(); w = words(); shot('22-opened-again'); check('opened again: off, at Android\'s volume, nothing louder', w and '100%' in w and 'Off' in w and near(plain) and not service_runs(), w)
+    sh('input keyevent HOME'); time.sleep(1); recents(); swipe_card(); time.sleep(3); check('swiped away while off: gone as well', not pid() and not card(), f'pid {pid()!r}, card {card()}')
+    # left with Back, and straight from the screen
+    by_hand(200); sh('input keyevent BACK'); time.sleep(1); check('left with Back: goes on', near(boosted) and service_runs()); recents(); swipe_card(); check('its card is gone', not card()); asleep('swiped away after Back: closed and asleep', plain)
+    by_hand(3); quiet = tone_db(tape.take(.7)); recents(); swipe_card(); asleep('swiped away straight from its screen, while quiet: closed and asleep', plain - 53.3); say(f'   quiet before {quiet - plain:.1f} dB, step {step()}'); android_volume(15)
+    # all cards at once
+    by_hand(200); sh('input keyevent HOME'); time.sleep(1); recents(); done = False
+    for i in range(8):
+        m = re.search(r'text="(?i:clear all)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui())
+        if m:
+            a, b, c, d = map(int, m.groups()); sh(f'input tap {(a + c) // 2} {(b + d) // 2}'); time.sleep(2); done = True; break
+        sh('input swipe 120 450 560 450 200'); time.sleep(1.2)
+    if done: asleep('Clear all: closed and asleep', plain)
+    else: shot('23-no-clear-all'); check('found Clear all', False)
+    # the process is killed together with the card, and nobody tells Swell
+    by_hand(200); sh('input keyevent HOME'); time.sleep(1); t = card(); sh(f'kill -9 {pid()}; am stack remove {t}; am task remove {t}'); time.sleep(12); check('the card had gone too', not card()); asleep('killed together with its card: does not come back', plain)
+    # only killed: comes back (as before); forced to stop: stays off, and opening it makes nothing louder
+    by_hand(200); sh('input keyevent HOME'); time.sleep(1); sh(f'kill -9 {pid()}'); time.sleep(8); check('only its process killed: back again', near(boosted) and service_runs())
+    stop_app(); time.sleep(1); open_app(); w = words(); check('forced to stop, then opened: off, nothing louder', w and 'Off' in w and near(plain) and not service_runs(), w)
+    # updated while on
+    by_hand(200); sh('input keyevent HOME'); adb('install', '-r', '/tmp/swell.apk'); time.sleep(8); check('updated while on: goes on', near(boosted) and service_runs())
+    sh(f'logcat -d -v time Swell:V *:S > /sdcard/l.txt'); say(sh('tail -12 /sdcard/l.txt').strip()); stop_play()
+
+
+def tidy():
+    say('--- tidy: Android clears the recent apps by itself')
+    stop_app(); prefs(False, 100); android_volume(15); play('track', -20); time.sleep(.5); plain = tone_db(tape.take(.7))
+    by_hand(200); sh('input keyevent HOME'); time.sleep(65); before = card(); sh('logcat -c'); o = others(12); after = card()
+    say(f'other apps opened: {", ".join(o)}; Swell\'s card {before} -> {after}'); check('Android has taken the card away by itself', bool(before) and not after)
+    g = tone_db(tape.take(.7)); check('and Swell goes on', abs(g - plain - 6.02) < .5 and service_runs(), f'{g - plain:+.2f} dB; ' + ' '.join(re.findall(r'Swell *\(.*', sh('logcat -d -v brief Swell:V *:S'))[-3:]))
+    p = pid(); sh(f'kill -9 {p}'); time.sleep(8); g = tone_db(tape.take(.7)); check('killed without a card since: back again', abs(g - plain - 6.02) < .5 and service_runs(), f'{g - plain:+.2f} dB')
+    open_app(); w = words(); check('opened again: still on', w and '200%' in w, w); sh('input keyevent HOME'); time.sleep(1); recents(); swipe_card(); asleep('and a swipe closes it', plain); stop_play()
 
 
 def cost():
@@ -299,9 +384,11 @@ def restart():
     play('track', -20); b = tone_db(tape.take(.7)); open_app(); tap('Turn off'); time.sleep(1); c = tone_db(tape.take(.7)); check('and boosting', abs(b - c - 20 * math.log10(1.7)) < .6, f'{b - c:+.2f} dB'); stop_play()
     reboot(); time.sleep(45)
     check('off before: not even started after a restart', not pid(), f'pid {pid()!r}')
+    by_hand(200); sh('input keyevent HOME'); time.sleep(1); recents(); swipe_card(); check('swiped away', not pid() and not card()); reboot(); time.sleep(45)
+    check('swiped away before: not even started after a restart', not pid(), f'pid {pid()!r}')
 
 
-PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'cost': cost, 'ram': ram, 'start': start, 'restart': restart}
+PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'swipe': swipe, 'tidy': tidy, 'cost': cost, 'ram': ram, 'start': start, 'restart': restart}
 if __name__ == '__main__':
     device()
     for part in [p for p in os.environ.get('PARTS', 'look,sound').split(',') if p]:

@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
@@ -13,6 +14,7 @@ import android.media.AudioPlaybackConfiguration;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.Log;
 import java.util.ArrayList;
 import java.util.List;
@@ -124,9 +126,29 @@ final class Volume {
         for (Listener l : new ArrayList<>(listeners)) l.onVolume(this);
     }
 
+    /** Somebody follows the level: the screen, or the service. */
+    boolean isWatched() {
+        return !listeners.isEmpty();
+    }
+
     /** Whether the owner left Swell switched on. */
     static boolean wantedOn(Context c) {
         return c.getSharedPreferences("swell", Context.MODE_PRIVATE).getBoolean("on", false);
+    }
+
+    /** True when the tablet was not restarted, and Swell not updated, since it was switched on. */
+    static boolean sameRun(Context c) {
+        return run(c).equals(c.getSharedPreferences("swell", Context.MODE_PRIVATE).getString("run", ""));
+    }
+
+    private static String run(Context c) {
+        long version = 0;
+        try {
+            version = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w(TAG, "not installed?", e);
+        }
+        return Settings.Global.getInt(c.getContentResolver(), Settings.Global.BOOT_COUNT, 0) + "/" + version;
     }
 
     // ---------------------------------------------------------------------------------------------- on and off
@@ -155,7 +177,7 @@ final class Volume {
         findOutput();
         followAndroid();
         on = true;
-        prefs.edit().putBoolean("on", true).apply();
+        prefs.edit().putBoolean("on", true).putString("run", run(context)).apply();
         nextTry = 0;
         effectWorks = true;
         watch();

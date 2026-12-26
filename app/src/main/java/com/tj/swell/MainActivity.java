@@ -75,8 +75,13 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
     @Override
     protected void onStart() {
         super.onStart();
-        // Android may have ended the service while Swell was meant to be on.
-        if (Volume.wantedOn(this) && !volume.isOn()) SwellService.goOn(this);
+        Card.screenOpened(this);
+        if (Volume.wantedOn(this) && !volume.isOn()) {
+            // Its process has ended while it was on. After a restart of the tablet or an update it goes on. Otherwise
+            // somebody has closed it, and opening it again must not make anything louder: it stays off.
+            if (Volume.sameRun(this)) SwellService.switchOff(this);
+            else SwellService.goOn(this);
+        }
         drawn = false;
         volume.add(this);
         onVolume(volume);
@@ -86,6 +91,7 @@ public final class MainActivity extends Activity implements Volume.Listener, Kno
     @Override
     protected void onStop() {
         volume.remove(this);
+        Card.screenLeft();
         super.onStop();
     }
 

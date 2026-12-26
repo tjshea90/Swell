@@ -10,6 +10,8 @@ public final class RestartReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent i) {
         String what = i.getAction();
         boolean ours = Intent.ACTION_BOOT_COMPLETED.equals(what) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(what);
-        if (ours && Volume.wantedOn(c)) c.startForegroundService(new Intent(c, SwellService.class));
+        if (!ours || !Volume.wantedOn(c)) return;
+        Card.expect(c, Card.there(c));
+        c.startForegroundService(new Intent(c, SwellService.class));
     }
 }
