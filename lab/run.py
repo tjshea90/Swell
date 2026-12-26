@@ -328,6 +328,7 @@ def tidy():
 
 
 def front():
+    """Not about Swell: with every app, this launcher can miss a swipe, most of all after a card that had been left with Back."""
     say('--- front: what the recent apps do when they are opened straight from an app')
     def tasks(): return re.findall(r'Recent #\d+: TaskRecord\{\S+ #(\d+) A=\S*?([\w.]+) ', sh('dumpsys activity recents'))
     def step(what):
@@ -341,7 +342,7 @@ def front():
         for i, home in enumerate((False, 'back', False, False)):   # the third follows a card that was left with Back
             start(p); step(f'{p.split(".")[-1]} {i}, {"left with Back" if home else "straight from it"}')
             if home: sh('input keyevent BACK'); time.sleep(1)
-            had = [t for t, a in tasks() if a == p]; sh('logcat -c -b all'); recents(f'front-{p.split(".")[-1]}-{i}-a'); step('list open')
+            had = [t for t, a in tasks() if a.split('.')[-1] == p.split('.')[-1]]; sh('logcat -c -b all'); recents(f'front-{p.split(".")[-1]}-{i}-a'); step('list open')
             if i == 3: time.sleep(3); shot(f'front-{p.split(".")[-1]}-{i}-b')
             sh('input swipe 300 450 300 40 180'); time.sleep(2); shot(f'front-{p.split(".")[-1]}-{i}-c'); step('swiped')
             check(f'{p} {i}: its card is gone', not [t for t, a in tasks() if t in had])

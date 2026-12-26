@@ -71,7 +71,13 @@ The effect's own work is lost in the noise between two runs. It is done only whi
 
 All of these were checked on the emulator:
 
-- The level stays while other apps are in front, and after Swell is swiped away from the recent apps.
+- The level stays while other apps are in front, after Home, and with the list of recent apps opened and left again.
+- Swell's card swiped away (straight from its screen, after Home, more than a minute later, after leaving Swell with Back, with Home pressed
+  right after the flick), and "Clear all": no process, no service, no notification, no effect in the mixer, the sound at Android's own level
+  within half a decibel. Still so 20 s later, after an update and after a restart of the tablet. Opened again: off, 100 %.
+- Twelve other apps opened, so that Android took Swell's card away by itself: the boost goes on.
+- The emulator's launcher sometimes misses a swipe, most reliably the next one after a card that had been left with Back. It does so with
+  Contacts as well (lab part `front`): the card stays in Android's list, no app is told, and the next swipe takes it.
 - The volume keys in another app go to Android's next step, and the knob with them.
 - Swell's process killed: the sound falls back to Android's own step (never louder) and the boost is back after 1 to 2 s.
 - Android's sound service restarted: the boost is back.
