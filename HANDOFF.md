@@ -7,8 +7,9 @@ pushing a new version to `main` releases it (`docs/BUILD.md`).
   (`docs/MEASURED.md`), pictures, release notes.
 - **Not proven:** anything on the real tablet. Ask the owner how it goes there: how loud the speaker gets at 250 %, whether the quiet
   part reaches low enough, whether the knob turns smoothly, whether every app follows.
-- **In progress:** nothing.
-- **Next, exactly:** wait for what the owner finds on the tablet. Do not add anything unasked (`CLAUDE.md`).
+- **In progress:** version 1.1 on `claude/swipe-off`: swiping Swell away closes it (`Card`, `SwellService`; `docs/SOUND.md`, "Swiped away").
+- **Next, exactly:** read lab run 15 (`swipe`, `tidy`); when it passes, put the results in `docs/MEASURED.md`, bring this file up to date, and push the
+  branch to `main`, which releases 1.1. Then wait for what the owner finds on the tablet. Do not add anything unasked (`CLAUDE.md`).
 - **Files:** the sound part is `GainEffect`, `Volume`, `Scale`, `SwellService`, `RestartReceiver`; the screen is `MainActivity`, `KnobView`,
   `KeyView`, `Look`, `Words`; all in `app/src/main/java/com/tj/swell/`. The icon comes from `tools/make_icon.py`. The lab is in `lab/`.
 - **How to resume:** read `CLAUDE.md`, then `git log`, then `docs/SOUND.md` before touching the sound part. Work on a `claude/...`
