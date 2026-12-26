@@ -327,6 +327,26 @@ def tidy():
     open_app(); w = words(); check('opened again: still on', w and '200%' in w, w); sh('input keyevent HOME'); time.sleep(1); recents(); swipe_card(); asleep('and a swipe closes it', plain); stop_play()
 
 
+def front():
+    say('--- front: what the recent apps do when they are opened straight from an app')
+    def tasks(): return re.findall(r'Recent #\d+: TaskRecord\{\S+ #(\d+) A=\S*?([\w.]+) ', sh('dumpsys activity recents'))
+    def step(what):
+        say(f'  {what}: {tasks()} in front: {" ".join(re.findall(r"mResumedActivity.*? ([\w.]+/[\w.]+)", sh("dumpsys activity activities"))[:1])}')
+    other = 'com.android.contacts'
+    def start(p):
+        if p == APP: by_hand(200)
+        else: sh('input keyevent HOME'); time.sleep(1); sh(f'am start -W $(cmd package resolve-activity --brief {p} | tail -1)'); time.sleep(2)
+    for p in (other, APP):
+        for i, home in enumerate((False, True, False, False)):
+            start(p); step(f'{p.split(".")[-1]} {i}, {"home first" if home else "straight from it"}')
+            if home: sh('input keyevent HOME'); time.sleep(1)
+            had = [t for t, a in tasks() if a == p]; sh('logcat -c -b all'); recents(f'front-{p.split(".")[-1]}-{i}-a'); step('list open')
+            if i == 3: time.sleep(6); shot(f'front-{p.split(".")[-1]}-{i}-b')
+            sh('input swipe 300 450 300 40 180'); time.sleep(2); shot(f'front-{p.split(".")[-1]}-{i}-c'); step('swiped')
+            check(f'{p} {i}: its card is gone', not [t for t, a in tasks() if t in had])
+            open(f'{OUT}/front-{p.split(".")[-1]}-{i}.log', 'w').write(sh('logcat -d -b events,main,system -v time | grep -vE "APM_|audio|Audio" | tail -400'))
+
+
 def cost():
     say('--- cost')
     def cpu(sec, label):
@@ -407,7 +427,7 @@ def restart():
     check('swiped away before: not even started after a restart', not pid(), f'pid {pid()!r}')
 
 
-PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'swipe': swipe, 'tidy': tidy, 'cost': cost, 'ram': ram, 'start': start, 'restart': restart}
+PARTS = {'look': look, 'sound': sound, 'sources': sources, 'equalizer': equalizer, 'clean': clean, 'turn': turn, 'off': off, 'keep': keep_on, 'swipe': swipe, 'tidy': tidy, 'front': front, 'cost': cost, 'ram': ram, 'start': start, 'restart': restart}
 if __name__ == '__main__':
     device()
     for part in [p for p in os.environ.get('PARTS', 'look,sound').split(',') if p]:
