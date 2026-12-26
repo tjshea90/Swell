@@ -1,0 +1,24 @@
+--------- beginning of main
+--------- beginning of system
+12-26 01:52:22.330 W/AudioFlinger( 1743): HAL output buffer size is 661 frames but AudioMixer requires multiples of 16 frames
+12-26 01:52:22.348 W/AudioFlinger( 1743): no wake lock to update, system not ready yet
+12-26 01:52:22.349 W/AudioFlinger( 1743): no wake lock to update, system not ready yet
+12-26 01:52:22.352 W/AudioFlinger( 1743): moveEffects() bad srcOutput 0
+12-26 01:52:22.363 W/AudioFlinger( 1743): no wake lock to update, system not ready yet
+12-26 01:52:22.369 W/AudioFlinger( 1743): no wake lock to update, system not ready yet
+12-26 01:52:22.384 W/AudioFlinger( 1743): no wake lock to update, system not ready yet
+12-26 01:52:22.386 W/AudioFlinger( 1743): no wake lock to update, system not ready yet
+12-26 01:52:37.749 W/AudioFlinger( 1743): systemReady called twice
+12-26 01:52:51.249 W/AudioFlinger( 1743): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000006)
+12-26 01:52:51.251 I/SwellLab( 4677): track got performance mode 0 at 48000
+12-26 01:52:51.384 I/SwellLab( 4677): playing track
+12-26 01:53:20.962 I/Swell   ( 4747): swiped away
+12-26 01:54:19.484 I/Swell   ( 5316): swiped away
+12-26 01:56:10.066 I/Swell   ( 5768): swiped away
+12-26 01:57:31.453 I/Swell   ( 5944): swiped away
+12-26 01:57:52.036 I/Swell   ( 6139): swiped away
+12-26 01:58:05.628 W/APM_AudioPolicyManager( 1743): unregisterEffect effect 59 enabled
+12-26 01:58:06.658 I/Swell   ( 6444): closed together with its card
+12-26 01:58:29.246 W/APM_AudioPolicyManager( 1743): unregisterEffect effect 67 enabled
+12-26 01:58:37.944 W/APM_AudioPolicyManager( 1743): unregisterEffect effect 75 enabled
+12-26 01:58:50.720 W/APM_AudioPolicyManager( 1743): unregisterEffect effect 83 enabled
