@@ -244,7 +244,7 @@ def asleep(what, plain):
 
 def by_hand(level):
     """Swell is opened from the launcher's icon and switched on with its power key, at the level it had last."""
-    stop_app(); prefs(False, level); android_volume(15)
+    sh('input keyevent HOME'); time.sleep(1); stop_app(); prefs(False, level); android_volume(15)   # started over an open list, the launcher shows old cards
     sh(f'am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainActivity'); time.sleep(1.2); tap('Turn on'); time.sleep(.5)
 
 
