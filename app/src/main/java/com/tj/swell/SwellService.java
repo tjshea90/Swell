@@ -153,8 +153,12 @@ public final class SwellService extends Service implements Volume.Listener {
     /** Swell's card has left the list of recent apps. */
     @Override
     public void onTaskRemoved(Intent root) {
-        if (!volume.isOn()) return;
-        if (Card.swiped(this)) {
+        if (!volume.isOn() && Volume.wantedOn(this)) {   // a new process: the last one has ended together with the card
+            Log.i(TAG, "closed together with its card");
+            close();
+        } else if (!volume.isOn()) {
+            return;
+        } else if (Card.swiped(this)) {
             Log.i(TAG, "swiped away");
             close();
         } else {

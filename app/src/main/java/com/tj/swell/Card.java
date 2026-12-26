@@ -13,24 +13,24 @@ import android.os.SystemClock;
  * which of the two it was, so {@link #byHand} works it out. Where this was read in Android's source: docs/SOUND.md.
  */
 final class Card {
-    /** A card is swiped away soon after the list was opened. */
-    private static final long LIST_MS = 5 * 60_000;
+    /** A card is swiped away soon after the list was opened, or was still flying off when Home was pressed. */
+    private static final long LIST_MS = 2 * 60_000, FLIES_OFF_MS = 1000;
     /** Nobody opens nine other apps in less than this. Android's other editions leave a card alone for six hours. */
     private static final long GO_TIDIES_MS = 60_000, OTHERS_TIDY_MS = 6 * 3_600_000L;
 
-    /** When the list of recent apps was opened last, or 0 if the owner has gone home since. */
-    private static long listOpened;
+    /** Until when a card that goes was swiped from the list of recent apps. */
+    private static long listUntil;
     /** When Swell's screen was left, 0 while it is in front, or -1 if it has not been opened in this process. */
     private static long screenLeft = -1;
 
     private Card() {}
 
     static void listOpened() {
-        listOpened = SystemClock.elapsedRealtime();
+        listUntil = SystemClock.elapsedRealtime() + LIST_MS;
     }
 
     static void wentHome() {
-        listOpened = 0;
+        listUntil = Math.min(listUntil, SystemClock.elapsedRealtime() + FLIES_OFF_MS);
     }
 
     static void screenOpened(Context c) {
@@ -46,17 +46,17 @@ final class Card {
     static boolean swiped(Context c) {
         long now = SystemClock.elapsedRealtime();
         return byHand(c.getSystemService(ActivityManager.class).isLowRamDevice(),
-                listOpened == 0 ? Long.MAX_VALUE : now - listOpened,
+                now < listUntil,
                 screenLeft < 0 ? Long.MAX_VALUE : screenLeft == 0 ? 0 : now - screenLeft);
     }
 
     /**
      * @param go        this is Android's Go edition
-     * @param sinceList how long ago the list of recent apps was opened; never, or home since: MAX_VALUE
+     * @param list      the list of recent apps was opened just now
      * @param sinceSeen how long ago Swell's screen was in front
      */
-    static boolean byHand(boolean go, long sinceList, long sinceSeen) {
-        return sinceList <= LIST_MS || sinceSeen < (go ? GO_TIDIES_MS : OTHERS_TIDY_MS);
+    static boolean byHand(boolean go, boolean list, long sinceSeen) {
+        return list || sinceSeen < (go ? GO_TIDIES_MS : OTHERS_TIDY_MS);
     }
 
     // ------------------------------------------------------------------------ when the process was ended with the card

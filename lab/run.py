@@ -258,13 +258,13 @@ def recents(name=None):
     if name: shot(name)
 
 
-def swipe_card():
+def swipe_card(then=''):
     """The card in the middle of the recent apps, thrown upwards with a finger."""
-    had = card()
+    had = card(); shot(f'swiping-{int(time.time())}')
     for i in range(3):
-        sh('input swipe 300 450 300 40 180'); time.sleep(1.5)
+        sh('input swipe 300 450 300 40 180' + then); time.sleep(1.5)
         if card() != had: break
-        shot(f'swipe-missed-{int(time.time())}')
+        shot(f'swipe-missed-{int(time.time())}'); recents(f'swipe-again-{int(time.time())}')
 
 
 def others(n):
@@ -284,7 +284,7 @@ def swipe():
     near = lambda want: abs(tone_db(tape.take(.7)) - want) < .5
     by_hand(200); check('on at 200, by hand', near(boosted), words()); check('its notification and its effect are there', shown() and effects() == 1, f'{shown()} {effects()}')
     sh('input keyevent HOME'); time.sleep(1); check('Home: goes on', near(boosted) and service_runs())
-    sh('am start -n com.android.calculator2/.Calculator'); time.sleep(1.5); check('another app: goes on', near(boosted) and service_runs())
+    others(1); sh('input keyevent BACK'); time.sleep(1); check('another app: goes on', near(boosted) and service_runs())
     recents(); sh('input keyevent BACK'); time.sleep(1); check('recent apps opened and left again: goes on', near(boosted) and service_runs())
     open_app(); sh('input keyevent HOME'); time.sleep(1); recents('20-recents'); before = card(); swipe_card(); shot('21-after-swipe'); after = card()
     check('the card is gone', bool(before) and not after, f'{before} -> {after}'); asleep('swiped away: closed and asleep', plain)
@@ -295,6 +295,9 @@ def swipe():
     # left with Back, and straight from the screen
     by_hand(200); sh('input keyevent BACK'); time.sleep(1); check('left with Back: goes on', near(boosted) and service_runs()); recents(); swipe_card(); check('its card is gone', not card()); asleep('swiped away after Back: closed and asleep', plain)
     by_hand(3); quiet = tone_db(tape.take(.7)); recents(); swipe_card(); asleep('swiped away straight from its screen, while quiet: closed and asleep', plain - 53.3); say(f'   quiet before {quiet - plain:.1f} dB, step {step()}'); android_volume(15)
+    # the everyday case: Swell was opened a while ago, and only the list tells it from Android tidying up
+    by_hand(200); sh('input keyevent HOME'); time.sleep(66); recents(); swipe_card(); check('a minute later: its card is gone', not card()); asleep('swiped away more than a minute later: closed and asleep', plain)
+    by_hand(200); sh('input keyevent HOME'); time.sleep(66); recents(); swipe_card('; input keyevent HOME'); check('Home at once after the flick: its card is gone', not card()); asleep('swiped away, then Home at once: closed and asleep', plain)
     # all cards at once
     by_hand(200); sh('input keyevent HOME'); time.sleep(1); recents(); done = False
     for i in range(8):

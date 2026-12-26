@@ -85,12 +85,12 @@ The owner's wish (December 2026): swiping Swell away closes it and puts it to sl
 Android's call for that, `onTaskRemoved`, also comes when Android tidies the list by itself. The Go edition keeps nine cards (AOSP
 `RecentTasks.trimInactiveRecentTasks`, `config_maxNumVisibleRecentTasks_lowRam`), so opening the tenth other app takes Swell's card
 away. Switching off then would look like Swell failing by itself. `Card.byHand` tells the two apart: it was a swipe if the list
-was opened within the last five minutes and nobody has pressed Home since, or if Swell's screen was in front less than a minute ago.
+was opened within the last two minutes and nobody has pressed Home since (a second is allowed for a card that is still flying off), or if Swell's screen was in front less than a minute ago.
 The two keys reach apps as `ACTION_CLOSE_SYSTEM_DIALOGS`, with the reason `recentapps` (sent by Android's launcher, which holds the
 list, whatever the home app is) or `homekey`.
 
-A process that Android ends together with the card is never told. Android then brings the service back, finds the card missing
-(`Card.goneUnseen`), and closes it. And if a process has ended while Swell was on, for example by "Force stop", Swell is off when it is opened
+A process that ends together with the card is told only after Android has brought the service back: by `onTaskRemoved` in the new
+process, or not at all, and then the card is simply missing (`Card.goneUnseen`). Either way the service closes again. And if a process has ended while Swell was on, for example by "Force stop", Swell is off when it is opened
 again, so that opening it never makes anything louder. After a restart of the tablet or an update it goes on, as before.
 
 ## Headphones
